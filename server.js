@@ -321,6 +321,24 @@ function sanitizeKenyaTaxAndFaqClaims(text) {
   value = value.replace(/^(\s*\|[^\n]*)\n[ \t]*\n(?=\s*\|)/gm, "$1\n");
   value = value.replace(/\b2026 KRA procedure page\b/gi, "cited KRA procedure page");
 
+  // Rebuild the complete Kenya import-tax table as one canonical block.
+  // Groq can split source links into extra pipe-delimited rows, so repairing
+  // individual cells is insufficient. The cited KRA procedure is undated;
+  // avoid labelling these rates as a 2026 publication.
+  value = value.replace(/^[ \t]*\|[ \t]*Tax[ \t]*\|[^\n]*\n(?:[ \t]*\|[^\n]*(?:\n|$))+/gim, (table) => {
+    const normalized = table.toLowerCase();
+    if (!/(?:import duty|excise duty|value-added tax|\bvat\b)/i.test(normalized)) return table;
+    return [
+      "| Tax | Rate (as listed) | Basis (if expressly stated) | Source |",
+      "|---|---:|---|---|",
+      "| Import Duty | **25%** | Customs value (within the KRA customs-value table) | [KRA – Procedures for Motor Vehicle](https://www.kra.go.ke/individual/importing/learn-about-importation/procedures-for-motor-vehicle) |",
+      "| Excise Duty (1,001–1,500cc petrol) | **20%** | Customs value (within the same KRA table) | [KRA – Procedures for Motor Vehicle](https://www.kra.go.ke/individual/importing/learn-about-importation/procedures-for-motor-vehicle) |",
+      "| Value-Added Tax (VAT) | **16%** | Individual tax base not specified in the cited KRA procedure | [KRA – Procedures for Motor Vehicle](https://www.kra.go.ke/individual/importing/learn-about-importation/procedures-for-motor-vehicle) |",
+      "| Import Declaration Fee (IDF) | **3.5%** | Individual tax base not specified in the cited KRA procedure | [KRA – Procedures for Motor Vehicle](https://www.kra.go.ke/individual/importing/learn-about-importation/procedures-for-motor-vehicle) |",
+      "| Railway Development Levy (RDL) | **2%** | Individual tax base not specified in the cited KRA procedure | [KRA – Procedures for Motor Vehicle](https://www.kra.go.ke/individual/importing/learn-about-importation/procedures-for-motor-vehicle) |"
+    ].join("\n");
+  });
+
   logTaxCleanupStage("after-row-rebuild");
 
   // Repair partial duplicate wording if the model emitted a truncated phrase
