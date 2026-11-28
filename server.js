@@ -519,10 +519,10 @@ function finalizeKenyaImportAnswer(text) {
   // directly to section 2 when the limited RHD wording is present.
   const rhdUrl = "https://www.kra.go.ke/individual/importing/learn-about-importation/procedures-for-motor-vehicle";
   value = value.replace(
-    /(2\.\s*(?:\*\*)?Right[- ]hand[- ]drive[^\n]*\n)([\s\S]*?)(?=\n\s*3\.)/i,
+    /((?:\*{0,2})2\.\s*(?:\n\s*)?(?:\*{0,2})?Right[- ]hand[- ]drive[^\n]*\n)([\s\S]*?)(?=\n\s*\*{0,2}3\.)/i,
     (section, heading, body) => {
       if (!/right-hand drive/i.test(body) || /kra\.go\.ke\/individual\/importing\/learn-about-importation\/procedures-for-motor-vehicle/i.test(body)) return section;
-      return heading + body.trimEnd() + "\n\n*Source:* **Procedures for Motor Vehicle – KRA** (undated live page) – " + rhdUrl + "\n";
+      return heading + body.trimEnd() + "\n\n*Source:* **Procedures for Motor Vehicle – KRA** (undated live page) – <" + rhdUrl + ">\n";
     }
   );
 
