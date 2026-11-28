@@ -507,6 +507,41 @@ function sanitizeKenyaTaxAndFaqClaims(text) {
   return value.replace(/\n{3,}/g, "\n\n").replace(/[ \t]+\n/g, "\n");
 }
 
+function finalizeKenyaImportAnswer(text) {
+  let value = String(text || "");
+
+  // A 2021 KRA blog title/date was being attributed without a matching
+  // retrieved source. Remove that unsupported parenthetical rather than
+  // silently substituting a different blog title.
+  value = value.replace(/\\s*\\([^()\\n]*(?:27\\s+January\\s+2021|27\\s+January,\\s*2021|Understanding Vehicle Import Taxes)[^()\\n]*\\)/gi, "");
+
+  // Each answer section must carry its own source. Add the KRA citation
+  // directly to section 2 when the limited RHD wording is present.
+  const rhdUrl = "https://www.kra.go.ke/individual/importing/learn-about-importation/procedures-for-motor-vehicle";
+  value = value.replace(
+    /(2\\.\\s*(?:\\*\\*)?Right[- ]hand[- ]drive[^\\n]*\\n)([\\s\\S]*?)(?=\\n\\s*3\\.)/i,
+    (section, heading, body) => {
+      if (!/right-hand drive/i.test(body) || /kra\\.go\\.ke\\/individual\\/importing\\/learn-about-importation\\/procedures-for-motor-vehicle/i.test(body)) return section;
+      return heading + body.trimEnd() + "\\n\\n*Source:* **Procedures for Motor Vehicle – KRA** (undated live page) – " + rhdUrl + "\\n";
+    }
+  );
+
+  // Repair a truncated angle-bracket URL for the KEBS destination notice.
+  value = value.replace(
+    /<(?=https:\\/\\/www\\.kebs\\.org\\/wp-content\\/uploads\\/2025\\/07\\/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES\\.pdf)(https:\\/\\/www\\.kebs\\.org\\/wp-content\\/uploads\\/2025\\/07\\/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES\\.pdf)(?!>)/gi,
+    "<$1>"
+  );
+
+  // Replace over-strong summary conclusions with the exact scope of the
+  // July 2025 notice; absence of a CoR alone is not stated as a complete test.
+  value = value.replace(
+    /(?:Thus|Therefore),?\\s+[^.!?\\n]*destination inspection[^.!?\\n]*[.!?]?/gi,
+    "The KEBS notice describes document validation for vehicles not accompanied by a CoR and states that vehicles with validated import documents will be subjected to destination inspection; it does not establish whether other destination-inspection triggers apply."
+  );
+
+  return value.replace(/\\n{3,}/g, "\\n\\n").trim();
+}
+
 function findKenyaImportAnswerIssues(text) {
   const value = String(text || "").replace(/\r/g, "");
   const issues = new Set();
@@ -1250,6 +1285,7 @@ app.post("/api/chat", async (req, res) => {
         finalReply = sanitizeKenyaRhdClaims(finalReply).text;
         finalReply = enforceKenyaRhdSection(finalReply);
         finalReply = sanitizeKenyaTaxAndFaqClaims(finalReply);
+        finalReply = finalizeKenyaImportAnswer(finalReply);
       }
       const hasMarkdownSourceLinks = /\[[^\]]+\]\(https?:\/\/[^)]+\)/i.test(finalReply);
       const displayedSources = effectiveMode === "search" && isKenyaVehicleImportQuestion(lastUserMsg)
@@ -1625,6 +1661,7 @@ app.post("/api/chat", async (req, res) => {
       finalReply = enforceKenyaRhdSection(finalReply);
       stages.afterRhdSection = taxRowDiagnostics(finalReply);
       finalReply = sanitizeKenyaTaxAndFaqClaims(finalReply);
+      finalReply = finalizeKenyaImportAnswer(finalReply);
       stages.afterTaxSanitizer = taxRowDiagnostics(finalReply);
       console.info("Kenya import response sanitizer diagnostics:", {
         requestedMode,
