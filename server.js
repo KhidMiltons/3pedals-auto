@@ -318,7 +318,7 @@ function sanitizeKenyaTaxAndFaqClaims(text) {
 
   // Keep Markdown table rows contiguous: blank lines between pipe-delimited
   // rows can cause renderers to split one table into separate fragments.
-  value = value.replace(/(\\|[^\\n]*\\|)\\n[ \\t]*\\n(?=\\s*\\|)/g, "$1\\n");
+  value = value.replace(/(\|[^\n]*\|)\n[ \t]*\n(?=\s*\|)/g, "$1\n");
 
   logTaxCleanupStage("after-row-rebuild");
 
