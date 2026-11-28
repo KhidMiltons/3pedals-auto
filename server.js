@@ -270,6 +270,12 @@ function sanitizeKenyaTaxAndFaqClaims(text) {
   value = value.replace(/[^.!?\n]*No other official (?:KRA|KEBS|government) source[^.!?\n]*(?:found|identified|located)[^.!?\n]*[.!?]?/gi,
     "The cited sources describe the requirements set out above; they do not establish whether other requirements apply.");
 
+  // Do not misclassify an undated KRA FAQ as draft guidance.
+  value = value.replace(/\b(?:conflicting\s+)?draft guidance\b/gi,
+    "an undated KRA FAQ listing different IDF and RDL rates; its current legal status is unresolved");
+  value = value.replace(/\b(?:draft|proposed)\s+(?:KRA\s+)?FAQ\b/gi,
+    "undated KRA FAQ; its current legal status is unresolved");
+
   // Correct the subject: the vehicle, not the importer, is unaccompanied by CoR.
   value = value.replace(/Importers? (?:not|who are not) accompanied by (?:a )?(?:Certificate of Roadworthiness|CoR)[^.!?\n]*[.!?]?/gi,
     "Vehicles not accompanied by a Certificate of Roadworthiness (CoR) must have the specified import documents submitted to QISJ for validation.");
@@ -287,7 +293,7 @@ function sanitizeKenyaTaxAndFaqClaims(text) {
   value = value.split("\n").map((line) => {
     // Groq occasionally emits a pipe-only line between table rows; remove it
     // so the Markdown table remains valid and renders without blank rows.
-    if (/^\\s*\\|\\s*$/.test(line)) return "";
+    if (/^\s*\|\s*$/.test(line)) return "";
     const cells = line.split("|");
     if (cells.length < 3) return line;
     // Normalize all Unicode hyphen variants before matching model-generated labels.
