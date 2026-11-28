@@ -510,6 +510,7 @@ function sanitizeKenyaTaxAndFaqClaims(text) {
 function findKenyaImportAnswerIssues(text) {
   const value = String(text || "").replace(/\r/g, "");
   const issues = new Set();
+  const issueEvidence = {};
   const sentences = value.split(/(?<=[.!?])\s+|\n+/).map((part) => part.trim()).filter(Boolean);
 
   // Evaluate each statement separately so a clear warning against a claim is
@@ -524,6 +525,7 @@ function findKenyaImportAnswerIssues(text) {
       const match = pattern.exec(sentence);
       if (match && isAffirmativeClaim(sentence, match.index)) {
         issues.add(code);
+        issueEvidence[code] = sentence.slice(0, 260);
         break;
       }
     }
@@ -538,7 +540,9 @@ function findKenyaImportAnswerIssues(text) {
      detect("unsupported_exhaustive_faq_or_inspection_claim", /\bno other KRA[- ]controlled FAQ page was (?:found|retrieved|located|identified)\b|\bno conflicting KRA FAQ\b[^.!?\n]{0,120}\bfound\b|\bno other KRA (?:FAQ|FAQs)[^.!?\n]{0,100}\b(?:found|located|identified)\b|\bthe notice does not list any other circumstances\b|\bthe notice does not list any other triggers?\b|\bno other circumstances? (?:automatically )?(?:trigger|require)\b|\bconfirmed trigger for destination inspection is\b|\bimporters? (?:not|who are not) accompanied by (?:a )?(?:Certificate of Roadworthiness|CoR)\b/i);
   detect("unsupported_exhaustive_rhd_claim", /\bno other official KRA\s*[/&]\s*KEBS notice was found\b|\bno other official (?:KRA|KEBS)(?:\s*[/&]\s*(?:KRA|KEBS))? notice was found\b|\b(?:there are|there\x27re) no (?:possible )?(?:current )?(?:RHD|right[- ]hand drive)[ -]?(?:exceptions|exemptions)\b|\bno (?:current )?(?:RHD|right[- ]hand drive)[ -]?(?:exceptions|exemptions) (?:exist|apply)\b|\b(?:RHD|right[- ]hand drive)\b.{0,70}\bno exceptions or exemptions\b|\b(?:only|sole) (?:official )?(?:RHD )?(?:exception|exemption)\b|\bno other (?:official )?(?:RHD )?(?:exception|exemption)\b|\b(?:only exception|no other exception)\b.{0,100}\b(?:RHD|right[- ]hand drive)\b|\bno (?:official )?(?:RHD |right[- ]hand drive )?exemptions?\s+(?:exists?|applies?)\b|\bno official exemption (?:exists?|applies?)\b|\bno separate (?:KEBS|NTSA|official) notice\b.{0,120}\b(?:provides?|lists?|contains?)\b.{0,80}\bexemptions?\b|\bno (?:KEBS|NTSA) (?:notice|instrument|publication)\b.{0,100}\b(?:exemption|waiver)\b|\bno other current (?:KRA,? )?(?:KEBS|NTSA|official)\b.{0,100}\b(?:notice|instrument)\b.{0,100}\b(?:provides?|lists?|contains?)\b.{0,80}\b(?:statutory )?exemption\b|\bno other (?:current )?(?:KRA|KEBS|KRA or KEBS) notice\b.{0,100}\b(?:found|modifies?|changes?|alters?)\b|\bno (?:KRA|KEBS) notice was found\b.{0,100}\b(?:limited )?search\b|\b(?:limited )?search\b.{0,100}\bno (?:other )?(?:KRA|KEBS) notice\b.{0,100}\bfound\b/i);
 
-  return [...issues];
+  const result = [...issues];
+  result.evidence = issueEvidence;
+  return result;
 }
 function shouldUseFastVehicleSafetyFallback(text) {
   const value = String(text || "");
@@ -1645,7 +1649,8 @@ app.post("/api/chat", async (req, res) => {
       if (choice?.finish_reason === "length") detectedIssues.push("incomplete_four_part_answer");
       if (detectedIssues.length) {
         console.warn("Kenya import answer guard triggered; unsafe answer withheld:", {
-          issueCodes: detectedIssues
+          issueCodes: detectedIssues,
+          matchedSentenceEvidence: detectedIssues.evidence || {}
         });
         const issueLabels = {
           unsupported_age_formula: "the eight-year vehicle-age calculation",
