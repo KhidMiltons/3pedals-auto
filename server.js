@@ -239,6 +239,21 @@ function enforceKenyaRhdSection(text) {
 
 function sanitizeKenyaTaxAndFaqClaims(text) {
   let value = String(text || "");
+  const logTaxCleanupStage = (stage) => {
+    const rows = value.split("\n").filter((line) =>
+      /\b(?:value[- ]?added tax|\bvat\b|import declaration fee|\bidf\b|railway development levy|\brdl\b)/i.test(line)
+    );
+    console.info("Kenya tax cleanup stage:", {
+      stage,
+      taxRowCount: rows.length,
+      duplicatedBaseRows: rows.filter((line) =>
+        /individual tax base not speindividual tax base not specified in the current KRA procedure/i.test(line)
+      ).length,
+      partialBaseRows: rows.filter((line) =>
+        /individual tax base not\s+(?:spe|spec|speci|specif)(?:\s|$)/i.test(line)
+      ).length,
+    });
+  };
 
   // Keep the 2026 KRA rate table, but do not promote dated blog formulas
   // into current VAT, IDF or RDL bases. Import duty and excise are handled
@@ -292,6 +307,8 @@ function sanitizeKenyaTaxAndFaqClaims(text) {
     return "| " + tax.label + " | **" + tax.rate + "** | individual tax base not specified in the current KRA procedure |";
   }).join("\n");
 
+  logTaxCleanupStage("after-row-rebuild");
+
   // Repair partial duplicate wording if the model emitted a truncated phrase
   // immediately before the deterministic replacement.
   value = value.replace(/individual tax base not speindividual tax base not specified in the current KRA procedure/gi,
@@ -302,11 +319,15 @@ function sanitizeKenyaTaxAndFaqClaims(text) {
   value = value.replace(/(?:individual tax base not\s*){2,}specified in the current KRA procedure/gi,
     "individual tax base not specified in the current KRA procedure");
 
+  logTaxCleanupStage("after-partial-duplicate-repairs");
+
   // Dated 2021 blog formulas are not proof of current 2026 tax bases.
   value = value.replace(/(?:VAT|value[-‑– ]added tax|IDF|import declaration fee|RDL|railway development levy)[^.!?\n]{0,180}(?:customs value|CIF)[^.!?\n]*/gi,
     (claim) => claim.replace(/(?:customs value|CIF)[^.!?\n]*/i, "individual tax base not specified in the current KRA procedure"));
   value = value.replace(/(?:VAT|value[-‑– ]added tax|IDF|import declaration fee|RDL|railway development levy)[^.!?\n]{0,180}\b(?:based on|calculated on|charged on|levied on)\b[^.!?\n]*/gi,
     (claim) => claim.replace(/\b(?:based on|calculated on|charged on|levied on)\b[^.!?\n]*/i, "base not specified in the current KRA procedure"));
+
+  logTaxCleanupStage("after-broad-tax-base-replacements");
 
   // Remove unsupported VAT-base assumptions in prose as well as tables.
   value = value.replace(/(?:VAT|value[-‑– ]added tax)[^.!?\n]{0,160}\b(?:normally|typically|generally)\b[^.!?\n]{0,100}\b(?:customs value|CIF)\b[^.!?\n]{0,80}(?:\+|plus|and)[^.!?\n]{0,80}\b(?:duties|taxes)\b[^.!?\n]*/gi,
@@ -315,6 +336,8 @@ function sanitizeKenyaTaxAndFaqClaims(text) {
     "individual tax base not specified in this source");
   value = value.replace(/\b(customs value)\s*[-–—]?\s*(implied|inferred)\b/gi,
     "individual tax base not specified in this source");
+
+  logTaxCleanupStage("after-vat-prose-cleanup");
 
   // Narrow unsupported exhaustive claims about the age calculation to the
   // exact KRA page that was cited.
