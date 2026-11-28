@@ -494,7 +494,19 @@ function sanitizeKenyaTaxAndFaqClaims(text) {
     ].join("\n");
   });
 
-  return value.replace(/\n{3,}/g, "\n\n").replace(/[ \t]+\n/g, "\n");
+  // Groq may splice the table-cell fallback into ordinary prose, producing
+  // fragments such as "base not speindividual tax base not specified...".
+  // Normalize those fragments globally, including bullet-list tax summaries.
+  value = value.replace(/\\bnot\\s+speindividual tax base not specified in the current KRA procedure\\b/gi,
+    "not specified in the current KRA procedure");
+  value = value.replace(/\\bbase not spe(?:cified)?(?=\\s*(?:[;,.|]|$))/gi,
+    "base not specified in the current KRA procedure");
+  value = value.replace(/\\bindividual tax base not speindividual tax base not specified in the current KRA procedure\\b/gi,
+    "individual tax base not specified in the current KRA procedure");
+  value = value.replace(/\\b(?:rate only;\\s*)?base not specified in the current KRA procedure/gi,
+    "base not specified in the current KRA procedure");
+
+  return value.replace(/\\n{3,}/g, "\\n\\n").replace(/[ \\t]+\\n/g, "\\n");
 }
 
 function findKenyaImportAnswerIssues(text) {
