@@ -322,9 +322,14 @@ function sanitizeKenyaTaxAndFaqClaims(text) {
   logTaxCleanupStage("after-partial-duplicate-repairs");
 
   // Dated 2021 blog formulas are not proof of current 2026 tax bases.
-  value = value.replace(/(?:VAT|value[-‑– ]added tax|IDF|import declaration fee|RDL|railway development levy)[^.!?\n]{0,180}(?:customs value|CIF)[^.!?\n]*/gi,
+  // Table rows have already been rebuilt into canonical form above. Restrict
+  // these prose corrections to non-table lines so a broad match cannot splice
+  // replacement wording into a tax table cell and duplicate its base text.
+  const replaceNonTableLines = (input, pattern, replacer) =>
+    input.split("\n").map((line) => line.includes("|") ? line : line.replace(pattern, replacer)).join("\n");
+  value = replaceNonTableLines(value, /(?:VAT|value[-‑– ]added tax|IDF|import declaration fee|RDL|railway development levy)[^.!?\n]{0,180}(?:customs value|CIF)[^.!?\n]*/gi,
     (claim) => claim.replace(/(?:customs value|CIF)[^.!?\n]*/i, "individual tax base not specified in the current KRA procedure"));
-  value = value.replace(/(?:VAT|value[-‑– ]added tax|IDF|import declaration fee|RDL|railway development levy)[^.!?\n]{0,180}\b(?:based on|calculated on|charged on|levied on)\b[^.!?\n]*/gi,
+  value = replaceNonTableLines(value, /(?:VAT|value[-‑– ]added tax|IDF|import declaration fee|RDL|railway development levy)[^.!?\n]{0,180}\b(?:based on|calculated on|charged on|levied on)\b[^.!?\n]*/gi,
     (claim) => claim.replace(/\b(?:based on|calculated on|charged on|levied on)\b[^.!?\n]*/i, "base not specified in the current KRA procedure"));
 
   logTaxCleanupStage("after-broad-tax-base-replacements");
