@@ -285,6 +285,9 @@ function sanitizeKenyaTaxAndFaqClaims(text) {
   // VAT, IDF and RDL are separate from the KRA customs-value table.
   // Replace the complete base cell, rather than splicing text into its contents.
   value = value.split("\n").map((line) => {
+    // Groq occasionally emits a pipe-only line between table rows; remove it
+    // so the Markdown table remains valid and renders without blank rows.
+    if (/^\\s*\\|\\s*$/.test(line)) return "";
     const cells = line.split("|");
     if (cells.length < 3) return line;
     // Normalize all Unicode hyphen variants before matching model-generated labels.
