@@ -119,9 +119,9 @@ const SEARCH_MODE_INSTRUCTIONS = [
 const KENYA_IMPORT_SEARCH_INSTRUCTIONS = [
   "Answer only the four questions in the user's Kenya 2026 ordinary used 1,500cc petrol passenger-car import request: (1) binding age wording and first-registration calculation; (2) RHD and exceptions; (3) import duty, excise, VAT, IDF and RDL rates, with bases only where expressly supported; (4) pre-export inspection and exact destination-inspection triggers.",
   "Use current official KRA/KEBS sources first. Search narrowly and open at most 3 relevant official pages. Keep the complete answer under 450 words, with four numbered sections. Every section must contain its own source citation: exact document title, displayed publication/revision date or explicitly 'undated live page', and a clickable full URL. Repeat the KRA procedure URL in sections 1, 2, 3 and 4 when it supports that section; never write only 'same URL' or leave section 2 uncited. Do not imply that an undated page was published or revised in 2026. For the KEBS destination-inspection notice, state July 2025 (effective date 14 July 2025 is separate from publication date). If mentioning the 27 January 2021 KRA blog, retrieve and provide its exact displayed title, date and clickable URL; otherwise omit the blog reference rather than giving an incomplete citation. Separate draft/conflicting guidance and identify each by title, date and link only when actually retrieved. Use compact wording so all four sections are completed; do not spend words repeating the question.",
-  "Age: quote KRA's exact phrase 'less than 8 years old from the year of first registration'. Do not calculate, derive, or illustrate a cutoff; do not define 'older than eight'; do not resolve the exactly-eight-year boundary or invent a calendar-year or anniversary method. State only that the cited KRA page does not specify the calculation method and that the boundary is unresolved in the guidance cited. Do not claim that no other binding KRA instrument provides a method unless you have verified that instrument set comprehensively.",
+  "Age: quote KRA's exact phrase 'less than 8 years old from the year of first registration' and explain that the KRA page itself gives no calculation method. If the retrieved official sources include the KEBS notice reproduced in the MyGov issue dated 18 November 2025, include its specific 2026 rule: only RHD vehicles whose Year of First Registration is from 1 January 2019 onward are allowed effective 1 January 2026. Cite the exact notice title, the MyGov issue date, and the clickable MyGov PDF URL https://www.mygov.go.ke/sites/default/files/2026-01/MyGov%20Novemba%2018%2C%202025.pdf. Do not use the older 2025 notice (2018 onward) as the 2026 cutoff. State that the KEBS notice supplies a year-based 2026 cutoff but does not explain an anniversary/day-count calculation; do not invent one or describe the cutoff as a resolution of every legal interpretation of KRA's wording.",
   "RHD: say only that KRA's procedure states the vehicle must be right-hand drive and that this page does not set out an exemption process or discuss exceptions. Do not claim no exceptions exist or that no other notice was found. Do not add a sentence claiming that no other official notice was found, even with a qualifier such as 'that provides details'; source silence must remain limited to the cited KRA page.",
-  "Taxes: distinguish rates from bases. The KRA procedure lists import duty 25%, excise 20% for the specified 1,001–1,500cc petrol band, VAT 16%, IDF 3.5% and RDL 2%. Its customs-value heading covers rows within its table, including import duty and excise where shown there. It does not extend to separate VAT, IDF or RDL entries. In this 2026 answer, state VAT, IDF and RDL bases as unspecified unless a current applicable law or current KRA instrument expressly assigns a base to that specific tax. Do not infer the VAT base. The 27 January 2021 KRA blog is dated supporting material only, not automatic proof of current 2026 bases; if mentioned, label its formulas as claims made in that dated blog, not confirmed current law. Keep rates separate from unresolved bases. Treat IDF 2% and RDL 1.5% as a conflict only if the actual KRA FAQ page is retrieved; call it an undated FAQ and do not decide its legal status. A third-party blog or summary is secondary evidence. Do not claim the searched pages are the only official figures or that no other KRA source exists.",
+  "Taxes: distinguish rates from bases. The KRA procedure lists import duty 25%, excise 20% for the specified 1,001–1,500cc petrol band, VAT 16%, IDF 3.5% and RDL 2%. Its customs-value heading covers rows within its table, including import duty and excise where shown there. It does not extend to separate VAT, IDF or RDL entries. State those individual bases as unspecified in the cited procedure unless a current applicable law or current KRA instrument expressly assigns a base to that specific tax. Do not infer the VAT base. If the retrieved KRA FAQ at https://www.kra.go.ke/component/kra_faq/faq/168 is present, explicitly identify it as the undated FAQ titled 'How much duty can I expect to pay on importation of a second hand motor vehicle'; report that it lists IDF 2% and RDL 1.5%, contrasting with the procedure page's 3.5% and 2%. State neutrally that the two KRA pages conflict and the retrieved sources do not resolve the conflict. Do not call the FAQ draft, archived, superseded or current law. Do not present its tax-base formulas as settled current 2026 bases. A third-party blog or summary is secondary evidence. Do not claim the searched pages are the only official figures or that no other KRA source exists.",
   "Inspection: attribute pre-export roadworthiness inspection to the KRA Procedures for Motor Vehicle page, using its wording that the vehicle will be subject to inspection by a KEBS-appointed agent in the country of export. Attribute the CoR document-validation sequence only to the KEBS July 2025 notice: vehicles not accompanied by a CoR must submit the logbook, deregistration certificate or export certificate to QISJ for validation; the notice states that vehicles with validated import documents will be subjected to destination inspection effective 14 July 2025. Say 'vehicles not accompanied by a CoR', never 'importers not accompanied'. Do not imply that absence of a CoR alone automatically triggers destination inspection, that a CoR guarantees exemption, or that the notice establishes all possible triggers. Do not say 'only vehicles...', 'no other trigger was identified', or 'no other official source was found'. If this notice is not retrieved, state that the exact destination-inspection trigger is not confirmed by the sources checked.",
   "Do not invent legal interpretations, dates, source titles, exceptions, bases or destination-inspection triggers. If evidence is incomplete, say so. Prioritise finishing all four sections over detail."
 ].join(" ");
@@ -507,7 +507,7 @@ function sanitizeKenyaTaxAndFaqClaims(text) {
   return value.replace(/\n{3,}/g, "\n\n").replace(/[ \t]+\n/g, "\n");
 }
 
-function finalizeKenyaImportAnswer(text) {
+function finalizeKenyaImportAnswer(text, groundingSources = []) {
   let value = String(text || "");
 
   // A 2021 KRA blog title/date was being attributed without a matching
@@ -612,6 +612,47 @@ function finalizeKenyaImportAnswer(text) {
     /\bThe same wording is used for the opposite category\s*\([^()\n]*older than eight years[^()\n]*\)\.?/gi,
     ""
   );
+
+  // Repair recurring prose corruption in individual tax-base statements.
+  value = value.replace(/does not\\s+not specified(?:\\s+in the cited KRA procedure)?/gi,
+    "does not specify the tax base in the cited KRA procedure");
+  value = value.replace(/base\\s+not specified in the cited KRA procedure\\.(?!\\*)/gi,
+    "base not specified in the cited KRA procedure.");
+  value = value.replace(/^\\s*\\*\\s*$/gm, "");
+
+  // When the corresponding official source was actually returned by Search,
+  // carry the 2026 KEBS year-of-first-registration cutoff into section 1.
+  const returnedSources = Array.isArray(groundingSources) ? groundingSources : [];
+  const kebs2026Source = returnedSources.find((source) =>
+    /mygov\\.go\\.ke\\/sites\\/default\\/files\\/2026-01\\/MyGov%20Novemba%2018%2C%202025\\.pdf/i.test(String(source.uri || "")) ||
+    (/mygov\\.go\\.ke/i.test(String(source.uri || "")) && /18.{0,4}November.{0,4}2025|Novemba 18, 2025/i.test(String(source.title || "")))
+  );
+  if (kebs2026Source && !/1\\s*(?:st)?\\s+January\\s+2019|2019\\s+and\\s+later/i.test(value)) {
+    value = value.replace(
+      /((?:\\*{0,2})1\\.[\\s\\S]*?)(?=\\n\\s*\\*{0,2}2\\.)/i,
+      (section) => section.trimEnd() +
+        "\\n\\nThe KEBS notice reproduced in the MyGov issue of 18 November 2025 states that only RHD vehicles with a Year of First Registration from 1 January 2019 onward are allowed effective 1 January 2026; it gives a year-based cutoff but no anniversary/day-count method. *Source:* **Notice to Importers of Used/Second-Hand Motor Vehicles** (MyGov, 18 November 2025) – <https://www.mygov.go.ke/sites/default/files/2026-01/MyGov%20Novemba%2018%2C%202025.pdf>\\n"
+    );
+  }
+
+  // Surface the differing rates in the undated KRA FAQ only when Search
+  // actually retrieved that FAQ. Do not assign it a legal status.
+  const kraFaqSource = returnedSources.find((source) =>
+    /kra\\.go\\.ke\\/component\\/kra_faq\\/faq\\/168/i.test(String(source.uri || ""))
+  );
+  if (kraFaqSource && !/kra\\.go\\.ke\\/component\\/kra_faq\\/faq\\/168/i.test(value)) {
+    value = value.replace(
+      /((?:\\*{0,2})3\\.[\\s\\S]*?)(?=\\n\\s*\\*{0,2}4\\.)/i,
+      (section) => section.trimEnd() +
+        "\\n\\n**KRA FAQ conflict:** The undated FAQ *How much duty can I expect to pay on importation of a second hand motor vehicle* lists IDF at 2% and RDL at 1.5%, unlike the procedure page's 3.5% and 2%. The retrieved KRA pages do not resolve this conflict. *Source:* <https://www.kra.go.ke/component/kra_faq/faq/168>\\n"
+    );
+  }
+
+  // Close an unmatched bold span on its own output line, avoiding broken
+  // emphasis in tax bullets and the final inspection caveat.
+  value = value.split("\\n").map((line) =>
+    ((line.match(/\\*\\*/g) || []).length % 2 === 1) ? line + "**" : line
+  ).join("\\n");
 
   // Remove a dangling Markdown bold delimiter occasionally appended after
   // the final sentence, without changing properly balanced emphasis.
@@ -1364,7 +1405,7 @@ app.post("/api/chat", async (req, res) => {
         finalReply = sanitizeKenyaRhdClaims(finalReply).text;
         finalReply = enforceKenyaRhdSection(finalReply);
         finalReply = sanitizeKenyaTaxAndFaqClaims(finalReply);
-        finalReply = finalizeKenyaImportAnswer(finalReply);
+        finalReply = finalizeKenyaImportAnswer(finalReply, groundingSources);
       }
       const hasMarkdownSourceLinks = /\[[^\]]+\]\(https?:\/\/[^)]+\)/i.test(finalReply);
       const displayedSources = effectiveMode === "search" && isKenyaVehicleImportQuestion(lastUserMsg)
