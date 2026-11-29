@@ -649,12 +649,35 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
   const kraFaqSource = returnedSources.find((source) =>
     /kra\.go\.ke\/component\/kra_faq\/faq\/168/i.test(String(source.uri || ""))
   );
-  const taxSection = (value.match(/(?:^|\n)\s*\\*{0,2}3\.[\s\\S]*?(?=\n\s*\\*{0,2}4\.)/i) || [""])[0];
-  if (kraFaqSource && !/kra\.go\.ke\\/component\\/kra_faq\\/faq\\/168/i.test(taxSection)) {
+  const taxSection = (value.match(/(?:^|\n)\s*\*{0,2}3\.[\s\S]*?(?=\n\s*\*{0,2}4\.)/i) || [""])[0];
+  if (kraFaqSource && !/kra\.go\.ke\/component\/kra_faq\/faq\/168/i.test(taxSection)) {
     value = value.replace(
       /((?:\*{0,2})3\.[\s\S]*?)(?=\n\s*\*{0,2}4\.)/i,
       (section) => section.trimEnd() +
         "\n\n**KRA FAQ conflict:** The undated FAQ *How much duty can I expect to pay on importation of a second hand motor vehicle* lists IDF at 2% and RDL at 1.5%, unlike the procedure page's 3.5% and 2%. The retrieved KRA pages do not resolve this conflict. *Source:* <https://www.kra.go.ke/component/kra_faq/faq/168>\n"
+    );
+  }
+
+  // Do not let the 2026 MyGov age notice stand in for the separate July 2025
+  // KEBS destination-inspection notice.
+  const kebsDestinationSource = returnedSources.find((source) =>
+    /kebs\.org\/wp-content\/uploads\/2025\/07\/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES\.pdf/i.test(String(source.uri || ""))
+  );
+  const inspectionSection = (value.match(/(?:^|\n)\s*\*{0,2}4\.[\s\S]*$/i) || [""])[0];
+  if (!kebsDestinationSource) {
+    value = value.replace(
+      /(?:This provides the exact trigger|This provides the exact destination-inspection trigger|The exact trigger is)[^.!?\n]*[.!?]?/gi,
+      "The exact destination-inspection trigger is not confirmed by the sources checked."
+    );
+    value = value.replace(
+      /(?:lack of a CoR|absence of a CoR|not accompanied by a CoR)\s*(?:→|->|leads? to|means)\s*(?:document validation\s*)?(?:→|->|and then)?\s*(?:subject to )?destination inspection/gi,
+      "document validation for vehicles not accompanied by a CoR; the destination-inspection trigger is not fully established by the sources checked"
+    );
+  } else if (!/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES\.pdf/i.test(inspectionSection)) {
+    value = value.replace(
+      /((?:\*{0,2})4\.[\s\S]*)/i,
+      (section) => section.trimEnd() +
+        "\n\n*Source:* **Validation of Used Motor Vehicle Importation Documents for Vehicles Subject to Destination Inspection** (KEBS, July 2025; effective 14 July 2025) – <https://www.kebs.org/wp-content/uploads/2025/07/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES.pdf>\n"
     );
   }
 
