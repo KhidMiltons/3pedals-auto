@@ -614,7 +614,7 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
   );
 
   // Repair recurring prose corruption in individual tax-base statements.
-  value = value.replace(/does not\s+not specified(?:\s+in the cited KRA procedure)?/gi,
+  value = value.replace(/does\s+\*{0,2}not\*{0,2}\s+not specified(?:\s+in the cited KRA procedure)?/gi,
     "does not specify the tax base in the cited KRA procedure");
   value = value.replace(/base\s+not specified in the cited KRA procedure\.(?!\*)/gi,
     "base not specified in the cited KRA procedure.");
@@ -627,7 +627,8 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
     /mygov\.go\.ke\/sites\/default\/files\/2026-01\/MyGov%20Novemba%2018%2C%202025\.pdf/i.test(String(source.uri || "")) ||
     (/mygov\.go\.ke/i.test(String(source.uri || "")) && /18.{0,4}November.{0,4}2025|Novemba 18, 2025/i.test(String(source.title || "")))
   );
-  if (kebs2026Source && !/1\s*(?:st)?\s+January\s+2019|2019\s+and\s+later/i.test(value)) {
+  const ageSection = (value.match(/(?:^|\n)\s*\*{0,2}1\.[\s\S]*?(?=\n\s*\*{0,2}2\.)/i) || [""])[0];
+  if (kebs2026Source && !/1\s*(?:st)?\s+January\s+2019|2019\s+and\s+later/i.test(ageSection)) {
     value = value.replace(
       /((?:\*{0,2})1\.[\s\S]*?)(?=\n\s*\*{0,2}2\.)/i,
       (section) => section.trimEnd() +
@@ -640,7 +641,7 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
   const kraFaqSource = returnedSources.find((source) =>
     /kra\.go\.ke\/component\/kra_faq\/faq\/168/i.test(String(source.uri || ""))
   );
-  if (kraFaqSource && !/kra\.go\.ke\/component\/kra_faq\/faq\/168/i.test(value)) {
+  if (kraFaqSource && !/lists IDF at 2% and RDL at 1\.5%/i.test(value)) {
     value = value.replace(
       /((?:\*{0,2})3\.[\s\S]*?)(?=\n\s*\*{0,2}4\.)/i,
       (section) => section.trimEnd() +
