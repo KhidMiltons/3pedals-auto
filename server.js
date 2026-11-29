@@ -539,6 +539,24 @@ function finalizeKenyaImportAnswer(text) {
     "The KEBS notice describes document validation for vehicles not accompanied by a CoR and states that vehicles with validated import documents will be subjected to destination inspection; it does not establish whether other destination-inspection triggers apply."
   );
 
+  // The model sometimes repeats the destination-inspection caveat after
+  // already explaining the CoR validation step. Keep one copy only.
+  const destinationCaveat = "The KEBS notice describes document validation for vehicles not accompanied by a CoR and states that vehicles with validated import documents will be subjected to destination inspection; it does not establish whether other destination-inspection triggers apply.";
+  let keptDestinationCaveat = false;
+  value = value.replace(
+    /(?:The KEBS notice|The notice) describes document validation for vehicles not accompanied by a CoR and states that vehicles with validated import documents will be subjected to destination inspection; it does not establish whether other destination-inspection triggers apply\./gi,
+    () => {
+      if (keptDestinationCaveat) return "";
+      keptDestinationCaveat = true;
+      return destinationCaveat;
+    }
+  );
+
+  // Remove a dangling Markdown bold delimiter occasionally appended after
+  // the final sentence, without changing properly balanced emphasis.
+  const boldDelimiterCount = (value.match(/\*\*/g) || []).length;
+  if (boldDelimiterCount % 2 === 1) value = value.replace(/\*\*\s*$/, "");
+
   return value.replace(/\n{3,}/g, "\n\n").trim();
 }
 
