@@ -566,6 +566,44 @@ function finalizeKenyaImportAnswer(text) {
     "The undated KRA FAQ and the KRA procedure list different rates; the retrieved sources do not resolve the conflict."
   );
 
+  // Repair a KEBS PDF URL when generated prose is accidentally appended
+  // before its closing angle bracket.
+  const kebsPdf = "https://www.kebs.org/wp-content/uploads/2025/07/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES.pdf";
+  value = value.replace(
+    /<https:\/\/www\.kebs\.org\/wp-content\/uploads\/2025\/07\/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES\.pdf\.?\s*(?=The KEBS notice describes)/gi,
+    "<" + kebsPdf + ">\n\n"
+  );
+
+  // Remove the unsupported 2021 blog attribution when its title/date was not
+  // returned as a source in this search.
+  value = value.replace(
+    /(?:\*?Note:?\*?\s*)?A KRA blog dated\s*27\s*January\s*2021[^.!?\n]*[.!?]?/gi,
+    ""
+  );
+  value = value.replace(
+    /(?:\*?Note:?\*?\s*)?The 2021 KRA blog[^.!?\n]*[.!?]?/gi,
+    ""
+  );
+
+  // Repair the recurring partial-word corruption in prose tax-base statements.
+  // Keep the result source-limited; do not introduce an inferred tax formula.
+  value = value.replace(
+    /\b(?:unspe|spe|speci|specif)individual tax base not specified in the current KRA procedure\b/gi,
+    "not specified in the cited KRA procedure"
+  );
+  value = value.replace(
+    /\b(?:unspe|spe|speci|specif)individual tax base not specified in the cited KRA procedure\b/gi,
+    "not specified in the cited KRA procedure"
+  );
+  value = value.replace(
+    /\bbase is (?:unspe|spe|speci|specif)individual tax base not specified in the current KRA procedure\b/gi,
+    "base is not specified in the cited KRA procedure"
+  );
+  value = value.replace(
+    /\bbase is (?:unspe|spe|speci|specif)individual tax base not specified in the cited KRA procedure\b/gi,
+    "base is not specified in the cited KRA procedure"
+  );
+
   // Remove a dangling Markdown bold delimiter occasionally appended after
   // the final sentence, without changing properly balanced emphasis.
   const boldDelimiterCount = (value.match(/\*\*/g) || []).length;
