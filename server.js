@@ -646,6 +646,22 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
 
   // Surface the differing rates in the undated KRA FAQ only when Search
   // actually retrieved that FAQ. Do not assign it a legal status.
+  const kraProcedureSource = returnedSources.find((source) =>
+    /kra\.go\.ke\/individual\/importing\/learn-about-importation\/procedures-for-motor-vehicle/i.test(String(source.uri || "")) ||
+    /Procedures for Motor Vehicle/i.test(String(source.title || ""))
+  );
+  if (kraProcedureSource) {
+    value = value.split("\n").map((line) => {
+      if (/\bImport Duty\b/i.test(line) && /25\s*%/.test(line)) {
+        return "- **Import Duty:** 25% — KRA's procedure places this row under the 'based on customs value' heading.";
+      }
+      if (/\bExcise Duty\b/i.test(line) && /20\s*%/.test(line)) {
+        return "- **Excise Duty:** 20% for petrol spark-ignition vehicles 1,001–1,500cc — KRA's procedure places this row under the 'based on customs value' heading.";
+      }
+      return line;
+    }).join("\n");
+  }
+
   const kraFaqSource = returnedSources.find((source) =>
     /kra\.go\.ke\/component\/kra_faq\/faq\/168/i.test(String(source.uri || ""))
   );
@@ -661,7 +677,8 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
   // Do not let the 2026 MyGov age notice stand in for the separate July 2025
   // KEBS destination-inspection notice.
   const kebsDestinationSource = returnedSources.find((source) =>
-    /kebs\.org\/wp-content\/uploads\/2025\/07\/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES\.pdf/i.test(String(source.uri || ""))
+    /kebs\.org\/wp-content\/uploads\/2025\/07\/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES\.pdf/i.test(String(source.uri || "")) ||
+    /Validation of Used Motor Vehicle Importation Documents for Vehicles Subject to Destination Inspection/i.test(String(source.title || ""))
   );
   const inspectionSection = (value.match(/(?:^|\n)\s*\*{0,2}4\.[\s\S]*$/i) || [""])[0];
   if (!kebsDestinationSource) {
@@ -673,7 +690,7 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
       /(?:lack of a CoR|absence of a CoR|not accompanied by a CoR)\s*(?:→|->|leads? to|means)\s*(?:document validation\s*)?(?:→|->|and then)?\s*(?:subject to )?destination inspection/gi,
       "document validation for vehicles not accompanied by a CoR; the destination-inspection trigger is not fully established by the sources checked"
     );
-  } else if (!/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES\.pdf/i.test(inspectionSection)) {
+  } else if (!/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES\.pdf|kebs\.go\.ke\/download\/public-notice-to-importers-of-used-secondhand-motor-vehicles/i.test(inspectionSection)) {
     value = value.replace(
       /((?:\*{0,2})4\.[\s\S]*)/i,
       (section) => section.trimEnd() +
