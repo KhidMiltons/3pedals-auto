@@ -604,6 +604,15 @@ function finalizeKenyaImportAnswer(text) {
     "base is not specified in the cited KRA procedure"
   );
 
+  // The model sometimes invents a comparison between KRA's "less than"
+  // wording and an "older than eight years" category. The cited KRA page
+  // does not use that opposite-category wording; remove the unsupported
+  // comparison and leave the age-method/boundary caveat intact.
+  value = value.replace(
+    /\\bThe same wording is used for the opposite category\\s*\\([^()\\n]*older than eight years[^()\\n]*\\)\\.?/gi,
+    ""
+  );
+
   // Remove a dangling Markdown bold delimiter occasionally appended after
   // the final sentence, without changing properly balanced emphasis.
   const boldDelimiterCount = (value.match(/\*\*/g) || []).length;
