@@ -552,6 +552,20 @@ function finalizeKenyaImportAnswer(text) {
     }
   );
 
+  // Repair the KEBS sentence when the model runs the explanatory caveat
+  // into an unfinished quotation. Keep the caveat outside the quoted notice text.
+  value = value.replace(
+    /for validation\\.(?=\\s*The KEBS notice describes document validation)/gi,
+    "for validation.”\\n\\n"
+  );
+
+  // Avoid assigning legal priority to either of two undated/conflicting KRA
+  // pages. The retrieved evidence establishes a conflict, not which source governs.
+  value = value.replace(
+    /Because the FAQ is undated and the procedural page is the current KRA instrument,?\s*the conflict is noted but not resolved\\.?/gi,
+    "The undated KRA FAQ and the KRA procedure list different rates; the retrieved sources do not resolve the conflict."
+  );
+
   // Remove a dangling Markdown bold delimiter occasionally appended after
   // the final sentence, without changing properly balanced emphasis.
   const boldDelimiterCount = (value.match(/\*\*/g) || []).length;
