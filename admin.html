@@ -20,7 +20,7 @@ try {
   document.documentElement.setAttribute("data-theme", t);
 } catch (_) {}
 </script>
-<link rel="stylesheet" href="admin.css?v=20261123-fix4">
+<link rel="stylesheet" href="admin.css?v=20261129-ux1">
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script defer src="config.js"></script>
 <script defer src="/vendor/jspdf.umd.min.js"></script>
@@ -58,33 +58,33 @@ try {
     </div>
 
     <div class="admin-nav-group">Operations</div>
-    <button type="button" class="admin-nav-btn active" data-section="overviewPanel" data-label="Operations overview"><span>Overview</span></button>
-    <button type="button" class="admin-nav-btn" data-section="requestsPanel" data-label="Requests inbox"><span>Requests inbox</span><span class="admin-nav-count" id="requestsBadge"></span></button>
-    <button type="button" class="admin-nav-btn" data-section="calendarPanel" data-label="Operations calendar"><span>Operations calendar</span></button>
+    <button type="button" class="admin-nav-btn active" data-section="overviewPanel" data-label="Operations overview"><span class="admin-nav-main"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Overview</span></span></button>
+    <button type="button" class="admin-nav-btn" data-section="requestsPanel" data-label="Requests inbox"><span class="admin-nav-main"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span>Requests inbox</span></span><span class="admin-nav-count" id="requestsBadge"></span></button>
+    <button type="button" class="admin-nav-btn" data-section="calendarPanel" data-label="Operations calendar"><span class="admin-nav-main"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg><span>Operations calendar</span></span></button>
 
     <div class="admin-nav-group">Marketplace</div>
-    <button type="button" class="admin-nav-btn" data-section="listingsPanel" data-label="Vehicle listings"><span>Vehicle listings</span><span class="admin-nav-count" id="pendingQuickCount"></span></button>
-    <button type="button" class="admin-nav-btn" data-section="customersPanel" data-label="Customer directory"><span>Customers</span></button>
+    <button type="button" class="admin-nav-btn" data-section="listingsPanel" data-label="Vehicle listings"><span class="admin-nav-main"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l2-5h10l2 5"/><path d="M3 11h18v6H3z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg><span>Vehicle listings</span></span><span class="admin-nav-count" id="pendingQuickCount"></span></button>
+    <button type="button" class="admin-nav-btn" data-section="customersPanel" data-label="Customer directory"><span class="admin-nav-main"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.5a3 3 0 0 1 0 5"/><path d="M21 20a5 5 0 0 0-3-4.5"/></svg><span>Customers</span></span></button>
 
     <div class="admin-nav-group">Garage &amp; Fleet</div>
-    <button type="button" class="admin-nav-btn" data-section="bookingsPanel" data-label="Garage bookings"><span>Garage bookings</span><span class="admin-nav-count" id="newBookingBadge"></span></button>
-    <button type="button" class="admin-nav-btn" data-section="garageServicesPanel" data-label="Garage services &amp; prices"><span>Services &amp; prices</span></button>
-    <button type="button" class="admin-nav-btn" data-section="chauffeurPanel" data-label="Chauffeur hire"><span>Chauffeur hire</span></button>
-    <button type="button" class="admin-nav-btn" data-section="mechanicsPanel" data-label="Mechanics directory"><span>Mechanics</span></button>
+    <button type="button" class="admin-nav-btn" data-section="bookingsPanel" data-label="Garage bookings"><span class="admin-nav-main"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg><span>Garage bookings</span></span><span class="admin-nav-count" id="newBookingBadge"></span></button>
+    <button type="button" class="admin-nav-btn" data-section="garageServicesPanel" data-label="Garage services &amp; prices"><span class="admin-nav-main"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg><span>Services &amp; prices</span></span></button>
+    <button type="button" class="admin-nav-btn" data-section="chauffeurPanel" data-label="Chauffeur hire"><span class="admin-nav-main"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 14v7"/><path d="m10.3 11-6-3.5"/><path d="m13.7 11 6-3.5"/></svg><span>Chauffeur hire</span></span></button>
+    <button type="button" class="admin-nav-btn" data-section="mechanicsPanel" data-label="Mechanics directory"><span class="admin-nav-main"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Mechanics</span></span></button>
 
     <div class="admin-nav-group">Content &amp; Site</div>
-    <button type="button" class="admin-nav-btn" data-section="journalPanel" data-label="Journal publishing"><span>Journal publishing</span></button>
-    <button type="button" class="admin-nav-btn" data-section="projectsPanel" data-label="Our projects"><span>Our projects</span></button>
-    <button type="button" class="admin-nav-btn" data-section="contactPanel" data-label="Website & footer"><span>Website &amp; footer</span></button>
+    <button type="button" class="admin-nav-btn" data-section="journalPanel" data-label="Journal publishing"><span class="admin-nav-main"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Journal publishing</span></span></button>
+    <button type="button" class="admin-nav-btn" data-section="projectsPanel" data-label="Our projects"><span class="admin-nav-main"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>Our projects</span></span></button>
+    <button type="button" class="admin-nav-btn" data-section="contactPanel" data-label="Website & footer"><span class="admin-nav-main"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg><span>Website &amp; footer</span></span></button>
 
     <div class="admin-nav-group">Governance</div>
-    <button type="button" class="admin-nav-btn" data-section="insightsPanel" data-label="Analytics & performance"><span>Analytics</span></button>
-    <button type="button" class="admin-nav-btn" data-section="auditPanel" data-label="Audit history"><span>Audit history</span></button>
+    <button type="button" class="admin-nav-btn" data-section="insightsPanel" data-label="Analytics & performance"><span class="admin-nav-main"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg><span>Analytics</span></span></button>
+    <button type="button" class="admin-nav-btn" data-section="auditPanel" data-label="Audit history"><span class="admin-nav-main"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 19 6v5c0 4.6-2.9 7.8-7 10-4.1-2.2-7-5.4-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg><span>Audit history</span></span></button>
 
     <div class="admin-sidebar-footer">
-      <button type="button" class="ghost" id="adminThemeToggle">Light theme</button>
-      <button type="button" class="ghost" id="homeBtn">Back to account</button>
-      <button type="button" class="ghost" id="logout">Sign out</button>
+      <button type="button" class="ghost" id="adminThemeToggle"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/></svg><span data-admin-theme-label>Light theme</span></button>
+      <button type="button" class="ghost" id="homeBtn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Back to account</span></button>
+      <button type="button" class="ghost" id="logout"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>Sign out</span></button>
     </div>
   </aside>
 
@@ -109,7 +109,7 @@ try {
 
       <div class="admin-topbar-right">
         <span id="adminLastSync" class="admin-sync-label"></span>
-        <button class="ghost" id="refresh" type="button">Refresh</button>
+        <button class="ghost" id="refresh" type="button"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><polyline points="21 3 21 8 16 8"/></svg><span>Refresh</span></button>
       </div>
     </header>
 
@@ -762,7 +762,7 @@ try {
 <!-- Toast Host -->
 <div id="adminToastHost" class="admin-toast-host" aria-live="polite"></div>
 
-<script defer src="admin-core.js?v=20261123-fix4"></script>
+<script defer src="admin-core.js?v=20261129-ux1"></script>
 <script defer src="admin-overview.js?v=20261123-fix4"></script>
 <script defer src="admin-requests.js?v=20261123-fix4"></script>
 <script defer src="admin-listings.js?v=20261123-fix5"></script>

@@ -278,10 +278,11 @@ test("validateMechanicQuestion and validateInspectionBooking return exact per-fi
   assert.equal(goodBooking.firstErrorField, null);
 });
 
-test("computeVehicleDocumentInspectionProgress tracks header fields, 12 checks, and summary", () => {
+test("computeVehicleDocumentInspectionProgress gates 100% until required VIN and make fields are valid", () => {
   const initial = logic.computeVehicleDocumentInspectionProgress({
     registration: "",
     vehicle: "",
+    chassis: "",
     date: "2026-11-28",
     inspector: "",
     checks: new Array(12).fill("Not checked"),
@@ -290,36 +291,163 @@ test("computeVehicleDocumentInspectionProgress tracks header fields, 12 checks, 
     limitations: ""
   });
   assert.equal(initial.completedCount, 1);
-  assert.equal(initial.totalCount, 17);
+  assert.equal(initial.totalCount, 18);
   assert.equal(initial.percent, 6);
+  assert.equal(initial.requiredValid, false);
   assert.equal(initial.isComplete, false);
 
-  const partial = logic.computeVehicleDocumentInspectionProgress({
+  // Even if all 12 checks and road test are filled, missing VIN caps progress under 100%
+  const missingVin = logic.computeVehicleDocumentInspectionProgress({
     registration: "KDM 421X",
     vehicle: "2019 Toyota Harrier",
-    date: "2026-11-28",
-    inspector: "Alex Otieno",
-    checks: ["Good at time of inspection", "Not checked", "Attention required", ...new Array(9).fill("Not checked")],
-    notes: ["", "Minor belt squeak", ...new Array(10).fill("")],
-    roadTest: "Not performed"
-  });
-  assert.equal(partial.detailsDone, 4);
-  assert.equal(partial.checksDone, 3);
-  assert.equal(partial.completedCount, 7);
-  assert.equal(partial.percent, 41);
-
-  const complete = logic.computeVehicleDocumentInspectionProgress({
-    registration: "KDM 421X",
-    vehicle: "2019 Toyota Harrier",
+    chassis: "",
     date: "2026-11-28",
     inspector: "Alex Otieno",
     checks: new Array(12).fill("Good at time of inspection"),
     notes: new Array(12).fill(""),
     roadTest: "Performed"
   });
-  assert.equal(complete.completedCount, 17);
+  assert.equal(missingVin.detailsDone, 4);
+  assert.equal(missingVin.detailsTotal, 5);
+  assert.equal(missingVin.requiredValid, false);
+  assert.ok(missingVin.percent <= 99);
+  assert.equal(missingVin.isComplete, false);
+
+  const complete = logic.computeVehicleDocumentInspectionProgress({
+    registration: "KDM 421X",
+    vehicle: "2019 Toyota Harrier",
+    chassis: "ZSU60-0048192",
+    date: "2026-11-28",
+    inspector: "Alex Otieno",
+    checks: new Array(12).fill("Good at time of inspection"),
+    notes: new Array(12).fill(""),
+    roadTest: "Performed"
+  });
+  assert.equal(complete.completedCount, 18);
+  assert.equal(complete.requiredValid, true);
   assert.equal(complete.percent, 100);
   assert.equal(complete.isComplete, true);
+});
+
+test("validateVehicleDocumentForm checks required fields for agreement, checklist, and inspection", () => {
+  const badAgreement = logic.validateVehicleDocumentForm("agreement", {
+    seller: "A",
+    buyer: "Jane Doe",
+    registration: "KD",
+    chassis: "",
+    makeModel: "",
+    price: 0,
+    date: ""
+  });
+  assert.equal(badAgreement.valid, false);
+  assert.ok(badAgreement.errors.seller);
+  assert.ok(badAgreement.errors.registration);
+  assert.ok(badAgreement.errors.chassis);
+  assert.ok(badAgreement.errors.makeModel);
+  assert.ok(badAgreement.errors.price);
+  assert.ok(badAgreement.errors.date);
+
+  const goodInspection = logic.validateVehicleDocumentForm("inspection", {
+    registration: "KDM 421X",
+    vehicle: "2019 Toyota Harrier",
+    chassis: "ZSU60-0048192",
+    date: "2026-11-28",
+    inspector: "Alex Otieno"
+  });
+  assert.equal(goodInspection.valid, true);
+  assert.deepEqual(goodInspection.errors, {});
+});
+
+test("adaptive shrink plan scales up to 1440px and tunes quality dynamically by file size", () => {
+  assert.equal(logic.LISTING_PHOTO_LIMIT, 20);
+  const smallPlan = logic.computeAdaptiveShrinkPlan({
+    width: 1200,
+    height: 900,
+    fileSizeBytes: 250 * 1024
+  });
+  assert.equal(smallPlan.scale, 1);
+  assert.equal(smallPlan.targetWidth, 1200);
+  assert.equal(smallPlan.quality, 0.86);
+
+  const mediumPlan = logic.computeAdaptiveShrinkPlan({
+    width: 2880,
+    height: 1920,
+    fileSizeBytes: 2 * 1024 * 1024
+  });
+  assert.equal(mediumPlan.maxEdge, 1440);
+  assert.equal(mediumPlan.targetWidth, 1440);
+  assert.equal(mediumPlan.targetHeight, 960);
+  assert.equal(mediumPlan.quality, 0.76);
+
+  const hugePlan = logic.computeAdaptiveShrinkPlan({
+    width: 6000,
+    height: 4000,
+    fileSizeBytes: 10 * 1024 * 1024
+  });
+  assert.equal(hugePlan.maxEdge, 1280);
+  assert.equal(hugePlan.targetWidth, 1280);
+  assert.equal(hugePlan.quality, 0.68);
+
+  const photoCap = logic.canAddListingPhotos({ currentCount: 16, incomingCount: 7 });
+  assert.equal(photoCap.limit, 20);
+  assert.equal(photoCap.remaining, 4);
+  assert.equal(photoCap.allowedCount, 4);
+  assert.equal(photoCap.overflowCount, 3);
+  assert.equal(photoCap.remainingAfter, 0);
+});
+
+test("validateHireRequest and formatHireCustomerNotes enforce self-drive verification fields", () => {
+  const futureStart = Date.now() + 86400000;
+  const futureEnd = futureStart + 14400000;
+
+  const badSelfDrive = logic.validateHireRequest({
+    serviceMode: "self_drive",
+    vehicleSelected: true,
+    startMs: futureStart,
+    endMs: futureEnd,
+    customerName: "Brian Kamau",
+    customerPhone: "0712 345 678",
+    pickup: "Westlands",
+    destination: "Nanyuki",
+    passengers: 2,
+    maxPassengers: 5,
+    driverLicenseNumber: "12",
+    nationalIdNumber: "",
+    selfDriveTermsAccepted: false
+  });
+  assert.equal(badSelfDrive.valid, false);
+  assert.ok(badSelfDrive.errors.driverLicenseNumber);
+  assert.ok(badSelfDrive.errors.nationalIdNumber);
+  assert.ok(badSelfDrive.errors.selfDriveTerms);
+
+  const goodSelfDrive = logic.validateHireRequest({
+    serviceMode: "self_drive",
+    vehicleSelected: true,
+    startMs: futureStart,
+    endMs: futureEnd,
+    customerName: "Brian Kamau",
+    customerPhone: "0712 345 678",
+    pickup: "Westlands",
+    destination: "Nanyuki",
+    passengers: 2,
+    maxPassengers: 5,
+    driverLicenseNumber: "DL-492019",
+    nationalIdNumber: "31940211",
+    selfDriveTermsAccepted: true
+  });
+  assert.equal(goodSelfDrive.valid, true);
+
+  const formatted = logic.formatHireCustomerNotes({
+    serviceMode: "self_drive",
+    passengers: 2,
+    luggage: 2,
+    driverLicenseNumber: "DL-492019",
+    nationalIdNumber: "31940211",
+    extraNotes: "Morning handover at 8am"
+  });
+  assert.match(formatted, /Service mode: Self-Drive/);
+  assert.match(formatted, /Driving licence: DL-492019/);
+  assert.match(formatted, /National ID \/ Passport: 31940211/);
 });
 
 

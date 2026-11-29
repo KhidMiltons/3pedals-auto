@@ -191,6 +191,18 @@ a.tile{text-decoration:none;color:inherit}
 .photo-remove:hover{background:#8b1e1e}
 .sell-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .sell-actions .btn{margin-top:0}
+.sell-photo-progress{margin:8px 0 12px;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:7px}
+.sell-photo-progress[hidden]{display:none}
+.sell-photo-progress-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px}
+.sell-photo-progress-head strong{color:var(--gold);font-variant-numeric:tabular-nums}
+.sell-photo-progress-track{width:100%;height:7px;border-radius:999px;background:rgba(255,255,255,.10);overflow:hidden}
+.sell-photo-progress-fill{height:100%;width:0%;border-radius:999px;background:var(--gold);transition:width .22s cubic-bezier(.22,1,.36,1)}
+.sell-photo-progress.is-done .sell-photo-progress-fill{background:#34d399}
+.sell-photo-progress.is-done .sell-photo-progress-head strong{color:#6ee7b7}
+html[data-theme="light"] .sell-photo-progress{background:rgba(255,252,246,.88);border-color:rgba(138,114,62,.28)}
+html[data-theme="light"] .sell-photo-progress-track{background:rgba(138,114,62,.16)}
+html[data-theme="light"] .sell-photo-progress.is-done .sell-photo-progress-fill{background:#157347}
+html[data-theme="light"] .sell-photo-progress.is-done .sell-photo-progress-head strong{color:#157347}
 .promoted-tag{position:absolute;right:12px;top:12px;z-index:3;padding:5px 9px;border:1px solid rgba(227,179,65,.65);border-radius:999px;background:#171513;color:#e3c57b;font:800 11px/1.2 Manrope,system-ui,sans-serif;letter-spacing:.06em}
 .featured-section{margin:34px 0 46px;padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:0 12px 34px rgba(0,0,0,.045)}
 .featured-section[hidden]{display:none!important}
@@ -588,10 +600,10 @@ dialog:has(.journal-modal){width:min(1440px,calc(100vw - 48px));max-width:1440px
 <!-- Optional Meta Pixel is loaded by consent.js only after explicit acceptance. -->
 
 <link rel="stylesheet" href="/dashboard-glass.css?v=20261128-ux1">
-<link rel="stylesheet" href="/index-theme.css?v=20261128-ux1">
-<link rel="stylesheet" href="/account-panel.css?v=20261128-ux1">
-<link rel="stylesheet" href="/site-ux.css?v=20261128-ux1">
-<link rel="stylesheet" href="/header-modern.css?v=20261128-ux1">
+<link rel="stylesheet" href="/index-theme.css?v=20261129-ux3">
+<link rel="stylesheet" href="/account-panel.css?v=20261129-ux1">
+<link rel="stylesheet" href="/site-ux.css?v=20261129-ux3">
+<link rel="stylesheet" href="/header-modern.css?v=20261129-ux3">
 </head>
 <body>
 <!-- Meta Pixel Code (noscript) -->
@@ -705,8 +717,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <p class="meta vehicle-catalog-credit">Suggestions include 14,459 model names from 934 makes across six vehicle types. Missing a vehicle? Enter its make and model above. Vehicle data by <a href="https://vehiclesdb.com" target="_blank" rel="noopener">VehiclesDB</a> (catalog 2026.10.4).</p>
     <label for="sDesc">Description</label><textarea id="sDesc" rows="3" placeholder="Service history, condition, reason for selling"></textarea>
-    <label for="sPhotos">Car photos (up to 15)</label><input id="sPhotos" type="file" accept="image/*" multiple>
-    <p id="sPhotoStatus" class="meta" aria-live="polite">0 of 15 photos selected. You can add up to 15 photos.</p>
+    <label for="sPhotos">Car photos (up to 20)</label><input id="sPhotos" type="file" accept="image/*" multiple>
+    <p id="sPhotoStatus" class="meta" aria-live="polite">0 of 20 photos selected. You can add up to 20 photos.</p>
+    <div id="sPhotoProgressWrap" class="sell-photo-progress" hidden>
+      <div class="sell-photo-progress-head">
+        <span id="sPhotoProgressLabel">Optimizing photos…</span>
+        <strong id="sPhotoProgressPct" aria-live="polite">0%</strong>
+      </div>
+      <div class="sell-photo-progress-track" role="progressbar" id="sPhotoProgressTrack" aria-label="Photo upload and processing progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="sell-photo-progress-fill" id="sPhotoProgressFill" style="width:0%"></div>
+      </div>
+    </div>
     <div id="prev" class="prev" aria-live="polite"></div>
     <label for="sWa">WhatsApp number</label><input id="sWa" type="tel" placeholder="0712 345 678 or +254712345678">
     <p class="meta">Buyers tap a button to chat with you on this number.</p>
@@ -843,7 +864,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 /* Shared auth state is stored only on window to avoid lexical TDZ collisions. */
 window.authMode = window.authMode || "register";
 </script>
-<script src="account-panel.js?v=20261128-ux1"></script>
+<script src="account-panel.js?v=20261129-ux1"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
@@ -879,12 +900,38 @@ function normWa(raw){
   if(String(raw).trim().startsWith("+")&&d.length>=10&&d.length<=15)return d;
   return"";
 }
+function computeShrinkPlan(width,height,fileSizeBytes){
+  if(window.ThreePedalsLogic?.computeAdaptiveShrinkPlan){
+    return window.ThreePedalsLogic.computeAdaptiveShrinkPlan({width,height,fileSizeBytes});
+  }
+  const mb=1024*1024,bytes=Number(fileSizeBytes||0);
+  let maxEdge=1440,quality=0.82;
+  if(bytes>8*mb){maxEdge=1280;quality=0.68}
+  else if(bytes>4*mb){maxEdge=1360;quality=0.72}
+  else if(bytes>1.5*mb){maxEdge=1440;quality=0.76}
+  else if(bytes>350*1024){maxEdge=1440;quality=0.81}
+  else{maxEdge=1440;quality=0.86}
+  const longest=Math.max(width||1,height||1);
+  if(longest>3600&&quality>0.70)quality=Math.max(0.68,Number((quality-0.04).toFixed(2)));
+  const scale=Math.min(1,maxEdge/longest);
+  return {maxEdge,quality,scale,targetWidth:Math.max(1,Math.round(width*scale)),targetHeight:Math.max(1,Math.round(height*scale))};
+}
 function shrink(f){return new Promise((res,rej)=>{
   const u=URL.createObjectURL(f),i=new Image();
-  i.onload=()=>{const m=900,k=Math.min(1,m/Math.max(i.width,i.height)),c=document.createElement("canvas");
-    c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);
-    URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",.72))};
-  i.onerror=()=>{URL.revokeObjectURL(u);rej()};i.src=u})}
+  i.onload=()=>{
+    try{
+      const plan=computeShrinkPlan(i.width,i.height,f?.size||0);
+      const c=document.createElement("canvas");
+      c.width=plan.targetWidth;c.height=plan.targetHeight;
+      const ctx=c.getContext("2d");
+      if(ctx){ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.drawImage(i,0,0,c.width,c.height)}
+      URL.revokeObjectURL(u);
+      res(c.toDataURL("image/jpeg",plan.quality));
+    }catch(err){URL.revokeObjectURL(u);rej(err)}
+  };
+  i.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("Could not decode image"))};
+  i.src=u;
+})}
 const aboutFieldId=key=>key.replace(/_([a-z])/g,(_,c)=>c.toUpperCase());
 function renderAboutSettings(){for(const [key,value] of Object.entries(ABOUT_DEFAULTS)){const el=$(aboutFieldId(key));if(el)el.textContent=siteSettings[key]||value}}
 const publicContactForm=$("publicContactForm");
@@ -1183,9 +1230,9 @@ window.ThreePedalsAccountHost={
   rerenderInventory:()=>typeof render==="function"?render():undefined
 };
 </script>
-<script src="/account-listings-crud.js?v=20261128-ux1"></script>
+<script src="/account-listings-crud.js?v=20261129-ux1"></script>
 <script src="/account-promotions.js?v=20261128-ux1"></script>
-<script src="/account-workspace.js?v=20261128-ux1"></script>
+<script src="/account-workspace.js?v=20261129-ux1"></script>
 <script>
 async function getProjectsAdmin(){
   const {data,error}=await sb.from("projects").select("*").order("created_at",{ascending:false});
@@ -1509,7 +1556,7 @@ async function sendForm(type,data,hp){
 }
 // Sell
 let photos=[];
-const LISTING_PHOTO_LIMIT=15;
+const LISTING_PHOTO_LIMIT=20;
 const modeYard=()=>accountType()==="yard";
 function sellMode(){const yard=modeYard();$("yardFields").hidden=!yard;$("privFields").hidden=yard;if($("sellTypeLabel"))$("sellTypeLabel").textContent=yard?"Car yard / dealer":"Private seller"}
 let VEHICLE_CATALOG=window.VEHICLE_CATALOG_DATA||{version:"",makes:[],models:{}};
@@ -1525,6 +1572,20 @@ function populateSellVehicleFilters(){
 if(VEHICLE_CATALOG.makes.length)populateSellVehicleFilters();
 else window.addEventListener("vehicle-catalog-ready",()=>{VEHICLE_CATALOG=window.VEHICLE_CATALOG_DATA||VEHICLE_CATALOG;populateSellVehicleFilters()},{once:true});
 
+let sellProgressHideTimer=null;
+function setSellPhotoProgress(percent,label,visible=true){
+  const wrap=$("sPhotoProgressWrap"),fill=$("sPhotoProgressFill"),track=$("sPhotoProgressTrack"),pctEl=$("sPhotoProgressPct"),lblEl=$("sPhotoProgressLabel");
+  if(!wrap)return;
+  if(sellProgressHideTimer){clearTimeout(sellProgressHideTimer);sellProgressHideTimer=null}
+  if(!visible){wrap.hidden=true;wrap.classList.remove("is-done");return}
+  const pct=Math.max(0,Math.min(100,Math.round(Number(percent)||0)));
+  wrap.hidden=false;
+  wrap.classList.toggle("is-done",pct>=100);
+  if(fill)fill.style.width=pct+"%";
+  if(track)track.setAttribute("aria-valuenow",String(pct));
+  if(pctEl)pctEl.textContent=pct+"%";
+  if(lblEl&&label)lblEl.textContent=label;
+}
 function renderPhotoPreviews(){
   const box=$("prev");box.innerHTML="";
   $("sPhotoStatus").textContent=`${photos.length} of ${LISTING_PHOTO_LIMIT} photos selected.${photos.length<LISTING_PHOTO_LIMIT?` ${LISTING_PHOTO_LIMIT-photos.length} remaining.`:" Photo limit reached."}`;
@@ -1538,20 +1599,36 @@ function renderPhotoPreviews(){
 }
 $("sPhotos").onchange=async e=>{
   const err=$("sErr"),all=[...e.target.files];err.textContent="";
-  const remaining=LISTING_PHOTO_LIMIT-photos.length;
-  if(all.length>remaining)err.textContent=`You can add ${remaining} more photo${remaining===1?"":"s"}. Extra files were not added.`;
-  for(const f of all.slice(0,remaining)){
+  const cap=window.ThreePedalsLogic?.canAddListingPhotos?window.ThreePedalsLogic.canAddListingPhotos({currentCount:photos.length,incomingCount:all.length,limit:LISTING_PHOTO_LIMIT}):{remaining:Math.max(0,LISTING_PHOTO_LIMIT-photos.length),overflowCount:Math.max(0,all.length-Math.max(0,LISTING_PHOTO_LIMIT-photos.length))};
+  const remaining=cap.remaining;
+  if(cap.overflowCount>0)err.textContent=`You can add ${remaining} more photo${remaining===1?"":"s"} (max ${LISTING_PHOTO_LIMIT}). Extra files were not added.`;
+  const batch=all.slice(0,remaining);
+  if(!batch.length){e.target.value="";return}
+  let processed=0;
+  setSellPhotoProgress(4,`Optimizing photo 1 of ${batch.length}…`,true);
+  for(const f of batch){
     if(photos.length>=LISTING_PHOTO_LIMIT)break;
-    if(!f.type.startsWith("image/")||f.size>15*1024*1024){err.textContent="A file was skipped because it isn't an image or is over 15 MB.";continue}
-    try{const x=await shrink(f);photos.push(x);renderPhotoPreviews()}
+    processed++;
+    if(!f.type.startsWith("image/")||f.size>15*1024*1024){
+      err.textContent="A file was skipped because it isn't an image or is over 15 MB.";
+      setSellPhotoProgress(Math.round((processed/batch.length)*100),`Checked ${processed} of ${batch.length} photos…`,true);
+      continue;
+    }
+    try{
+      setSellPhotoProgress(Math.round(((processed-0.4)/batch.length)*100),`Optimizing photo ${processed} of ${batch.length}…`,true);
+      const x=await shrink(f);photos.push(x);renderPhotoPreviews();
+      setSellPhotoProgress(Math.round((processed/batch.length)*100),`Optimized ${processed} of ${batch.length} photo${batch.length===1?"":"s"}`,true);
+    }
     catch(_){err.textContent="One photo couldn't be read. Try a JPG or PNG."}
   }
+  setSellPhotoProgress(100,`${photos.length} of ${LISTING_PHOTO_LIMIT} photos ready`,true);
+  sellProgressHideTimer=setTimeout(()=>setSellPhotoProgress(0,"",false),1800);
   e.target.value="";
 };
 $("sCancel").onclick=async()=>{
   const confirmed=await window.ThreePedalsAccountUI?.confirm({eyebrow:"SELL YOUR CAR",title:"Cancel this listing?",message:"Your entered vehicle details and selected photos will be cleared.",confirmText:"Clear & cancel",danger:true});
   if(!confirmed)return;
-  $("sellForm").reset();photos=[];renderPhotoPreviews();sellMode();$("sErr").textContent="";$("sOk").hidden=true;show("buy");
+  $("sellForm").reset();photos=[];renderPhotoPreviews();setSellPhotoProgress(0,"",false);sellMode();$("sErr").textContent="";$("sOk").hidden=true;show("buy");
 };
 $("vehicleDocsLink").onclick=e=>{const q=new URLSearchParams();if($("sMake").value)q.set("make",$("sMake").value);if($("sModel").value)q.set("model",[$("sModel").value,$("sVariant").value].filter(Boolean).join(" "));if($("sYear").value)q.set("year",$("sYear").value);if($("sPrice").value)q.set("price",$("sPrice").value);try{sessionStorage.setItem("3pedals:seller-settings",JSON.stringify({...sellerPreferences,seller_name:profileName(),seller_contact:profilePhone()||me?.email||"",seller_logo:sellerPreferences.print_logo_on_documents!==false?profileAvatarUrl():""}))}catch(_){}if(q.toString())e.currentTarget.href="vehicle_documents.html?"+q.toString()};
 $("sBtn").onclick=async()=>{
@@ -1565,10 +1642,12 @@ $("sBtn").onclick=async()=>{
   if(!wa){err.textContent="Enter a valid WhatsApp number, for example 0712 345 678.";return}
   if(yard&&(!v("yName")||!v("yLoc")||!v("yPhone"))){err.textContent="Car yards need a yard name, location and phone number.";return}
   btn.disabled=true;btn.textContent="Uploading photos…";err.textContent="";
+  setSellPhotoProgress(2,`Uploading 0 of ${photos.length} photos to storage…`,true);
   const uploadedPaths=[];
   try{
     const urls=[];
     for(let i=0;i<photos.length;i++){
+      setSellPhotoProgress(Math.round(((i+0.25)/photos.length)*92),`Uploading photo ${i+1} of ${photos.length} to storage…`,true);
       const blob=await (await fetch(photos[i])).blob();
       const photoId=crypto.randomUUID?crypto.randomUUID():`${Date.now()}-${Math.random().toString(36).slice(2)}`;
       const path=`${me.id}/${photoId}-${i}.jpg`;
@@ -1576,7 +1655,9 @@ $("sBtn").onclick=async()=>{
       if(up.error)throw up.error;
       uploadedPaths.push(path);
       urls.push(sb.storage.from("car-photos").getPublicUrl(path).data.publicUrl);
+      setSellPhotoProgress(Math.round(((i+1)/photos.length)*92),`Uploaded ${i+1} of ${photos.length} photos…`,true);
     }
+    setSellPhotoProgress(96,"Saving listing details…",true);
     const {data:userData,error:userError}=await sb.auth.getUser();
     if(userError||!userData?.user?.id)throw new Error("Your login session has expired. Please log in again.");
     const ownerId=userData.user.id;
@@ -1630,9 +1711,12 @@ $("sBtn").onclick=async()=>{
       console.warn("Listing email notification failed:",notificationError);
     }
 
-    $("sellForm").reset();photos=[];$("prev").innerHTML="";sellMode();
+    setSellPhotoProgress(100,"Listing submitted!",true);
+    sellProgressHideTimer=setTimeout(()=>setSellPhotoProgress(0,"",false),1600);
+    $("sellForm").reset();photos=[];renderPhotoPreviews();sellMode();
     ok.textContent="Thank you! Your listing was received. We review every listing before it goes live, and you can follow its status under My account.";ok.hidden=false;
   }catch(e){
+    setSellPhotoProgress(0,"",false);
     if(uploadedPaths.length){try{const cleanup=await sb.storage.from("car-photos").remove(uploadedPaths);if(cleanup.error)console.warn("Could not clean up photos from the failed listing submission:",cleanup.error)}catch(cleanupError){console.warn("Could not clean up photos from the failed listing submission:",cleanupError)}}
     err.textContent="We couldn't submit that listing: "+(e.message||"please try again.")
   }
@@ -2038,7 +2122,7 @@ loadSiteSettings();
   });
 })();
 </script>
-<script defer src="/lib/auto-logic.js?v=20261128-ux1"></script>
+<script defer src="/lib/auto-logic.js?v=20261129-ux1"></script>
 <script defer src="/site-ux.js?v=20261128-ux1"></script>
 </body>
 </html>

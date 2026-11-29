@@ -36,8 +36,7 @@
 }
 
 /* ===== Contact Page ===== */
-#contact .contact-intro-card{position:relative;overflow:hidden;margin:30px 0 24px;padding:clamp(26px,5vw,54px);border:0!important;border-radius:20px;background:transparent!important;background-image:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-#contact .contact-intro-card:before{content:none!important;display:none!important}
+#contact .contact-intro-card{position:relative;overflow:hidden;margin:30px 0 24px;padding:clamp(26px,5vw,54px);border:0!important;border-radius:24px}
 #contact .contact-intro-copy{position:relative;z-index:1;max-width:850px}
 #contact .contact-intro-copy h1{max-width:14em;margin:10px 0 14px;font-size:clamp(34px,5.5vw,58px);line-height:1.08;letter-spacing:-.035em}
 #contact .contact-intro-copy>p{max-width:720px;color:rgba(255,255,255,.78);line-height:1.75}
@@ -135,13 +134,12 @@ a{color:#e4ce9d}
 input::placeholder,textarea::placeholder{color:rgba(255,255,255,.68)!important}
 
 @media(min-width:1280px){main.wrap{width:100%!important;max-width:1280px!important;padding-left:24px!important;padding-right:24px!important}}
-.hero{position:relative;isolation:isolate;overflow:hidden;border:0;border-radius:20px;padding:clamp(56px,6vw,88px) clamp(22px,5vw,70px) clamp(46px,6vw,78px)!important;margin:16px auto 34px!important;width:100%;max-width:100%;min-height:clamp(380px,50vw,620px);display:flex;flex-direction:column;justify-content:center;background:transparent!important;background-image:none!important;box-shadow:none!important}
-.hero:before{content:none!important;display:none!important}
+.hero{position:relative;isolation:isolate;overflow:hidden;border:0;border-radius:24px;padding:clamp(56px,6vw,88px) clamp(22px,5vw,70px) clamp(46px,6vw,78px)!important;margin:16px auto 34px!important;width:100%;max-width:100%;min-height:clamp(380px,50vw,620px);display:flex;flex-direction:column;justify-content:center}
 .hero h1{max-width:11ch!important;color:#fff!important;text-shadow:0 5px 28px rgba(0,0,0,.45)}
 .hero h1:after{background:#e5b96f!important;border-radius:99px}
 .hero p{max-width:38em;color:rgba(255,255,255,.84)!important}
 @media(max-width:760px){
-  .hero{width:100%;margin:8px auto 20px!important;min-height:380px;border-radius:20px!important;padding:28px 20px 26px!important}
+  .hero{width:100%;margin:8px auto 20px!important;min-height:380px;border-radius:24px!important;padding:28px 20px 26px!important}
   .hero h1{font-size:clamp(34px,10vw,52px)!important}
 }
 
@@ -159,42 +157,8 @@ html:not([data-theme="light"]) .journal-photo-viewer {
   backdrop-filter:blur(24px) saturate(130%)!important;
   border-radius:20px!important;
 }
-html:not([data-theme="light"]) .hero,
-html:not([data-theme="light"]) #home .tile,
-html:not([data-theme="light"]) .tiles .tile,
-html:not([data-theme="light"]) .showroom-vehicle-note,
-html:not([data-theme="light"]) .card,
-html:not([data-theme="light"]) .panel,
-html:not([data-theme="light"]) .contact-card,
-html:not([data-theme="light"]) .journal-intro,
-html:not([data-theme="light"]) .journal-card,
-html:not([data-theme="light"]) .journal-entry,
-html:not([data-theme="light"]) .project-intro,
-html:not([data-theme="light"]) .project-card,
-html:not([data-theme="light"]) .project-public-empty,
-html:not([data-theme="light"]) .vehicle-card,
-html:not([data-theme="light"]) .dealer,
-html:not([data-theme="light"]) .featured-panel,
-html:not([data-theme="light"]) .dashboard-card,
-html:not([data-theme="light"]) .contact-form,
-html:not([data-theme="light"]) .filter-panel,
-html:not([data-theme="light"]) .search-panel,
-html:not([data-theme="light"]) .service-card,
-html:not([data-theme="light"]) .booking-card,
-html:not([data-theme="light"]) .garage-card,
-html:not([data-theme="light"]) #autoQuoteRail,
-html:not([data-theme="light"]) :is(.listing,.stat,.promotion-package,.account-fast-loading,.account-load-error):not(#accDlg *) {
-  background:transparent!important;
-  background-color:transparent!important;
-  background-image:none!important;
-  border:0!important;
-  box-shadow:none!important;
-  -webkit-backdrop-filter:none!important;
-  backdrop-filter:none!important;
-  border-radius:20px!important;
-}
 .hero,#home .tile,.tiles .tile,.card,.panel,.contact-card,.journal-intro,.journal-card,.journal-entry,.project-intro,.project-card,.vehicle-card,.dealer,#autoQuoteRail{
-  border-radius:20px;
+  border-radius:24px;
 }
 @media(max-width:800px){
   body{padding-top:0!important}
@@ -268,63 +232,28 @@ html:not([data-theme="light"]) :is(.listing,.stat,.promotion-package,.account-fa
 
 
 
-/* ===== Home Transparent Corner-Lit Cards, Quote Rail & Interactions ===== */
+/* ===== Home Corner-Frame Smoked-Glass Cards, Quote Rail & Interactions ===== */
 #home .hero{display:flex!important;flex-direction:column!important;align-items:flex-start!important}
-html:not([data-theme="light"]) #home .hero,
-html:not([data-theme="light"]) #home .tile,
-html:not([data-theme="light"]) #home .tiles .tile,
-html:not([data-theme="light"]) .tiles .tile,
-html:not([data-theme="light"]) #home .showroom-vehicle-note,
-html:not([data-theme="light"]) #home .auto-quote-rail,
-html:not([data-theme="light"]) #home .journal-intro,
-html:not([data-theme="light"]) #home .project-intro{
-  background:transparent!important;
-  background-color:transparent!important;
-  background-image:none!important;
-  -webkit-backdrop-filter:none!important;
-  backdrop-filter:none!important;
-  border:0!important;
-  border-radius:20px!important;
-  box-shadow:none!important;
-}
 html:not([data-theme="light"]) #home .journal-intro .btn.alt,
 html:not([data-theme="light"]) #home .project-intro .btn.alt{
   background:rgba(255,255,255,.06)!important;
-  background-color:rgba(255,255,255,.08)!important;
+  background-color:rgba(255,255,255,.06)!important;
   background-image:none!important;
-  border:1px solid rgba(255,255,255,.15)!important;
+  border:1px solid rgba(255,255,255,.16)!important;
   color:#f7f4ed!important;
-  -webkit-backdrop-filter:blur(14px) saturate(130%)!important;
-  backdrop-filter:blur(14px) saturate(130%)!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 18px rgba(0,0,0,.18)!important;
-}
-html[data-theme="light"] #home .hero,
-html[data-theme="light"] #home .tile,
-html[data-theme="light"] #home .tiles .tile,
-html[data-theme="light"] #home .auto-quote-rail,
-html[data-theme="light"] #home .journal-intro,
-html[data-theme="light"] #home .project-intro{
-  background:transparent!important;
-  background-color:transparent!important;
-  background-image:none!important;
-  -webkit-backdrop-filter:none!important;
-  backdrop-filter:none!important;
-  border:0!important;
-  box-shadow:none!important;
+  -webkit-backdrop-filter:blur(14px) saturate(125%)!important;
+  backdrop-filter:blur(14px) saturate(125%)!important;
+  box-shadow:0 8px 20px rgba(0,0,0,.22)!important;
 }
 #home .home-with-quote{display:block!important}
 #home .home-with-quote>div{min-width:0!important}
 #home #autoQuoteRail{
   display:block!important;position:relative!important;float:none!important;left:auto!important;top:auto!important;bottom:auto!important;transform:none!important;
   width:min(100%,390px)!important;max-width:100%!important;margin:24px 0 0!important;box-sizing:border-box!important;z-index:2!important;
-  border-radius:20px!important;
+  border-radius:24px!important;
 }
 html:not([data-theme="light"]) #home #autoQuoteRail{
   border:0!important;color:#fff!important;
-  background:transparent!important;
-  background-color:transparent!important;
-  background-image:none!important;
-  box-shadow:none!important;
 }
 html:not([data-theme="light"]) #home #autoQuoteRail .auto-quote-top,
 html:not([data-theme="light"]) #home #autoQuoteRail .auto-quote-footer{
@@ -345,7 +274,7 @@ html:not([data-theme="light"]) #home .auto-quote-label{color:rgba(255,255,255,.9
 @media (hover: hover) and (pointer: fine) and (min-width: 821px){
   :is(button,a,[role=button],summary,.account-pill,.account-icon,.nav-contact):not(header *):not(#accDlg *):not(#accActionDlg *):not(#sellerEditListingDialog *):hover{
     border-color:rgba(255,255,255,.30)!important;
-    box-shadow:0 14px 30px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.14)!important;
+    box-shadow:0 14px 30px rgba(0,0,0,.22)!important;
   }
   :is(button,a,[role=button],.tile,.card,.project-card,.contact-card,.mechanic-card,.journal-card):not(header *):not(#accDlg *):not(#accActionDlg *):not(#sellerEditListingDialog *):hover,
   :is(.tile,.card,.project-card,.contact-card,.mechanic-card,.journal-card):not(header *):not(#accDlg *):not(#accActionDlg *):not(#sellerEditListingDialog *):focus-visible{
@@ -357,29 +286,13 @@ html:not([data-theme="light"]) #home .auto-quote-label{color:rgba(255,255,255,.9
   #home .project-intro:focus-within{
     transform:translateY(-2px)!important;
   }
-  html:not([data-theme="light"]) :is(.card,.tile,#home .tile,.tiles .tile,.project-card,.contact-card,.journal-card,.journal-entry,#home .journal-intro,#home .project-intro):not(#accDlg *):hover{
-    background:transparent!important;
-    background-color:transparent!important;
-    background-image:none!important;
-    border:0!important;
-    box-shadow:none!important;
-    -webkit-backdrop-filter:none!important;
-    backdrop-filter:none!important;
-  }
-  html[data-theme="light"] :is(#home .tile,#home .tiles .tile,#home .journal-intro,#home .project-intro):hover{
-    background:transparent!important;
-    background-color:transparent!important;
-    background-image:none!important;
-    border:0!important;
-    box-shadow:none!important;
-  }
 }
 button:focus-visible,a:focus-visible,[role=button]:focus-visible{outline:2px solid #d3b58f!important;outline-offset:3px!important}
 
 @media(max-width:640px){
   body>header{margin-bottom:12px!important}
   main.wrap{width:100%!important;max-width:100%!important;padding-left:12px!important;padding-right:12px!important}
-  #home .hero{min-height:0!important;padding:24px 17px 22px!important;gap:12px!important;border-radius:20px!important}
+  #home .hero{min-height:0!important;padding:24px 17px 22px!important;gap:12px!important;border-radius:24px!important}
   #home .hero h1{font-size:clamp(1.95rem,8.4vw,2.75rem)!important;line-height:1.08!important;margin:6px 0 10px!important}
   #home .hero p{font-size:13px!important;line-height:1.5!important}
   #home .showroom-actions{gap:8px!important;flex-wrap:wrap!important}
@@ -387,24 +300,20 @@ button:focus-visible,a:focus-visible,[role=button]:focus-visible{outline:2px sol
   #home .showroom-vehicle-note{position:relative!important;inset:auto!important;width:100%!important;margin-top:10px!important}
   #home #autoQuoteRail{width:100%!important;margin:14px 0 0!important}
   #home .tiles,.tiles,.cols,.grid,.vehicle-grid,.journal-grid{gap:10px!important}
-  #home .tile,.tiles .tile,.card,.panel,.service-card,.booking-card,.garage-card,.contact-card,.feature-card,.dealer,.stat{padding:12px!important;border-radius:15px!important}
+  #home .tile,.tiles .tile,.card,.panel,.service-card,.booking-card,.garage-card,.contact-card,.feature-card,.dealer,.stat{padding:12px!important;border-radius:24px!important}
   #home .tile h2,#home .tile h3,.card h2,.card h3,.panel h2,.panel h3{font-size:15px!important;line-height:1.25!important}
 }
 
 /* ===== Footer, Journal Cards, Inputs, & Location Borderless Glass ===== */
-footer,body>footer,footer .wrap{
+footer,body>footer{
   margin-top:auto!important;width:100%;position:relative!important;inset:auto!important;clear:both;
   border:0!important;border-top:0!important;border-bottom:0!important;outline:0!important;
-  background:rgba(20,22,25,.22)!important;color:#c7c0b2!important;
-  -webkit-backdrop-filter:blur(26px) saturate(145%)!important;backdrop-filter:blur(26px) saturate(145%)!important;
   box-shadow:none!important;
-  padding:20px 0 calc(20px + env(safe-area-inset-bottom,0px))!important;
 }
-footer .wrap{display:block}
+footer .wrap{display:block;border:0!important;background:transparent!important;box-shadow:none!important}
 footer::before,footer::after,body>footer::before,body>footer::after{border:0!important;box-shadow:none!important}
 footer a,body>footer a{position:relative}
 #footerBrand,#footerNote{color:inherit}
-@media(max-width:760px){footer,body>footer{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))!important}}
 
 html:not([data-theme="light"]) :is(input,select,textarea):not(#accDlg *):not(#accActionDlg *):not(#sellerEditListingDialog *):not(#uxChatDrawer *){background:rgba(20,20,21,.30)!important;color:inherit!important;border:1px solid rgba(255,255,255,.25)!important;-webkit-backdrop-filter:blur(16px)!important;backdrop-filter:blur(16px)!important}
 input,select,textarea{border-radius:11px}
@@ -598,32 +507,17 @@ html body :is(.journal-title,.article-title,.editorial-title,.article-head h2){f
 @media (hover:hover) and (pointer:fine){.glass-icon-btn:hover{background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important;transform:translateY(-1px);opacity:1!important;color:rgba(255,235,183,.98)!important}}
 #publicWhatsappHero{font-size:0!important;gap:0!important;background:transparent!important}
 #publicWhatsappHero svg{color:rgba(235,207,133,.9)!important}
-#publicWhatsappFab{width:56px!important;height:56px!important;min-width:56px!important;right:18px!important;bottom:calc(18px + env(safe-area-inset-bottom,0px))!important;padding:0!important;color:rgba(235,207,133,.9)!important;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;z-index:20}
-#publicWhatsappFab svg{width:40px!important;height:40px!important}
+#publicWhatsappFab{width:46px!important;height:46px!important;min-width:46px!important;right:20px!important;bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;padding:0!important;color:rgba(235,207,133,.9)!important;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;z-index:954!important}
+#publicWhatsappFab svg{width:32px!important;height:32px!important}
+html[data-theme="light"] .glass-icon-btn,html[data-theme="light"] #publicWhatsappFab,html[data-theme="light"] #publicWhatsappHero svg{color:#8c6510!important}
+@media (hover:hover) and (pointer:fine){html[data-theme="light"] .glass-icon-btn:hover,html[data-theme="light"] #publicWhatsappFab:hover{color:#6e4e08!important}}
 #adminOpen{cursor:pointer!important;background:transparent!important}
 body:has(#home[hidden]) #publicWhatsappFab{display:none!important}
-@media(max-width:600px){#publicWhatsappHero{width:52px!important;height:52px!important;min-width:52px!important}#publicWhatsappFab{width:54px!important;height:54px!important;min-width:54px!important}#publicWhatsappFab svg{width:38px!important;height:38px!important}}
+@media(max-width:600px){#publicWhatsappHero{width:52px!important;height:52px!important;min-width:52px!important}#publicWhatsappFab{width:44px!important;height:44px!important;min-width:44px!important;right:14px!important;bottom:calc(13px + env(safe-area-inset-bottom,0px))!important}#publicWhatsappFab svg{width:30px!important;height:30px!important}}
 @media(prefers-reduced-motion:reduce){.glass-icon-btn{transition:none!important}}
 
-/* ===== Mobile Card Consistency (<= 760px): Transparent Corner-Lit Cards ===== */
+/* ===== Mobile Card Consistency (<= 760px): Smoked Glass + Corner-Frame ===== */
 @media(max-width:760px){
-  html:not([data-theme="light"]) :is(#home .hero,.card,.dealer,.listing,.vehicle-card,.story-card,.journal-card,.journal-entry,
-  .project-card,.project-public-empty,.contact-card,.promotion-package,
-  .stat,.panel,.garage-card,.service-card,.booking-card,
-  .featured-panel,.dashboard-card,.contact-form,.filter-panel,.search-panel,
-  .showroom-vehicle-note,#autoQuoteRail,.about-glass-card,.about-value-card,.contact-intro-card,
-  #home .tile,#home .tiles .tile,.tiles .tile,#home .journal-intro,#home .project-intro,
-  #location .tile,#location .card,#location .panel,#location .location-card,#location .location-panel,
-  #location .contact-card,#location .map-card,#location .location-content,#location .location-info,
-  #location .location-details,#location .location-cta):not(#accDlg *):not(#accActionDlg *):not(#sellerEditListingDialog *){
-    -webkit-backdrop-filter:none!important;
-    backdrop-filter:none!important;
-    background:transparent!important;
-    background-color:transparent!important;
-    background-image:none!important;
-    border:0!important;
-    box-shadow:none!important;
-  }
   html:not([data-theme="light"]) .journal-share-dialog{
     background:rgba(22,23,24,.96)!important;
   }
@@ -652,7 +546,7 @@ body:has(#home[hidden]) #publicWhatsappFab{display:none!important}
 
 /* ===== Balanced Home Screen Cards Grid (3x2 desktop, 2x3 tablet/mobile, zero orphan card) ===== */
 #home{
-  padding-bottom:68px;
+  padding-bottom:36px;
 }
 #home .tiles,
 .tiles{
@@ -721,7 +615,7 @@ body:has(#home[hidden]) #publicWhatsappFab{display:none!important}
 }
 @media(max-width:600px){
   #home{
-    padding-bottom:84px;
+    padding-bottom:28px;
   }
   #home .tiles,
   .tiles{

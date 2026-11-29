@@ -172,7 +172,8 @@
     editDialog.className = "wide";
     editDialog.id = "sellerEditListingDialog";
     editDialog.setAttribute("aria-label", "Edit vehicle listing");
-    editDialog.innerHTML = `<div class="in"><div class="account-dialog-head"><h2>Edit vehicle listing</h2><button type="button" class="btn ghost" id="sellerEditClose">Close</button></div><form id="sellerEditForm"><p class="meta">Add, remove or replace photos. Live listing changes return to review before republishing.</p><div class="two"><div><label for="editListingMake">Make</label><input id="editListingMake" required maxlength="80"></div><div><label for="editListingModel">Model / variant</label><input id="editListingModel" required maxlength="120"></div><div><label for="editListingYear">Year</label><input id="editListingYear" type="number" min="1885" max="2026" required></div><div><label for="editListingPrice">Asking price (KES)</label><input id="editListingPrice" type="number" min="1" required></div><div><label for="editListingKm">Mileage (km)</label><input id="editListingKm" type="number" min="0"></div><div><label for="editListingFuel">Fuel</label><select id="editListingFuel"><option>Petrol</option><option>Diesel</option><option>Hybrid</option><option>Turbo-petrol</option><option>Turbo-diesel</option><option>Full electric</option><option>Petrol hybrid</option><option>Diesel hybrid</option></select></div></div><label for="editListingPhotos">Vehicle photos (up to 15 total)</label><input id="editListingPhotos" type="file" accept="image/*" multiple><p class="meta" id="editListingPhotoCount" aria-live="polite">0 of 15 photos</p><div id="editListingPhotoGallery" class="edit-photo-gallery" aria-live="polite"></div><label for="editListingWhatsapp">WhatsApp number</label><input id="editListingWhatsapp" type="tel" required><label for="editListingDescription">Description</label><textarea id="editListingDescription" rows="4"></textarea><p class="meta" id="sellerEditMessage" role="status" aria-live="polite"></p><div class="acts"><button class="btn" id="sellerEditSave" type="submit">Save changes</button><button class="btn ghost" id="sellerEditCancel" type="button">Cancel</button></div></form></div>`;
+    const EDIT_PHOTO_LIMIT = 20;
+    editDialog.innerHTML = `<div class="in"><div class="account-dialog-head"><h2>Edit vehicle listing</h2><button type="button" class="btn ghost" id="sellerEditClose">Close</button></div><form id="sellerEditForm"><p class="meta">Add, remove or replace photos. Live listing changes return to review before republishing.</p><div class="two"><div><label for="editListingMake">Make</label><input id="editListingMake" required maxlength="80"></div><div><label for="editListingModel">Model / variant</label><input id="editListingModel" required maxlength="120"></div><div><label for="editListingYear">Year</label><input id="editListingYear" type="number" min="1885" max="2026" required></div><div><label for="editListingPrice">Asking price (KES)</label><input id="editListingPrice" type="number" min="1" required></div><div><label for="editListingKm">Mileage (km)</label><input id="editListingKm" type="number" min="0"></div><div><label for="editListingFuel">Fuel</label><select id="editListingFuel"><option>Petrol</option><option>Diesel</option><option>Hybrid</option><option>Turbo-petrol</option><option>Turbo-diesel</option><option>Full electric</option><option>Petrol hybrid</option><option>Diesel hybrid</option></select></div></div><label for="editListingPhotos">Vehicle photos (up to ${EDIT_PHOTO_LIMIT} total)</label><input id="editListingPhotos" type="file" accept="image/*" multiple><p class="meta" id="editListingPhotoCount" aria-live="polite">0 of ${EDIT_PHOTO_LIMIT} photos</p><div id="editListingPhotoGallery" class="edit-photo-gallery" aria-live="polite"></div><label for="editListingWhatsapp">WhatsApp number</label><input id="editListingWhatsapp" type="tel" required><label for="editListingDescription">Description</label><textarea id="editListingDescription" rows="4"></textarea><p class="meta" id="sellerEditMessage" role="status" aria-live="polite"></p><div class="acts"><button class="btn" id="sellerEditSave" type="submit">Save changes</button><button class="btn ghost" id="sellerEditCancel" type="button">Cancel</button></div></form></div>`;
     document.body.appendChild(editDialog);
 
     const editForm = editDialog.querySelector("#sellerEditForm");
@@ -189,14 +190,14 @@
       });
 
     const renderEditPhotoGallery = () => {
-      editPhotoCount.textContent = editPhotoItems.length + " of 15 photos";
+      editPhotoCount.textContent = editPhotoItems.length + " of " + EDIT_PHOTO_LIMIT + " photos";
       editPhotoGallery.innerHTML = editPhotoItems
         .map(
           (item, index) =>
             `<div class="edit-photo-item"><img src="${esc(item.preview || item.url)}" alt="Vehicle photo ${index + 1}" loading="lazy" decoding="async"><button type="button" class="btn ghost" data-remove-edit-photo="${index}" aria-label="Remove photo ${index + 1}">Remove</button></div>`
         )
         .join("");
-      editPhotosInput.disabled = editPhotoItems.length >= 15;
+      editPhotosInput.disabled = editPhotoItems.length >= EDIT_PHOTO_LIMIT;
     };
 
     editPhotoGallery.addEventListener("click", (event) => {
@@ -211,10 +212,10 @@
 
     editPhotosInput.addEventListener("change", () => {
       const chosen = Array.from(editPhotosInput.files || []);
-      if (editPhotoItems.length + chosen.length > 15) {
+      if (editPhotoItems.length + chosen.length > EDIT_PHOTO_LIMIT) {
         editMessage.textContent =
-          "A listing can have up to 15 photos. You can add " +
-          Math.max(0, 15 - editPhotoItems.length) +
+          `A listing can have up to ${EDIT_PHOTO_LIMIT} photos. You can add ` +
+          Math.max(0, EDIT_PHOTO_LIMIT - editPhotoItems.length) +
           " more.";
         editPhotosInput.value = "";
         return;

@@ -22,27 +22,27 @@
           <span>Loading profile…</span>
         </div>
         <div class="seller-mode-switch" aria-label="Marketplace mode">
-          <button type="button" data-buying>Buying</button>
-          <button type="button" class="selected" aria-current="page">Selling</button>
+          <button type="button" data-buying><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Buying</span></button>
+          <button type="button" class="selected" aria-current="page"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2H2v10l9.29 9.29a1 1 0 0 0 1.41 0l7.3-7.3a1 1 0 0 0 0-1.41Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>Selling</span></button>
         </div>
         <div class="seller-nav-label">Workspace</div>
-        <button type="button" class="account-nav-btn active" data-page="overview" aria-current="page"><span>Overview</span></button>
-        <button type="button" class="account-nav-btn" data-page="buying"><span>Buying workspace</span><span class="account-nav-count"></span></button>
-        <button type="button" class="account-nav-btn" data-page="dashboard"><span>Insights</span></button>
+        <button type="button" class="account-nav-btn active" data-page="overview" aria-current="page"><span class="account-nav-main"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Overview</span></span></button>
+        <button type="button" class="account-nav-btn" data-page="buying"><span class="account-nav-main"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span>Buying workspace</span></span><span class="account-nav-count"></span></button>
+        <button type="button" class="account-nav-btn" data-page="dashboard"><span class="account-nav-main"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg><span>Insights</span></span></button>
         <div class="seller-nav-label">Selling &amp; Services</div>
-        <button type="button" class="account-nav-btn" data-page="listings"><span>My listings</span><span class="account-nav-count"></span></button>
-        <button type="button" class="account-nav-btn" data-page="promotions"><span>Promotions</span><span class="account-nav-count"></span></button>
-        <button type="button" class="account-nav-btn" data-page="bookings"><span>Garage bookings</span><span class="account-nav-count"></span></button>
-        <button type="button" class="account-nav-btn" data-page="chauffeur"><span>Chauffeur bookings</span><span class="account-nav-count"></span></button>
-        <button type="button" class="account-nav-btn" data-page="activity"><span>Activity centre</span><span class="account-nav-count"></span></button>
+        <button type="button" class="account-nav-btn" data-page="listings"><span class="account-nav-main"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l2-5h10l2 5"/><path d="M3 11h18v6H3z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg><span>My listings</span></span><span class="account-nav-count"></span></button>
+        <button type="button" class="account-nav-btn" data-page="promotions"><span class="account-nav-main"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>Promotions</span></span><span class="account-nav-count"></span></button>
+        <button type="button" class="account-nav-btn" data-page="bookings"><span class="account-nav-main"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg><span>Garage bookings</span></span><span class="account-nav-count"></span></button>
+        <button type="button" class="account-nav-btn" data-page="chauffeur"><span class="account-nav-main"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 14v7"/><path d="m10.3 11-6-3.5"/><path d="m13.7 11 6-3.5"/></svg><span>Chauffeur bookings</span></span><span class="account-nav-count"></span></button>
+        <button type="button" class="account-nav-btn" data-page="activity"><span class="account-nav-main"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>Activity centre</span></span><span class="account-nav-count"></span></button>
         <div class="seller-nav-label">Account</div>
-        <button type="button" class="account-nav-btn" data-page="settings" data-account-tab="business"><span>Profile</span></button>
-        <button type="button" class="account-nav-btn" data-page="settings" data-account-tab="account"><span>Settings</span></button>
-        <button type="button" class="account-nav-btn" data-seller-signup><span>Seller store URL</span></button>
+        <button type="button" class="account-nav-btn" data-page="settings" data-account-tab="business"><span class="account-nav-main"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span>Profile</span></span></button>
+        <button type="button" class="account-nav-btn" data-page="settings" data-account-tab="account"><span class="account-nav-main"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="8" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg><span>Settings</span></span></button>
+        <button type="button" class="account-nav-btn" data-seller-signup><span class="account-nav-main"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg><span>Seller store URL</span></span></button>
         <div class="account-sidebar-footer">
-          <button type="button" class="ap-btn ap-btn-ghost" id="accThemeToggle">${currentTheme() === "light" ? "Dark theme" : "Light theme"}</button>
-          <button type="button" class="ap-btn ap-btn-ghost" id="accHomeSide">Back to site</button>
-          <button type="button" class="ap-btn ap-btn-ghost" data-signout>Sign out</button>
+          <button type="button" class="ap-btn ap-btn-ghost" id="accThemeToggle"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/></svg><span data-acc-theme-label>${currentTheme() === "light" ? "Dark theme" : "Light theme"}</span></button>
+          <button type="button" class="ap-btn ap-btn-ghost" id="accHomeSide"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Back to site</span></button>
+          <button type="button" class="ap-btn ap-btn-ghost" data-signout><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>Sign out</span></button>
         </div>
       </aside>
       <section class="account-dashboard-main">
@@ -64,7 +64,7 @@
           </div>
           <div class="account-head-actions">
             <span id="accLastSync" class="account-sync-label"></span>
-            <button id="accRefreshTop" type="button" class="ap-btn ap-btn-ghost">Refresh</button>
+            <button id="accRefreshTop" type="button" class="ap-btn ap-btn-ghost"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><polyline points="21 3 21 8 16 8"/></svg><span>Refresh</span></button>
             <button id="accHomeTop" type="button" class="ap-btn ap-btn-ghost" aria-label="Return to homepage" title="Return to homepage">Back to site</button>
             <button id="accCloseTop" type="button" class="ap-icon-close" aria-label="Close account" title="Close account">×</button>
           </div>
@@ -94,12 +94,22 @@
       } catch (_) {}
     }
     const toggle = document.getElementById("accThemeToggle");
-    if (toggle) toggle.textContent = theme === "light" ? "Dark theme" : "Light theme";
+    if (toggle) {
+      const lbl = toggle.querySelector("[data-acc-theme-label]");
+      const nextText = theme === "light" ? "Dark theme" : "Light theme";
+      if (lbl) lbl.textContent = nextText;
+      else toggle.textContent = nextText;
+    }
   }
 
   function syncThemeButton() {
     const toggle = document.getElementById("accThemeToggle");
-    if (toggle) toggle.textContent = currentTheme() === "light" ? "Dark theme" : "Light theme";
+    if (toggle) {
+      const lbl = toggle.querySelector("[data-acc-theme-label]");
+      const nextText = currentTheme() === "light" ? "Dark theme" : "Light theme";
+      if (lbl) lbl.textContent = nextText;
+      else toggle.textContent = nextText;
+    }
   }
 
   function getToastHost() {

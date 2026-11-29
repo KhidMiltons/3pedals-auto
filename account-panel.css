@@ -311,6 +311,10 @@ html[data-theme="light"] .acc-toast-host {
 }
 
 #accDlg .seller-mode-switch button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   min-height: 32px;
   padding: 5px 10px;
   border: 0;
@@ -321,6 +325,13 @@ html[data-theme="light"] .acc-toast-host {
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#accDlg .seller-mode-switch button svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  opacity: 0.85;
 }
 
 #accDlg .seller-mode-switch button:hover {
@@ -365,6 +376,26 @@ html[data-theme="light"] .acc-toast-host {
   transition: background-color 0.16s var(--ap-ease), border-color 0.16s var(--ap-ease), color 0.16s ease;
 }
 
+#accDlg .account-nav-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+#accDlg .account-nav-main svg,
+#accDlg #accountMenu button[data-open-admin] svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  opacity: 0.85;
+}
+
+#accDlg #accountMenu button[data-page].active .account-nav-main svg,
+#accDlg #accountMenu button[data-page][aria-current="page"] .account-nav-main svg {
+  opacity: 1;
+}
+
 #accDlg #accountMenu button[data-page]:hover,
 #accDlg #accountMenu button[data-seller-signup]:hover {
   background: var(--ap-surface-hover);
@@ -405,9 +436,20 @@ html[data-theme="light"] .acc-toast-host {
 }
 
 #accDlg .account-sidebar-footer button {
-  width: 100%;
+  display: inline-flex;
+  align-items: center;
   justify-content: flex-start;
+  gap: 9px;
+  width: 100%;
   min-height: 38px;
+}
+
+#accDlg .account-sidebar-footer button svg,
+#accDlg #accRefreshTop svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  opacity: 0.88;
 }
 
 #accDlg .account-menu-backdrop {

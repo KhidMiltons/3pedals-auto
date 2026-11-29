@@ -11,7 +11,7 @@ html[data-ux="1"][data-theme][lang] body {
   overflow-x: clip !important;
 }
 
-/* 1. Floating Sticky Modern Classic Edge-Lit Navbar Container */
+/* 1. Floating Sticky Modern Classic Corner-Frame Navbar Container */
 html[data-ux="1"][data-theme][lang] body > header,
 html[data-ux="1"][data-theme][lang] body > header.head,
 html[data-ux="1"][data-theme][lang] body > header.top,
@@ -28,17 +28,53 @@ html[data-ux="1"][data-theme][lang] body > .wrap > header.top {
   min-height: 64px !important;
   margin: 14px auto 12px !important;
   padding: 0 !important;
-  border-radius: 28px !important;
+  border-radius: 24px !important;
   border: 0 !important;
-  background-color: rgba(18, 19, 22, 0.64) !important;
+  background-color: rgba(11, 11, 14, 0.34) !important;
   background-image: none !important;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24), inset 0 1px 0 0 rgba(255, 255, 255, 0.16) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(130%) !important;
-  backdrop-filter: blur(22px) saturate(130%) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.20) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(125%) !important;
+  backdrop-filter: blur(18px) saturate(125%) !important;
   color: #f4f0e8 !important;
   isolation: isolate !important;
   overflow: visible !important;
   transition: box-shadow 0.22s ease, background-color 0.22s ease !important;
+}
+
+html[data-ux="1"][data-theme][lang] body > header::before,
+html[data-ux="1"][data-theme][lang] body > header.head::before,
+html[data-ux="1"][data-theme][lang] body > header.top::before,
+html[data-ux="1"][data-theme][lang] body > header.site-header::before,
+html[data-ux="1"][data-theme][lang] body > .wrap > header.top::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  border-radius: 24px !important;
+  padding: 1px !important;
+  pointer-events: none !important;
+  z-index: 4 !important;
+  background:
+    radial-gradient(64px 48px at 0% 0%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.20) 40%, rgba(255, 255, 255, 0.06) 72%, transparent 100%),
+    radial-gradient(64px 48px at 100% 0%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.20) 40%, rgba(255, 255, 255, 0.06) 72%, transparent 100%),
+    radial-gradient(64px 48px at 0% 100%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.18) 40%, rgba(255, 255, 255, 0.05) 72%, transparent 100%),
+    radial-gradient(64px 48px at 100% 100%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.18) 40%, rgba(255, 255, 255, 0.05) 72%, transparent 100%) !important;
+  background-repeat: no-repeat !important;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0) !important;
+  -webkit-mask-composite: xor !important;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0) !important;
+  mask-composite: exclude !important;
+}
+
+html[data-ux="1"][data-theme="light"][lang] body > header::before,
+html[data-ux="1"][data-theme="light"][lang] body > header.head::before,
+html[data-ux="1"][data-theme="light"][lang] body > header.top::before,
+html[data-ux="1"][data-theme="light"][lang] body > header.site-header::before,
+html[data-ux="1"][data-theme="light"][lang] body > .wrap > header.top::before {
+  background:
+    radial-gradient(64px 48px at 0% 0%, rgba(138, 114, 62, 0.40) 0%, rgba(138, 114, 62, 0.26) 40%, rgba(138, 114, 62, 0.08) 72%, transparent 100%),
+    radial-gradient(64px 48px at 100% 0%, rgba(138, 114, 62, 0.40) 0%, rgba(138, 114, 62, 0.26) 40%, rgba(138, 114, 62, 0.08) 72%, transparent 100%),
+    radial-gradient(64px 48px at 0% 100%, rgba(138, 114, 62, 0.36) 0%, rgba(138, 114, 62, 0.22) 40%, rgba(138, 114, 62, 0.06) 72%, transparent 100%),
+    radial-gradient(64px 48px at 100% 100%, rgba(138, 114, 62, 0.36) 0%, rgba(138, 114, 62, 0.22) 40%, rgba(138, 114, 62, 0.06) 72%, transparent 100%) !important;
 }
 
 html[data-ux="1"][data-theme][lang] body > header::after,
@@ -104,7 +140,7 @@ html[data-ux="1"][data-theme][lang] body > .wrap > header.top::after {
   html[data-ux="1"][data-theme][lang] body > header:hover,
   html[data-ux="1"][data-theme][lang] body > .wrap > header.top:hover {
     border: 0 !important;
-    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.30), inset 0 1px 0 0 rgba(229, 185, 111, 0.28) !important;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.40) !important;
   }
 }
 
@@ -113,11 +149,11 @@ html[data-ux="1"][data-theme="light"][lang] body > header.head,
 html[data-ux="1"][data-theme="light"][lang] body > header.top,
 html[data-ux="1"][data-theme="light"][lang] body > header.site-header,
 html[data-ux="1"][data-theme="light"][lang] body > .wrap > header.top {
-  background: rgba(253, 250, 243, 0.88) !important;
-  background-color: rgba(253, 250, 243, 0.88) !important;
+  background: rgba(253, 250, 243, 0.72) !important;
+  background-color: rgba(253, 250, 243, 0.72) !important;
   background-image: none !important;
   border: 0 !important;
-  box-shadow: 0 12px 32px rgba(48, 38, 18, 0.10), inset 0 1px 0 0 rgba(255, 255, 255, 0.96) !important;
+  box-shadow: 0 10px 26px rgba(48, 38, 18, 0.08) !important;
   color: #171512 !important;
 }
 
@@ -143,7 +179,7 @@ html[data-ux="1"][data-theme][lang] body > .wrap > header.top {
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
-  border-radius: 28px !important;
+  border-radius: 24px !important;
 }
 
 /* Re-apply card skin on vehicle_documents.html where header.top has no inner .wrap */
@@ -152,20 +188,20 @@ html[data-ux="1"][data-theme][lang] body > .wrap > header.top {
   max-width: 100% !important;
   margin: 14px auto 16px !important;
   border: 0 !important;
-  border-radius: 28px !important;
-  background-color: rgba(18, 19, 22, 0.64) !important;
+  border-radius: 24px !important;
+  background-color: rgba(11, 11, 14, 0.34) !important;
   background-image: none !important;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24), inset 0 1px 0 0 rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.20) !important;
 }
 
 html[data-ux="1"][data-theme="light"][lang] body > .wrap > header.top {
-  background: rgba(253, 250, 243, 0.88) !important;
+  background: rgba(253, 250, 243, 0.72) !important;
   background-image: none !important;
   border: 0 !important;
-  box-shadow: 0 12px 32px rgba(48, 38, 18, 0.10), inset 0 1px 0 0 rgba(255, 255, 255, 0.96) !important;
+  box-shadow: 0 10px 26px rgba(48, 38, 18, 0.08) !important;
 }
 
-/* 2. Left — Editorial Gold Serif Brand Badge inside Rounded Smoked-Glass Frame */
+/* 2. Left — Boxless Two-Tone Editorial Brand Wordmark */
 html[data-ux="1"][data-theme][lang] body > header :is(.logo, .brand),
 html[data-ux="1"][data-theme][lang] body > .wrap > header.top :is(.logo, .brand) {
   grid-area: auto !important;
@@ -173,79 +209,110 @@ html[data-ux="1"][data-theme][lang] body > .wrap > header.top :is(.logo, .brand)
   position: relative !important;
   display: inline-flex !important;
   align-items: center !important;
+  gap: 0.42em !important;
   flex: 0 0 auto !important;
   width: auto !important;
   max-width: none !important;
   min-width: 0 !important;
   margin: 0 !important;
-  padding: 6px 15px !important;
-  border: 1px solid rgba(255, 255, 255, 0.22) !important;
-  border-radius: 14px !important;
-  background: rgba(255, 255, 255, 0.03) !important;
-  background-color: rgba(255, 255, 255, 0.03) !important;
+  padding: 2px 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
   background-image: none !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  box-shadow: none !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
   -webkit-background-clip: border-box !important;
   background-clip: border-box !important;
-  -webkit-text-fill-color: #dfc384 !important;
-  color: #dfc384 !important;
+  -webkit-text-fill-color: currentColor !important;
+  color: #E5B96F !important;
   font-family: "Sora", "Manrope", system-ui, sans-serif !important;
-  font-size: clamp(15px, 1.3vw, 18.5px) !important;
+  font-size: clamp(16px, 1.4vw, 19.5px) !important;
   font-weight: 700 !important;
-  letter-spacing: 0.04em !important;
-  line-height: 1.08 !important;
-  text-transform: uppercase !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.1 !important;
+  text-transform: none !important;
   text-decoration: none !important;
   text-shadow: 0 1px 10px rgba(0, 0, 0, 0.28) !important;
   white-space: nowrap !important;
   transform: none !important;
   cursor: pointer !important;
-  transition: border-color 0.2s ease, background-color 0.2s ease, opacity 0.2s ease !important;
+  transition: opacity 0.2s ease !important;
+}
+
+html[data-ux="1"][data-theme][lang] body > header :is(.logo, .brand) .ux-brand-lead,
+html[data-ux="1"][data-theme][lang] body > .wrap > header.top :is(.logo, .brand) .ux-brand-lead {
+  color: #E5B96F !important;
+  -webkit-text-fill-color: #E5B96F !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.03em !important;
+}
+
+html[data-ux="1"][data-theme][lang] body > header :is(.logo, .brand) .ux-brand-sep,
+html[data-ux="1"][data-theme][lang] body > .wrap > header.top :is(.logo, .brand) .ux-brand-sep {
+  display: inline-block !important;
+  width: 1px !important;
+  height: 0.85em !important;
+  background: rgba(229, 185, 111, 0.42) !important;
+  border-radius: 99px !important;
+  flex: 0 0 1px !important;
+}
+
+html[data-ux="1"][data-theme][lang] body > header :is(.logo, .brand) .ux-brand-tail,
+html[data-ux="1"][data-theme][lang] body > .wrap > header.top :is(.logo, .brand) .ux-brand-tail {
+  color: rgba(244, 240, 232, 0.94) !important;
+  -webkit-text-fill-color: rgba(244, 240, 232, 0.94) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.015em !important;
 }
 
 html[data-ux="1"][data-theme][lang] body > header :is(.logo, .brand)::before,
-html[data-ux="1"][data-theme][lang] body > .wrap > header.top :is(.logo, .brand)::before {
-  content: none !important;
-  display: none !important;
-}
-
+html[data-ux="1"][data-theme][lang] body > .wrap > header.top :is(.logo, .brand)::before,
 html[data-ux="1"][data-theme][lang] body > header :is(.logo, .brand)::after,
 html[data-ux="1"][data-theme][lang] body > .wrap > header.top :is(.logo, .brand)::after {
-  content: "" !important;
-  display: block !important;
-  position: absolute !important;
-  left: 10px !important;
-  right: 32% !important;
-  bottom: -4px !important;
-  height: 1.5px !important;
-  border-radius: 99px !important;
-  background: rgba(223, 195, 132, 0.62) !important;
-  pointer-events: none !important;
+  content: none !important;
+  display: none !important;
 }
 
 html[data-ux="1"][data-theme="light"][lang] body > header :is(.logo, .brand),
 html[data-ux="1"][data-theme="light"][lang] body > .wrap > header.top :is(.logo, .brand) {
   color: #8b6312 !important;
-  -webkit-text-fill-color: #8b6312 !important;
-  border-color: rgba(138, 114, 62, 0.34) !important;
-  background: rgba(255, 255, 255, 0.65) !important;
-  background-color: rgba(255, 255, 255, 0.65) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  -webkit-text-fill-color: currentColor !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
   text-shadow: none !important;
 }
 
-html[data-ux="1"][data-theme="light"][lang] body > header :is(.logo, .brand)::after,
-html[data-ux="1"][data-theme="light"][lang] body > .wrap > header.top :is(.logo, .brand)::after {
-  background: rgba(158, 116, 21, 0.55) !important;
+html[data-ux="1"][data-theme="light"][lang] body > header :is(.logo, .brand) .ux-brand-lead,
+html[data-ux="1"][data-theme="light"][lang] body > .wrap > header.top :is(.logo, .brand) .ux-brand-lead {
+  color: #8b6312 !important;
+  -webkit-text-fill-color: #8b6312 !important;
+}
+
+html[data-ux="1"][data-theme="light"][lang] body > header :is(.logo, .brand) .ux-brand-sep,
+html[data-ux="1"][data-theme="light"][lang] body > .wrap > header.top :is(.logo, .brand) .ux-brand-sep {
+  background: rgba(138, 114, 62, 0.40) !important;
+}
+
+html[data-ux="1"][data-theme="light"][lang] body > header :is(.logo, .brand) .ux-brand-tail,
+html[data-ux="1"][data-theme="light"][lang] body > .wrap > header.top :is(.logo, .brand) .ux-brand-tail {
+  color: #171512 !important;
+  -webkit-text-fill-color: #171512 !important;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  html[data-ux="1"][data-theme][lang] body > header :is(.logo, .brand):hover {
-    border-color: rgba(223, 195, 132, 0.44) !important;
-    background: rgba(255, 255, 255, 0.05) !important;
-    opacity: 0.96 !important;
+  html[data-ux="1"][data-theme][lang] body > header :is(.logo, .brand):hover,
+  html[data-ux="1"][data-theme][lang] body > .wrap > header.top :is(.logo, .brand):hover {
+    border: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    opacity: 0.86 !important;
     transform: none !important;
   }
 }
@@ -888,10 +955,11 @@ html[data-ux="1"][data-theme][lang] body > header :is(#navToggle, #garageNavTogg
     gap: 8px !important;
   }
   html[data-ux="1"][data-theme][lang] body > header :is(.logo, .brand) {
-    padding: 5px 11px !important;
-    border-radius: 12px !important;
-    font-size: 13.5px !important;
-    letter-spacing: 0.035em !important;
+    padding: 2px 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    font-size: 14.5px !important;
+    letter-spacing: -0.02em !important;
   }
   html[data-ux="1"][data-theme][lang] body > header :is(
     #nav > button, #nav > a.navlink,
@@ -984,34 +1052,15 @@ html[data-ux="1"][data-theme][lang] body > .wrap > header.top .ux-drawer-control
     min-height: 54px !important;
     margin: 0 auto !important;
     padding: 0 !important;
-    border-radius: 22px !important;
+    border-radius: 24px !important;
     border: 0 !important;
-    background: transparent !important;
-    background-color: transparent !important;
+    background: rgba(11, 11, 14, 0.42) !important;
+    background-color: rgba(11, 11, 14, 0.42) !important;
     background-image: none !important;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22) !important;
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-    isolation: auto !important;
-  }
-
-  html[data-ux="1"][data-theme][lang] body > header::before,
-  html[data-ux="1"][data-theme][lang] body > header.head::before,
-  html[data-ux="1"][data-theme][lang] body > header.top::before,
-  html[data-ux="1"][data-theme][lang] body > header.site-header::before,
-  html[data-ux="1"][data-theme][lang] body > .wrap > header.top::before {
-    content: "" !important;
-    position: absolute !important;
-    inset: 0 !important;
-    border-radius: inherit !important;
-    z-index: -1 !important;
-    pointer-events: none !important;
-    background: rgba(18, 19, 22, 0.72) !important;
-    background-color: rgba(18, 19, 22, 0.72) !important;
-    background-image: none !important;
-    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.16) !important;
-    -webkit-backdrop-filter: blur(22px) saturate(130%) !important;
-    backdrop-filter: blur(22px) saturate(130%) !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(125%) !important;
+    backdrop-filter: blur(18px) saturate(125%) !important;
+    isolation: isolate !important;
   }
 
   @media (max-width: 640px) {
@@ -1029,22 +1078,11 @@ html[data-ux="1"][data-theme][lang] body > .wrap > header.top .ux-drawer-control
   html[data-ux="1"][data-theme="light"][lang] body > header.top,
   html[data-ux="1"][data-theme="light"][lang] body > header.site-header,
   html[data-ux="1"][data-theme="light"][lang] body > .wrap > header.top {
-    background: transparent !important;
-    background-color: transparent !important;
+    background: rgba(253, 250, 243, 0.78) !important;
+    background-color: rgba(253, 250, 243, 0.78) !important;
     background-image: none !important;
     border: 0 !important;
     box-shadow: 0 10px 26px rgba(48, 38, 18, 0.10) !important;
-  }
-
-  html[data-ux="1"][data-theme="light"][lang] body > header::before,
-  html[data-ux="1"][data-theme="light"][lang] body > header.head::before,
-  html[data-ux="1"][data-theme="light"][lang] body > header.top::before,
-  html[data-ux="1"][data-theme="light"][lang] body > header.site-header::before,
-  html[data-ux="1"][data-theme="light"][lang] body > .wrap > header.top::before {
-    background: rgba(253, 250, 243, 0.88) !important;
-    background-color: rgba(253, 250, 243, 0.88) !important;
-    background-image: none !important;
-    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.96) !important;
   }
 
   html[data-ux="1"][data-theme][lang] body > header > .wrap,
@@ -1053,7 +1091,7 @@ html[data-ux="1"][data-theme][lang] body > .wrap > header.top .ux-drawer-control
     min-height: 54px !important;
     padding: 7px 14px !important;
     gap: 8px !important;
-    border-radius: 22px !important;
+    border-radius: 24px !important;
   }
 
   html[data-ux="1"][data-theme][lang] body > header :is(.logo, .brand),
@@ -1062,9 +1100,10 @@ html[data-ux="1"][data-theme][lang] body > .wrap > header.top .ux-drawer-control
     margin-right: auto !important;
     min-width: 0 !important;
     max-width: calc(100% - 92px) !important;
-    padding: 5px 11px !important;
-    border-radius: 11px !important;
-    font-size: clamp(11.5px, 3.2vw, 14px) !important;
+    padding: 2px 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    font-size: clamp(14px, 3.6vw, 16.5px) !important;
     overflow: hidden !important;
     text-overflow: ellipsis !important;
   }
@@ -1150,15 +1189,13 @@ html[data-ux="1"][data-theme][lang] body > .wrap > header.top .ux-drawer-control
     padding: 8px 9px 9px !important;
     gap: 2px !important;
     border-radius: 16px !important;
-    border: 0 !important;
-    background: rgba(13, 13, 16, 0.90) !important;
-    background-color: rgba(13, 13, 16, 0.90) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    background: rgba(11, 11, 14, 0.96) !important;
+    background-color: rgba(11, 11, 14, 0.96) !important;
     background-image: none !important;
-    box-shadow:
-      0 24px 54px -10px rgba(0, 0, 0, 0.74),
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.14) !important;
-    -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
-    backdrop-filter: blur(28px) saturate(180%) !important;
+    box-shadow: 0 24px 54px -10px rgba(0, 0, 0, 0.78) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(130%) !important;
+    backdrop-filter: blur(28px) saturate(130%) !important;
     isolation: auto !important;
     opacity: 1 !important;
     visibility: visible !important;

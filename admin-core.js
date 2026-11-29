@@ -130,7 +130,10 @@
     } catch (_) {}
     const btn = $("adminThemeToggle");
     if (btn) {
-      btn.textContent = next === "light" ? "Dark theme" : "Light theme";
+      const lbl = btn.querySelector("[data-admin-theme-label]");
+      const nextText = next === "light" ? "Dark theme" : "Light theme";
+      if (lbl) lbl.textContent = nextText;
+      else btn.textContent = nextText;
       btn.setAttribute("aria-pressed", String(next === "light"));
     }
   }

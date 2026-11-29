@@ -334,9 +334,22 @@
     `;
   }
 
+  function formatHeaderBrand(header) {
+    const brandEl = header.querySelector(":scope > .wrap > :is(.logo, .brand), :scope > .headin > :is(.logo, .brand), :scope > :is(.logo, .brand)");
+    if (!brandEl || brandEl.dataset.uxBrandFormatted === "1") return;
+    const raw = (brandEl.textContent || "").replace(/\s+/g, " ").trim();
+    const match = raw.match(/^(3\s+Pedals)(?:\s+(.+))?$/i);
+    if (!match) return;
+    const lead = "3 Pedals";
+    const tail = (match[2] || "Auto KE").trim();
+    brandEl.dataset.uxBrandFormatted = "1";
+    brandEl.innerHTML = `<span class="ux-brand-lead">${escapeHtml(lead)}</span> <span class="ux-brand-sep" aria-hidden="true"></span> <span class="ux-brand-tail">${escapeHtml(tail)}</span>`;
+  }
+
   function initHeaderControls() {
     const header = document.querySelector("body > header, body > .wrap > header.top");
     if (!header) return;
+    formatHeaderBrand(header);
     const path = location.pathname.toLowerCase();
 
     const homeNav = header.querySelector("#nav");

@@ -12,20 +12,31 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{color-scheme:dark;--bg:#08090b;--panel:rgba(20,22,25,.56);--ink:#f5f1e6;--muted:#b4ad9c;--gold:#d7bd83;--line:rgba(255,255,255,.15)}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:transparent;color:var(--ink);font:15px/1.6 Manrope,Arial,sans-serif}.wrap{width:min(1080px,calc(100% - 32px));margin:auto}a{color:var(--gold)}.hero{padding:26px 0 18px}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.16em}.hero h1{font:700 clamp(34px,5.4vw,54px)/1.06 "Sora",Manrope,system-ui,sans-serif;margin:8px 0}.hero p,.muted{color:var(--muted)}.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.tabs button,.btn{border:1px solid var(--line);border-radius:10px;padding:11px 15px;color:var(--ink);background:var(--panel);font:700 14px Manrope;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}.tabs button.active,.btn.primary{background:var(--gold);color:#151515;border-color:transparent}.panel{padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--panel);-webkit-backdrop-filter:blur(18px) saturate(130%);backdrop-filter:blur(18px) saturate(130%);box-shadow:0 16px 40px rgba(0,0,0,.22);margin-bottom:22px}.panel h2{font:700 24px "Sora",Manrope,system-ui,sans-serif;margin:0 0 6px}.docform[hidden],#preview[hidden]{display:none}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 16px}.full{grid-column:1/-1}label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}input,select,textarea{width:100%;background:rgba(0,0,0,.28);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:11px;font:inherit}textarea{min-height:82px;resize:vertical}option{background:#151515}.checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.check{display:flex;align-items:flex-start;gap:9px;padding:10px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.04)}.check input{width:auto;margin-top:5px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.note{font-size:12px;color:var(--muted)}#paper{background:#fff;color:#171717;border-radius:8px;padding:34px;margin-top:18px}#paper h1,#paper h2{font-family:"Sora","Manrope",system-ui,sans-serif;color:#171717}#paper h1{font-size:27px;text-align:center}#paper h2{font-size:17px;border-bottom:1px solid #aaa;padding-bottom:5px;margin-top:24px}#paper p,#paper li{line-height:1.65}#paper .line{display:inline-block;min-width:170px;border-bottom:1px solid #555;min-height:1.3em}#paper .rows{width:100%;border-collapse:collapse}#paper .rows td,#paper .rows th{border:1px solid #aaa;padding:8px;text-align:left;vertical-align:top}#paper .signatures{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:45px}.source-list{font-size:12px}.footer{padding:24px 0 42px;color:var(--muted);font-size:12px}
-.doc-progress-card{position:sticky;top:88px;z-index:18;margin:12px 0 6px;padding:13px 16px;border-radius:16px;background:rgba(16,19,26,.88);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 14px 32px rgba(0,0,0,.28);-webkit-backdrop-filter:blur(20px) saturate(135%);backdrop-filter:blur(20px) saturate(135%);display:flex;flex-direction:column;gap:9px}
+.doc-progress-card{position:sticky;top:14px;z-index:18;margin:12px 0 6px;padding:13px 16px;border-radius:16px;background:rgba(16,19,26,.88);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 14px 32px rgba(0,0,0,.28);-webkit-backdrop-filter:blur(20px) saturate(135%);backdrop-filter:blur(20px) saturate(135%);display:flex;flex-direction:column;gap:9px}
 .doc-progress-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .doc-progress-title{display:flex;align-items:center;gap:10px;min-width:0}
-.doc-progress-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(215,189,131,.14);color:var(--gold);flex:0 0 34px}
+.doc-progress-icon{width:34px;height:34px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;background:rgba(215,189,131,.14);color:var(--gold);flex:0 0 34px}
+.doc-progress-icon svg{display:block;margin:0}
 .doc-progress-title strong{display:block;font:700 14px/1.2 "Sora","Manrope",system-ui,sans-serif;color:var(--ink)}
-.doc-progress-title span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.doc-progress-title > div > span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
 .doc-progress-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .doc-progress-count{font:700 13px/1 Manrope,system-ui,sans-serif;color:var(--gold);font-variant-numeric:tabular-nums}
 .doc-progress-card.is-complete .doc-progress-count{color:#6ee7b7}
+.doc-progress-card.is-blocked .doc-progress-count{color:#fca5a5}
 .doc-progress-jump{min-height:34px;padding:6px 12px;border-radius:9px;border:1px solid rgba(215,189,131,.38);background:rgba(215,189,131,.12);color:var(--gold);font:700 12px/1 Manrope,system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .doc-progress-jump[hidden]{display:none}
 .doc-progress-track{width:100%;height:7px;border-radius:999px;background:rgba(255,255,255,.10);overflow:hidden}
 .doc-progress-fill{height:100%;width:0%;border-radius:999px;background:#dfc070;transition:width .25s cubic-bezier(.22,1,.36,1),background-color .25s ease}
 .doc-progress-card.is-complete .doc-progress-fill{background:#34d399}
+.doc-progress-card.is-blocked .doc-progress-fill{background:#f87171}
+.doc-status-banner{margin:12px 0 0;padding:10px 13px;border-radius:10px;border:1px solid rgba(215,189,131,.36);background:rgba(215,189,131,.10);color:var(--ink);font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px}
+.doc-status-banner[hidden]{display:none}
+.doc-status-banner.is-error{border-color:rgba(248,113,113,.55);background:rgba(220,38,38,.14);color:#fecaca}
+.doc-status-banner.is-ok{border-color:rgba(52,211,153,.45);background:rgba(16,185,129,.12);color:#bbf7d0}
+.doc-field-error{display:block;margin-top:5px;color:#fca5a5;font-size:12px;font-weight:600}
+.doc-field-error[hidden]{display:none}
+input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#f87171!important;box-shadow:0 0 0 1px rgba(248,113,113,.35)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px}
 @media(max-width:1023px){.doc-progress-card{top:74px}}
 @media(max-width:640px){.grid,.checklist{grid-template-columns:1fr}.full{grid-column:auto}.panel{padding:16px}#paper{padding:20px}.doc-progress-card{top:74px;padding:11px 13px}}
 @media print{body{background:#fff;color:#171717}body::before{display:none!important}.top,.hero,.tabs,.docform,.footer,#preview>h2,#printButton,.doc-progress-card{display:none!important}.wrap{width:100%;margin:0}.panel{border:0;background:#fff;box-shadow:none;padding:0;margin:0}#preview[hidden]{display:none!important}#preview:not([hidden]){display:block!important}#paper{margin:0;padding:0;border-radius:0}.note{display:none}}
@@ -36,7 +47,7 @@ html[data-theme="light"] body{color:#171512!important}
 html[data-theme="light"] .eyebrow,
 html[data-theme="light"] a{color:#7c580a}
 html[data-theme="light"] .tabs button:not(.active),
-html[data-theme="light"] .btn:not(.primary){color:#2b261d!important;background:rgba(255,252,246,.86)!important;border-color:rgba(138,114,62,.32)!important}
+html[data-theme="light"] .btn:not(.primary):not(.ux-btn-danger){color:#2b261d!important;background:rgba(255,252,246,.86)!important;border-color:rgba(138,114,62,.32)!important}
 html[data-theme="light"] .tabs button.active,
 html[data-theme="light"] .btn.primary{background:#c8aa62!important;color:#171512!important;border-color:rgba(138,114,62,.32)!important}
 html[data-theme="light"] .panel{background:rgba(255,252,246,.86)!important;color:#171512!important;border-color:rgba(138,114,62,.28)!important;box-shadow:0 16px 40px rgba(48,38,18,.09),inset 0 1px rgba(255,255,255,.92)!important;-webkit-backdrop-filter:blur(18px) saturate(125%);backdrop-filter:blur(18px) saturate(125%)}
@@ -58,14 +69,21 @@ html[data-theme="light"] .doc-progress-title strong{color:#171512}
 html[data-theme="light"] .doc-progress-title span{color:#575145}
 html[data-theme="light"] .doc-progress-count{color:#8c6510}
 html[data-theme="light"] .doc-progress-card.is-complete .doc-progress-count{color:#157347}
+html[data-theme="light"] .doc-progress-card.is-blocked .doc-progress-count{color:#b91c1c}
 html[data-theme="light"] .doc-progress-jump{background:rgba(158,116,21,.10);border-color:rgba(138,114,62,.34);color:#8c6510}
 html[data-theme="light"] .doc-progress-track{background:rgba(138,114,62,.16)}
 html[data-theme="light"] .doc-progress-fill{background:#9e7415}
 html[data-theme="light"] .doc-progress-card.is-complete .doc-progress-fill{background:#157347}
+html[data-theme="light"] .doc-progress-card.is-blocked .doc-progress-fill{background:#dc2626}
+html[data-theme="light"] .doc-status-banner.is-error{border-color:rgba(185,28,28,.45);background:rgba(220,38,38,.09);color:#991b1b}
+html[data-theme="light"] .doc-status-banner.is-ok{border-color:rgba(21,128,61,.40);background:rgba(21,128,61,.09);color:#14532d}
+html[data-theme="light"] .doc-field-error{color:#b91c1c}
+html[data-theme="light"] input.is-invalid,html[data-theme="light"] select.is-invalid,html[data-theme="light"] textarea.is-invalid{border-color:#dc2626!important}
 </style>
-<link rel="stylesheet" href="/site-theme.css?v=20261128-ux1">
-<link rel="stylesheet" href="/site-ux.css?v=20261128-ux1">
-<link rel="stylesheet" href="/header-modern.css?v=20261128-ux1">
+<link rel="stylesheet" href="/site-theme.css?v=20261129-ux1">
+<link rel="stylesheet" href="/site-ux.css?v=20261129-ux3">
+<link rel="stylesheet" href="/header-modern.css?v=20261129-ux3">
+<script defer src="/vendor/jspdf.umd.min.js"></script>
 </head>
 <body><div class="wrap">
 <header class="top"><a class="brand" href="/">3 Pedals Auto KE</a><a class="back" href="/#sell"><svg class="ux-svg-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> Back to Sell Your Car</a></header>
@@ -75,11 +93,11 @@ html[data-theme="light"] .doc-progress-card.is-complete .doc-progress-fill{backg
       <span class="doc-progress-icon" aria-hidden="true"><svg class="ux-svg-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg></span>
       <div>
         <strong>Inspection form progress</strong>
-        <span id="docInspectBreakdown">Vehicle &amp; inspector: 1/4 · Observations: 0/12 · Road test pending</span>
+        <span id="docInspectBreakdown">Required vehicle details: 1/5 · Observations: 0/12 · Road test pending</span>
       </div>
     </div>
     <div class="doc-progress-meta">
-      <span class="doc-progress-count" id="docInspectPct" aria-live="polite">6% (1/17)</span>
+      <span class="doc-progress-count" id="docInspectPct" aria-live="polite">6% (1/18)</span>
       <button type="button" class="doc-progress-jump" id="docJumpInspectionBtn">Open inspection form</button>
     </div>
   </div>
@@ -90,10 +108,11 @@ html[data-theme="light"] .doc-progress-card.is-complete .doc-progress-fill{backg
 <section class="hero"><span class="eyebrow">SELLING SUPPORT</span><h1>Vehicle documents</h1><p>Prepare a print-ready draft agreement, logbook due-diligence checklist, or vehicle inspection report. Your entries stay in this browser and are not uploaded to 3 Pedals Auto KE.</p></section>
 <div class="tabs" role="tablist" aria-label="Document templates"><button class="active" data-doc="agreement" type="button">Sale agreement draft</button><button data-doc="checklist" type="button">Logbook checklist</button><button data-doc="inspection" type="button">Inspection report</button></div>
 <section class="panel">
-<form class="docform" id="agreement" data-form="agreement"><h2>Kenya motor vehicle sale agreement draft</h2><p class="note">Complete the details agreed by both parties. Review the final draft before signing.</p><div class="grid">
-<div><label>Seller full name</label><input name="seller" required></div><div><label>Seller ID / registration number (optional)</label><input name="sellerId"></div><div><label>Seller phone or email</label><input name="sellerContact"></div><div><label>Buyer full name</label><input name="buyer" required></div><div><label>Buyer ID / registration number (optional)</label><input name="buyerId"></div><div><label>Buyer phone or email</label><input name="buyerContact"></div>
-<div><label>Registration number</label><input name="registration" required></div><div><label>Chassis / VIN</label><input name="chassis"></div><div><label>Engine number</label><input name="engine"></div><div><label>Make and model</label><input name="makeModel" required></div><div><label>Year</label><input name="year" type="number" min="1900" max="2100"></div><div><label>Odometer reading (km)</label><input name="mileage" type="number" min="0"></div><div><label>Agreed price (KES)</label><input name="price" type="number" min="0" required></div><div><label>Deposit received (KES)</label><input name="deposit" type="number" min="0" value="0"></div><div><label>Agreement date</label><input name="date" type="date" required></div><div><label>Handover date / terms</label><input name="handover"></div><div class="full"><label>Payment terms and balance due</label><textarea name="payment" placeholder="State the payment method, amounts and when any balance is due."></textarea></div><div class="full"><label>Seller payment details</label><textarea name="bankDetails" placeholder="Optional bank or payment details"></textarea></div><div class="full"><label>Known defects, included items, or other terms disclosed</label><textarea name="disclosures" placeholder="Describe known issues and any agreed conditions."></textarea></div><div><label>Witness name (optional)</label><input name="witness"></div><div><label>Handover location (optional)</label><input name="location"></div></div><div class="actions"><button class="btn primary" type="submit">Prepare and print agreement</button></div></form>
-<form class="docform" id="checklist" data-form="checklist" hidden><h2>Logbook and vehicle due-diligence checklist</h2><p class="note">Use official NTSA/eCitizen services to verify current registration details. A checklist cannot confirm title, clear finance, or replace an official transfer.</p><div class="grid"><div><label>Registration number</label><input name="registration" required></div><div><label>Chassis / VIN</label><input name="chassis"></div><div><label>Seller / registered owner name</label><input name="owner"></div><div><label>Inspection date</label><input name="date" type="date" required></div></div><div class="checklist">
+<div id="docFormStatus" class="doc-status-banner" role="alert" aria-live="polite" hidden></div>
+<form class="docform" id="agreement" data-form="agreement" novalidate><h2>Kenya motor vehicle sale agreement draft</h2><p class="note">Complete the details agreed by both parties. Review the final draft before signing.</p><div class="grid">
+<div><label>Seller full name *</label><input name="seller" required minlength="2"></div><div><label>Seller ID / registration number (optional)</label><input name="sellerId"></div><div><label>Seller phone or email</label><input name="sellerContact"></div><div><label>Buyer full name *</label><input name="buyer" required minlength="2"></div><div><label>Buyer ID / registration number (optional)</label><input name="buyerId"></div><div><label>Buyer phone or email</label><input name="buyerContact"></div>
+<div><label>Registration number *</label><input name="registration" required minlength="3"></div><div><label>Chassis / VIN *</label><input name="chassis" required minlength="5" placeholder="e.g. ZSU60-0048192"></div><div><label>Engine number</label><input name="engine"></div><div><label>Make and model *</label><input name="makeModel" required minlength="2"></div><div><label>Year</label><input name="year" type="number" min="1900" max="2100"></div><div><label>Odometer reading (km)</label><input name="mileage" type="number" min="0"></div><div><label>Agreed price (KES) *</label><input name="price" type="number" min="1" required></div><div><label>Deposit received (KES)</label><input name="deposit" type="number" min="0" value="0"></div><div><label>Agreement date *</label><input name="date" type="date" required></div><div><label>Handover date / terms</label><input name="handover"></div><div class="full"><label>Payment terms and balance due</label><textarea name="payment" placeholder="State the payment method, amounts and when any balance is due."></textarea></div><div class="full"><label>Seller payment details</label><textarea name="bankDetails" placeholder="Optional bank or payment details"></textarea></div><div class="full"><label>Known defects, included items, or other terms disclosed</label><textarea name="disclosures" placeholder="Describe known issues and any agreed conditions."></textarea></div><div><label>Witness name (optional)</label><input name="witness"></div><div><label>Handover location (optional)</label><input name="location"></div></div><div class="actions"><button class="btn primary" type="submit"><svg class="ux-svg-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>Prepare &amp; print agreement</span></button><button class="btn" type="button" data-download-pdf="agreement"><svg class="ux-svg-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Download as PDF</span></button><button class="btn ux-btn-danger" type="button" data-clear-form="agreement"><svg class="ux-svg-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>Clear Form</span></button></div></form>
+<form class="docform" id="checklist" data-form="checklist" hidden novalidate><h2>Logbook and vehicle due-diligence checklist</h2><p class="note">Use official NTSA/eCitizen services to verify current registration details. A checklist cannot confirm title, clear finance, or replace an official transfer.</p><div class="grid"><div><label>Registration number *</label><input name="registration" required minlength="3"></div><div><label>Chassis / VIN *</label><input name="chassis" required minlength="5" placeholder="e.g. ZSU60-0048192"></div><div><label>Seller / registered owner name *</label><input name="owner" required minlength="2"></div><div><label>Inspection date *</label><input name="date" type="date" required></div></div><div class="checklist">
 <label class="check"><input type="checkbox" name="checks" value="Registration and owner details checked against the current official NTSA/eLogbook record"> Registration and owner details checked against the current official NTSA/eLogbook record</label>
 <label class="check"><input type="checkbox" name="checks" value="Chassis/VIN on vehicle physically matches the registration record"> Chassis/VIN on vehicle physically matches the registration record</label>
 <label class="check"><input type="checkbox" name="checks" value="Engine number checked against available vehicle documents"> Engine number checked against available vehicle documents</label>
@@ -104,14 +123,14 @@ html[data-theme="light"] .doc-progress-card.is-complete .doc-progress-fill{backg
 <label class="check"><input type="checkbox" name="checks" value="Service records, keys, and accessories reviewed"> Service records, keys, and accessories reviewed</label>
 <label class="check"><input type="checkbox" name="checks" value="Vehicle condition inspected independently"> Vehicle condition inspected independently</label>
 <label class="check"><input type="checkbox" name="checks" value="Parties agreed how to complete official ownership transfer and handover"> Parties agreed how to complete official ownership transfer and handover</label>
-</div><div class="grid"><div class="full"><label>Notes / follow-up required</label><textarea name="notes"></textarea></div><div><label>Prepared by</label><input name="preparedBy"></div><div><label>Buyer / reviewer initials (optional)</label><input name="initials"></div></div><p class="note">Official checks: <a href="https://serviceportal.ntsa.go.ke/" target="_blank" rel="noopener">NTSA service portal</a> · <a href="https://app.ntsa.go.ke/eLogbooksensitization/" target="_blank" rel="noopener">eLogbook guidance</a> · <a href="https://www.kenyalaw.org/kl/fileadmin/pdfdownloads/Acts/TrafficAct_Cap.403_No.37and38of2012Amendments.pdf" target="_blank" rel="noopener">Kenya Traffic Act (Cap. 403)</a></p><div class="actions"><button class="btn primary" type="submit">Prepare and print checklist</button></div></form>
-<form class="docform" id="inspection" data-form="inspection" hidden><h2>Vehicle inspection report</h2><p class="note">A record of observations at the inspection time; it is not a warranty or a substitute for an independent professional inspection.</p><div class="grid"><div><label>Vehicle registration</label><input name="registration" required></div><div><label>Make / model / year</label><input name="vehicle" required></div><div><label>Chassis / VIN (optional)</label><input name="chassis"></div><div><label>Odometer (km)</label><input name="mileage" type="number" min="0"></div><div><label>Inspection date</label><input name="date" type="date" required></div><div><label>Inspector / workshop</label><input name="inspector" required></div></div><div class="grid" id="inspectionChecks"></div><div class="grid"><div><label>Road test</label><select name="roadTest"><option>Not performed</option><option>Performed</option><option>Not safe / not suitable</option></select></div><div><label>Overall recommendation</label><select name="recommendation"><option>Further checks recommended</option><option>Repairs recommended before purchase</option><option>No major concern observed during this inspection</option></select></div><div class="full"><label>Additional observations / limitations</label><textarea name="limitations"></textarea></div></div><div class="actions"><button class="btn primary" type="submit">Prepare and print inspection report</button></div></form>
+</div><div class="grid"><div class="full"><label>Notes / follow-up required</label><textarea name="notes"></textarea></div><div><label>Prepared by</label><input name="preparedBy"></div><div><label>Buyer / reviewer initials (optional)</label><input name="initials"></div></div><p class="note">Official checks: <a href="https://serviceportal.ntsa.go.ke/" target="_blank" rel="noopener">NTSA service portal</a> · <a href="https://app.ntsa.go.ke/eLogbooksensitization/" target="_blank" rel="noopener">eLogbook guidance</a> · <a href="https://www.kenyalaw.org/kl/fileadmin/pdfdownloads/Acts/TrafficAct_Cap.403_No.37and38of2012Amendments.pdf" target="_blank" rel="noopener">Kenya Traffic Act (Cap. 403)</a></p><div class="actions"><button class="btn primary" type="submit"><svg class="ux-svg-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>Prepare &amp; print checklist</span></button><button class="btn" type="button" data-download-pdf="checklist"><svg class="ux-svg-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Download as PDF</span></button><button class="btn ux-btn-danger" type="button" data-clear-form="checklist"><svg class="ux-svg-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>Clear Form</span></button></div></form>
+<form class="docform" id="inspection" data-form="inspection" hidden novalidate><h2>Vehicle inspection report</h2><p class="note">A record of observations at the inspection time; it is not a warranty or a substitute for an independent professional inspection. All required vehicle fields (*) must be filled before completion reaches 100%.</p><div class="grid"><div><label>Vehicle registration *</label><input name="registration" required minlength="3"></div><div><label>Make / model / year *</label><input name="vehicle" required minlength="3"></div><div><label>Chassis / VIN *</label><input name="chassis" required minlength="5" placeholder="e.g. ZSU60-0048192"></div><div><label>Odometer (km)</label><input name="mileage" type="number" min="0"></div><div><label>Inspection date *</label><input name="date" type="date" required></div><div><label>Inspector / workshop *</label><input name="inspector" required minlength="2"></div></div><div class="grid" id="inspectionChecks"></div><div class="grid"><div><label>Road test</label><select name="roadTest"><option>Not performed</option><option>Performed</option><option>Not safe / not suitable</option></select></div><div><label>Overall recommendation</label><select name="recommendation"><option>Further checks recommended</option><option>Repairs recommended before purchase</option><option>No major concern observed during this inspection</option></select></div><div class="full"><label>Additional observations / limitations</label><textarea name="limitations"></textarea></div></div><div class="actions"><button class="btn primary" type="submit"><svg class="ux-svg-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>Prepare &amp; print inspection report</span></button><button class="btn" type="button" data-download-pdf="inspection"><svg class="ux-svg-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Download as PDF</span></button><button class="btn ux-btn-danger" type="button" data-clear-form="inspection"><svg class="ux-svg-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>Clear Form</span></button></div></form>
 </section>
-<section id="preview" class="panel" hidden><h2>Print preview</h2><div id="paper"></div><div class="actions" id="printButton"><button class="btn primary" type="button" onclick="window.print()">Print / Save as PDF</button></div></section>
+<section id="preview" class="panel" hidden><h2>Document preview</h2><div id="paper"></div><div class="actions" id="printButton"><button class="btn primary" type="button" onclick="window.print()"><svg class="ux-svg-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>Print preview</span></button><button class="btn" type="button" id="previewDownloadPdfBtn"><svg class="ux-svg-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Download as PDF</span></button></div></section>
 <p class="note">These editable templates are general transaction aids, not legal advice. Confirm current NTSA requirements and obtain independent legal or mechanical advice where appropriate. Do not sign a blank or incomplete agreement.</p>
 </div>
 <footer class="ux-site-footer no-print"><div class="wrap">© <span data-ux-year>2026</span> 3 Pedals Auto KE · Vehicle documents.</div></footer>
-<script src="/lib/auto-logic.js?v=20261128-ux1"></script>
+<script src="/lib/auto-logic.js?v=20261129-ux1"></script>
 <script>
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pretty=s=>String(s||"").replaceAll("_"," ");
@@ -137,21 +156,252 @@ document.querySelectorAll('[data-form] input[name="date"]').forEach(x=>x.value=(
 const items=["Engine","Transmission / clutch","Brakes","Steering","Suspension","Tyres / wheels","Electrical / lights","Body / paint","Chassis / structure","Interior / safety equipment","Air conditioning","Documents / identifiers"];
 document.getElementById("inspectionChecks").innerHTML=items.map((x,i)=>`<div><label>${x}</label><select name="check_${i}"><option>Not checked</option><option>Good at time of inspection</option><option>Attention required</option><option>Not applicable</option></select><input name="note_${i}" aria-label="${x} notes" placeholder="Notes / findings"></div>`).join("");
 const val=(form,key)=>form.elements.namedItem(key)?.value?.trim()||"";
-const docProgressCard=document.getElementById("docInspectionProgress"),docProgressTrack=document.getElementById("docInspectProgressTrack"),docProgressFill=document.getElementById("docInspectProgressFill"),docProgressPct=document.getElementById("docInspectPct"),docProgressBreakdown=document.getElementById("docInspectBreakdown"),docJumpBtn=document.getElementById("docJumpInspectionBtn"),inspectionForm=document.getElementById("inspection");
-function activateDocTab(docKey){const target=document.querySelector(`.tabs button[data-doc="${docKey}"]`)?docKey:"agreement";document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("active",x.dataset.doc===target));document.querySelectorAll(".docform").forEach(x=>x.hidden=x.id!==target);document.getElementById("preview").hidden=true;if(docJumpBtn)docJumpBtn.hidden=target==="inspection"}
-function updateInspectionProgress(){if(!inspectionForm||!docProgressCard)return;const checks=items.map((_,i)=>val(inspectionForm,"check_"+i)),notes=items.map((_,i)=>val(inspectionForm,"note_"+i));const payload={registration:val(inspectionForm,"registration"),vehicle:val(inspectionForm,"vehicle"),date:val(inspectionForm,"date"),inspector:val(inspectionForm,"inspector"),checks,notes,roadTest:val(inspectionForm,"roadTest"),limitations:val(inspectionForm,"limitations"),totalCheckAreas:items.length};const res=window.ThreePedalsLogic?.computeVehicleDocumentInspectionProgress?window.ThreePedalsLogic.computeVehicleDocumentInspectionProgress(payload):(()=>{const details=[payload.registration,payload.vehicle,payload.date,payload.inspector].filter(Boolean).length;let ck=0;for(let i=0;i<items.length;i++){if((checks[i]&&checks[i].toLowerCase()!=="not checked")||notes[i])ck++}const sum=(payload.roadTest&&payload.roadTest.toLowerCase()!=="not performed")||Boolean(payload.limitations);const total=4+items.length+1,done=details+ck+(sum?1:0);return{completedCount:done,totalCount:total,percent:Math.round((done/total)*100),detailsDone:details,detailsTotal:4,checksDone:ck,checksTotal:items.length,summaryDone:sum,isComplete:done>=total}})();if(docProgressFill)docProgressFill.style.width=res.percent+"%";if(docProgressTrack)docProgressTrack.setAttribute("aria-valuenow",String(res.percent));if(docProgressPct)docProgressPct.textContent=`${res.percent}% (${res.completedCount}/${res.totalCount})`;if(docProgressBreakdown)docProgressBreakdown.textContent=`Vehicle & inspector: ${res.detailsDone}/${res.detailsTotal} · Observations: ${res.checksDone}/${res.checksTotal} · Road test ${res.summaryDone?"recorded":"pending"}`;docProgressCard.classList.toggle("is-complete",Boolean(res.isComplete))}
+const docProgressCard=document.getElementById("docInspectionProgress"),docProgressTrack=document.getElementById("docInspectProgressTrack"),docProgressFill=document.getElementById("docInspectProgressFill"),docProgressPct=document.getElementById("docInspectPct"),docProgressBreakdown=document.getElementById("docInspectBreakdown"),docJumpBtn=document.getElementById("docJumpInspectionBtn"),inspectionForm=document.getElementById("inspection"),docStatusBanner=document.getElementById("docFormStatus");
+let lastGeneratedDoc=null;
+
+function setDocStatus(message,tone=""){
+  if(!docStatusBanner)return;
+  if(!message){docStatusBanner.hidden=true;docStatusBanner.className="doc-status-banner";docStatusBanner.textContent="";return}
+  docStatusBanner.hidden=false;
+  docStatusBanner.className="doc-status-banner"+(tone==="error"?" is-error":tone==="ok"?" is-ok":"");
+  docStatusBanner.textContent=message;
+}
+function clearFieldErrors(form){
+  form.querySelectorAll(".doc-field-error").forEach(el=>el.remove());
+  form.querySelectorAll(".is-invalid").forEach(el=>{el.classList.remove("is-invalid");el.removeAttribute("aria-invalid")});
+}
+function collectFormValues(form){
+  const out={};
+  Array.from(form.elements).forEach(el=>{
+    if(!el.name||el.type==="submit"||el.type==="button")return;
+    if(el.type==="checkbox"){
+      if(!Array.isArray(out[el.name]))out[el.name]=[];
+      if(el.checked)out[el.name].push(el.value);
+    }else{
+      out[el.name]=el.value?.trim()||"";
+    }
+  });
+  return out;
+}
+function validateDocumentForm(form){
+  const docKey=form.id;
+  const values=collectFormValues(form);
+  clearFieldErrors(form);
+  const res=window.ThreePedalsLogic?.validateVehicleDocumentForm?window.ThreePedalsLogic.validateVehicleDocumentForm(docKey,values):{valid:true,errors:{},missingLabels:[],firstErrorField:null};
+  const entries=Object.entries(res.errors||{});
+  entries.forEach(([fieldName,msg])=>{
+    const input=form.elements.namedItem(fieldName);
+    if(!input)return;
+    input.classList.add("is-invalid");
+    input.setAttribute("aria-invalid","true");
+    const errEl=document.createElement("span");
+    errEl.className="doc-field-error";
+    errEl.textContent=msg;
+    input.insertAdjacentElement("afterend",errEl);
+  });
+  if(!res.valid){
+    setDocStatus(`Please complete required fields before continuing: ${(res.missingLabels||[]).join(", ")}.`,"error");
+    const firstInput=res.firstErrorField?form.elements.namedItem(res.firstErrorField):null;
+    firstInput?.focus({preventScroll:false});
+  }else{
+    setDocStatus("");
+  }
+  return {valid:res.valid,values};
+}
+function clearActiveDocumentForm(form,{keepPreview=false}={}){
+  if(!form)return;
+  Array.from(form.elements).forEach(el=>{
+    if(el.type==="submit"||el.type==="button")return;
+    if(el.tagName==="SELECT"){el.selectedIndex=0}
+    else if(el.type==="checkbox"||el.type==="radio"){el.checked=false}
+    else{el.value=""}
+  });
+  clearFieldErrors(form);
+  if(!keepPreview){
+    document.getElementById("preview").hidden=true;
+    document.getElementById("paper").innerHTML="";
+    lastGeneratedDoc=null;
+  }
+  if(form.id==="inspection")updateInspectionProgress();
+}
+function activateDocTab(docKey){
+  const target=document.querySelector(`.tabs button[data-doc="${docKey}"]`)?docKey:"agreement";
+  document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("active",x.dataset.doc===target));
+  document.querySelectorAll(".docform").forEach(x=>x.hidden=x.id!==target);
+  document.getElementById("preview").hidden=true;
+  setDocStatus("");
+  if(docJumpBtn)docJumpBtn.hidden=target==="inspection";
+}
+function updateInspectionProgress(){
+  if(!inspectionForm||!docProgressCard)return;
+  const checks=items.map((_,i)=>val(inspectionForm,"check_"+i)),notes=items.map((_,i)=>val(inspectionForm,"note_"+i));
+  const payload={registration:val(inspectionForm,"registration"),vehicle:val(inspectionForm,"vehicle"),chassis:val(inspectionForm,"chassis"),date:val(inspectionForm,"date"),inspector:val(inspectionForm,"inspector"),checks,notes,roadTest:val(inspectionForm,"roadTest"),limitations:val(inspectionForm,"limitations"),totalCheckAreas:items.length};
+  const res=window.ThreePedalsLogic?.computeVehicleDocumentInspectionProgress?window.ThreePedalsLogic.computeVehicleDocumentInspectionProgress(payload):{completedCount:0,totalCount:18,percent:0,detailsDone:0,detailsTotal:5,checksDone:0,checksTotal:items.length,summaryDone:false,requiredValid:false,missingLabels:[],isComplete:false};
+  const allChecksFilled=res.checksDone>=res.checksTotal&&res.summaryDone;
+  const blockedByRequired=!res.requiredValid&&allChecksFilled;
+  if(docProgressFill)docProgressFill.style.width=res.percent+"%";
+  if(docProgressTrack)docProgressTrack.setAttribute("aria-valuenow",String(res.percent));
+  if(docProgressPct)docProgressPct.textContent=`${res.percent}% (${res.completedCount}/${res.totalCount})`;
+  if(docProgressBreakdown){
+    docProgressBreakdown.textContent=blockedByRequired&&res.missingLabels?.length
+      ?`Required fields needed for 100%: ${res.missingLabels.join(", ")}`
+      :`Required vehicle details: ${res.detailsDone}/${res.detailsTotal} · Observations: ${res.checksDone}/${res.checksTotal} · Road test ${res.summaryDone?"recorded":"pending"}`;
+  }
+  docProgressCard.classList.toggle("is-complete",Boolean(res.isComplete));
+  docProgressCard.classList.toggle("is-blocked",Boolean(blockedByRequired));
+}
 document.querySelectorAll(".tabs button").forEach(button=>button.onclick=()=>activateDocTab(button.dataset.doc));
 docJumpBtn?.addEventListener("click",()=>{activateDocTab("inspection");inspectionForm?.scrollIntoView({behavior:"smooth",block:"start"})});
-inspectionForm?.addEventListener("input",updateInspectionProgress);
-inspectionForm?.addEventListener("change",updateInspectionProgress);
+document.querySelectorAll(".docform").forEach(form=>{
+  form.addEventListener("input",e=>{
+    const el=e.target;
+    if(el&&el.classList?.contains("is-invalid")&&el.name){
+      el.classList.remove("is-invalid");
+      el.removeAttribute("aria-invalid");
+      const next=el.nextElementSibling;
+      if(next&&next.classList.contains("doc-field-error"))next.remove();
+    }
+    if(form.id==="inspection")updateInspectionProgress();
+  });
+  form.addEventListener("change",()=>{
+    if(form.id==="inspection")updateInspectionProgress();
+  });
+});
 const initialTab=(query.get("doc")||query.get("tab")||location.hash.replace(/^#/,"")).toLowerCase();
 if(["agreement","checklist","inspection"].includes(initialTab))activateDocTab(initialTab);else activateDocTab("agreement");
 updateInspectionProgress();
-function agreementDoc(f){const total=Number(val(f,"price")||0),deposit=Number(val(f,"deposit")||0),money=n=>`KES ${n.toLocaleString("en-KE")}`,bank=val(f,"bankDetails");const brand=sellerDocPrefs.print_logo_on_documents===false?"":`<div style="display:flex;align-items:center;gap:10px;margin-bottom:18px">${sellerDocPrefs.seller_logo?`<img src="${esc(sellerDocPrefs.seller_logo)}" alt="" style="width:48px;height:48px;object-fit:contain">`:`<img src="favicon.svg" alt="" style="width:40px;height:40px;object-fit:contain">`}<strong>${esc(sellerDocPrefs.seller_name||"3 Pedals Auto KE")}</strong></div>`;return `${brand}<h1>Motor Vehicle Sale Agreement — Draft</h1><p style="text-align:center">Prepared on ${esc(val(f,"date"))}</p><p>This draft records the terms agreed by the parties below for the sale of the vehicle described in this document.</p><h2>1. Parties</h2><p><b>Seller:</b> ${esc(val(f,"seller"))} · ID / registration: ${esc(val(f,"sellerId")||"Not provided")} · Contact: ${esc(val(f,"sellerContact")||"Not provided")}</p><p><b>Buyer:</b> ${esc(val(f,"buyer"))} · ID / registration: ${esc(val(f,"buyerId")||"Not provided")} · Contact: ${esc(val(f,"buyerContact")||"Not provided")}</p><h2>2. Vehicle</h2><p><b>${esc(val(f,"makeModel"))}</b> · Year: ${esc(val(f,"year")||"Not stated")} · Registration: ${esc(val(f,"registration"))}</p><p>Chassis / VIN: ${esc(val(f,"chassis")||"Not stated")} · Engine: ${esc(val(f,"engine")||"Not stated")} · Odometer: ${esc(val(f,"mileage")||"Not stated")} km</p><h2>3. Price, payment and handover</h2><p>Agreed price: <b>${money(total)}</b>. Deposit: <b>${money(deposit)}</b>. Balance: <b>${money(Math.max(0,total-deposit))}</b>.</p><p>Payment terms: ${esc(val(f,"payment")||"To be agreed and recorded by the parties before signing.")}</p>${bank?`<p><b>Seller payment details:</b><br>${esc(bank).replaceAll("\n","<br>")}</p>`:""}<p>Handover date / terms: ${esc(val(f,"handover")||"To be agreed")} · Location: ${esc(val(f,"location")||"To be agreed")}</p><h2>4. Condition and disclosures</h2><p>Known defects, included items and other terms disclosed by the seller: ${esc(val(f,"disclosures")||"None recorded in this draft; the parties should complete this section before signing.")}</p><p>The buyer confirms they have had the opportunity to inspect the vehicle and verify its details. Any specific promises or conditions should be written clearly above.</p><h2>5. Ownership transfer</h2><p>The parties will complete the applicable official ownership-transfer process and cooperate with any required NTSA / eCitizen steps. This draft by itself does not update the official vehicle register.</p><h2>Signatures</h2><p>By signing, the parties confirm that the details and terms above reflect what they have agreed.</p><div class="signatures"><div>Seller signature: __________________________<br>Name: ${esc(val(f,"seller"))}<br>Date: __________________</div><div>Buyer signature: __________________________<br>Name: ${esc(val(f,"buyer"))}<br>Date: __________________</div><div>Witness signature: ________________________<br>Name: ${esc(val(f,"witness")||"")}</div><div>Witness signature: ________________________<br>Name: ________________________</div></div><p style="margin-top:30px;font-size:11px">Draft template only. Obtain independent legal advice if required and confirm current official transfer requirements.</p>`}
+function buildChecklistRowsFromValues(fOrVals,isForm){
+  if(isForm){
+    return{
+      checked:[...fOrVals.querySelectorAll('input[name="checks"]:checked')].map(x=>x.value),
+      unchecked:[...fOrVals.querySelectorAll('input[name="checks"]:not(:checked)')].map(x=>x.value)
+    };
+  }
+  const selected=new Set(Array.isArray(fOrVals.checks)?fOrVals.checks:[]);
+  const all=[...document.querySelectorAll('#checklist input[name="checks"]')].map(x=>x.value);
+  return{checked:all.filter(v=>selected.has(v)),unchecked:all.filter(v=>!selected.has(v))};
+}
+function agreementDocFromValues(v){const total=Number(v.price||0),deposit=Number(v.deposit||0),money=n=>`KES ${n.toLocaleString("en-KE")}`,bank=v.bankDetails||"";const brand=sellerDocPrefs.print_logo_on_documents===false?"":`<div style="display:flex;align-items:center;gap:10px;margin-bottom:18px">${sellerDocPrefs.seller_logo?`<img src="${esc(sellerDocPrefs.seller_logo)}" alt="" style="width:48px;height:48px;object-fit:contain">`:`<img src="favicon.svg" alt="" style="width:40px;height:40px;object-fit:contain">`}<strong>${esc(sellerDocPrefs.seller_name||"3 Pedals Auto KE")}</strong></div>`;return `${brand}<h1>Motor Vehicle Sale Agreement — Draft</h1><p style="text-align:center">Prepared on ${esc(v.date)}</p><p>This draft records the terms agreed by the parties below for the sale of the vehicle described in this document.</p><h2>1. Parties</h2><p><b>Seller:</b> ${esc(v.seller)} · ID / registration: ${esc(v.sellerId||"Not provided")} · Contact: ${esc(v.sellerContact||"Not provided")}</p><p><b>Buyer:</b> ${esc(v.buyer)} · ID / registration: ${esc(v.buyerId||"Not provided")} · Contact: ${esc(v.buyerContact||"Not provided")}</p><h2>2. Vehicle</h2><p><b>${esc(v.makeModel)}</b> · Year: ${esc(v.year||"Not stated")} · Registration: ${esc(v.registration)}</p><p>Chassis / VIN: ${esc(v.chassis||"Not stated")} · Engine: ${esc(v.engine||"Not stated")} · Odometer: ${esc(v.mileage||"Not stated")} km</p><h2>3. Price, payment and handover</h2><p>Agreed price: <b>${money(total)}</b>. Deposit: <b>${money(deposit)}</b>. Balance: <b>${money(Math.max(0,total-deposit))}</b>.</p><p>Payment terms: ${esc(v.payment||"To be agreed and recorded by the parties before signing.")}</p>${bank?`<p><b>Seller payment details:</b><br>${esc(bank).replaceAll("\n","<br>")}</p>`:""}<p>Handover date / terms: ${esc(v.handover||"To be agreed")} · Location: ${esc(v.location||"To be agreed")}</p><h2>4. Condition and disclosures</h2><p>Known defects, included items and other terms disclosed by the seller: ${esc(v.disclosures||"None recorded in this draft; the parties should complete this section before signing.")}</p><p>The buyer confirms they have had the opportunity to inspect the vehicle and verify its details. Any specific promises or conditions should be written clearly above.</p><h2>5. Ownership transfer</h2><p>The parties will complete the applicable official ownership-transfer process and cooperate with any required NTSA / eCitizen steps. This draft by itself does not update the official vehicle register.</p><h2>Signatures</h2><p>By signing, the parties confirm that the details and terms above reflect what they have agreed.</p><div class="signatures"><div>Seller signature: __________________________<br>Name: ${esc(v.seller)}<br>Date: __________________</div><div>Buyer signature: __________________________<br>Name: ${esc(v.buyer)}<br>Date: __________________</div><div>Witness signature: ________________________<br>Name: ${esc(v.witness||"")}</div><div>Witness signature: ________________________<br>Name: ________________________</div></div><p style="margin-top:30px;font-size:11px">Draft template only. Obtain independent legal advice if required and confirm current official transfer requirements.</p>`}
 function brandHeader(){if(sellerDocPrefs.print_logo_on_documents===false)return "";const src=sellerDocPrefs.seller_logo||"favicon.svg";return `<div style="display:flex;align-items:center;gap:10px;margin-bottom:18px"><img src="${esc(src)}" alt="" style="width:42px;height:42px;object-fit:contain"><strong>${esc(sellerName||"3 Pedals Auto KE")}</strong></div>`}
-function checklistDoc(f){const checked=[...f.querySelectorAll('input[name="checks"]:checked')].map(x=>`<li>☑ ${esc(x.value)}</li>`),unchecked=[...f.querySelectorAll('input[name="checks"]:not(:checked)')].map(x=>`<li>☐ ${esc(x.value)}</li>`);return `${brandHeader()}<h1>Vehicle and Logbook Due-Diligence Checklist</h1><p style="text-align:center">Working checklist</p><table class="rows"><tr><th>Registration</th><td>${esc(val(f,"registration"))}</td><th>Chassis / VIN</th><td>${esc(val(f,"chassis")||"Not entered")}</td></tr><tr><th>Seller / registered owner</th><td>${esc(val(f,"owner")||"Not entered")}</td><th>Date</th><td>${esc(val(f,"date"))}</td></tr></table><h2>Checks recorded</h2><ul>${[...checked,...unchecked].join("")}</ul><h2>Notes / follow-up</h2><p>${esc(val(f,"notes")||"No notes entered.").replaceAll("\n","<br>")}</p><p>Prepared by: ${esc(val(f,"preparedBy")||"Not entered")} · Reviewer initials: ${esc(val(f,"initials")||"Not entered")}</p><h2>Official references</h2><p>Use the NTSA service portal to verify the logbook/eLogbook details using the available official verification process. The Traffic Act contains the ownership and transfer framework; current procedures and timelines should be confirmed with NTSA/eCitizen.</p><p>NTSA service portal: https://serviceportal.ntsa.go.ke/<br>NTSA eLogbook guidance: https://app.ntsa.go.ke/eLogbooksensitization/<br>Kenya Traffic Act (Cap. 403): https://www.kenyalaw.org/kl/fileadmin/pdfdownloads/Acts/TrafficAct_Cap.403_No.37and38of2012Amendments.pdf</p><p style="font-size:11px">This checklist records checks performed by the user; it is not an official NTSA verification certificate and does not prove title or absence of finance/security interests.</p>`}
-function inspectionDoc(f){const rows=items.map((x,i)=>`<tr><th>${esc(x)}</th><td>${esc(val(f,"check_"+i))}</td><td>${esc(val(f,"note_"+i)||"—")}</td></tr>`).join("");return `${brandHeader()}<h1>Vehicle Inspection Report</h1><p style="text-align:center">Observations at time of inspection</p><table class="rows"><tr><th>Vehicle</th><td>${esc(val(f,"vehicle"))}</td><th>Registration</th><td>${esc(val(f,"registration"))}</td></tr><tr><th>Chassis / VIN</th><td>${esc(val(f,"chassis")||"Not stated")}</td><th>Odometer</th><td>${esc(val(f,"mileage")||"Not stated")} km</td></tr><tr><th>Inspection date</th><td>${esc(val(f,"date"))}</td><th>Inspector / workshop</th><td>${esc(val(f,"inspector"))}</td></tr></table><h2>Inspection observations</h2><table class="rows"><tr><th>Area</th><th>Finding</th><th>Notes</th></tr>${rows}</table><h2>Road test and recommendation</h2><p>Road test: ${esc(val(f,"roadTest"))}</p><p>Overall recommendation: ${esc(val(f,"recommendation"))}</p><p>Additional observations / limitations: ${esc(val(f,"limitations")||"None recorded.").replaceAll("\n","<br>")}</p><div class="signatures"><div>Inspector signature: ______________________<br>Name: ${esc(val(f,"inspector"))}<br>Date: ${esc(val(f,"date"))}</div><div>Customer acknowledgement (optional): ______________________<br>Name: ______________________<br>Date: __________________</div></div><p style="margin-top:25px;font-size:11px">This report records limited observations on the stated date. It is not a warranty, certification of roadworthiness, or guarantee of future condition.</p>`}
-document.querySelectorAll(".docform").forEach(form=>form.onsubmit=e=>{e.preventDefault();let html=form.id==="agreement"?agreementDoc(form):form.id==="checklist"?checklistDoc(form):inspectionDoc(form);document.getElementById("paper").innerHTML=html;document.getElementById("preview").hidden=false;document.getElementById("preview").scrollIntoView({behavior:"smooth"});setTimeout(()=>window.print(),150)});
+function checklistDocFromValues(v){const groups=buildChecklistRowsFromValues(v,false);const checked=groups.checked.map(x=>`<li>☑ ${esc(x)}</li>`),unchecked=groups.unchecked.map(x=>`<li>☐ ${esc(x)}</li>`);return `${brandHeader()}<h1>Vehicle and Logbook Due-Diligence Checklist</h1><p style="text-align:center">Working checklist</p><table class="rows"><tr><th>Registration</th><td>${esc(v.registration)}</td><th>Chassis / VIN</th><td>${esc(v.chassis||"Not entered")}</td></tr><tr><th>Seller / registered owner</th><td>${esc(v.owner||"Not entered")}</td><th>Date</th><td>${esc(v.date)}</td></tr></table><h2>Checks recorded</h2><ul>${[...checked,...unchecked].join("")}</ul><h2>Notes / follow-up</h2><p>${esc(v.notes||"No notes entered.").replaceAll("\n","<br>")}</p><p>Prepared by: ${esc(v.preparedBy||"Not entered")} · Reviewer initials: ${esc(v.initials||"Not entered")}</p><h2>Official references</h2><p>Use the NTSA service portal to verify the logbook/eLogbook details using the available official verification process. The Traffic Act contains the ownership and transfer framework; current procedures and timelines should be confirmed with NTSA/eCitizen.</p><p>NTSA service portal: https://serviceportal.ntsa.go.ke/<br>NTSA eLogbook guidance: https://app.ntsa.go.ke/eLogbooksensitization/<br>Kenya Traffic Act (Cap. 403): https://www.kenyalaw.org/kl/fileadmin/pdfdownloads/Acts/TrafficAct_Cap.403_No.37and38of2012Amendments.pdf</p><p style="font-size:11px">This checklist records checks performed by the user; it is not an official NTSA verification certificate and does not prove title or absence of finance/security interests.</p>`}
+function inspectionDocFromValues(v){const rows=items.map((x,i)=>`<tr><th>${esc(x)}</th><td>${esc(v["check_"+i]||"Not checked")}</td><td>${esc(v["note_"+i]||"—")}</td></tr>`).join("");return `${brandHeader()}<h1>Vehicle Inspection Report</h1><p style="text-align:center">Observations at time of inspection</p><table class="rows"><tr><th>Vehicle</th><td>${esc(v.vehicle)}</td><th>Registration</th><td>${esc(v.registration)}</td></tr><tr><th>Chassis / VIN</th><td>${esc(v.chassis||"Not stated")}</td><th>Odometer</th><td>${esc(v.mileage||"Not stated")} km</td></tr><tr><th>Inspection date</th><td>${esc(v.date)}</td><th>Inspector / workshop</th><td>${esc(v.inspector)}</td></tr></table><h2>Inspection observations</h2><table class="rows"><tr><th>Area</th><th>Finding</th><th>Notes</th></tr>${rows}</table><h2>Road test and recommendation</h2><p>Road test: ${esc(v.roadTest||"Not performed")}</p><p>Overall recommendation: ${esc(v.recommendation||"Further checks recommended")}</p><p>Additional observations / limitations: ${esc(v.limitations||"None recorded.").replaceAll("\n","<br>")}</p><div class="signatures"><div>Inspector signature: ______________________<br>Name: ${esc(v.inspector)}<br>Date: ${esc(v.date)}</div><div>Customer acknowledgement (optional): ______________________<br>Name: ______________________<br>Date: __________________</div></div><p style="margin-top:25px;font-size:11px">This report records limited observations on the stated date. It is not a warranty, certification of roadworthiness, or guarantee of future condition.</p>`}
+function renderPreviewFromValues(docKey,values){
+  const html=docKey==="agreement"?agreementDocFromValues(values):docKey==="checklist"?checklistDocFromValues(values):inspectionDocFromValues(values);
+  document.getElementById("paper").innerHTML=html;
+  document.getElementById("preview").hidden=false;
+  lastGeneratedDoc={docKey,values};
+}
+function downloadDocumentPdf(docKey,v){
+  const Ctor=window.jspdf?.jsPDF;
+  if(!Ctor){setDocStatus("PDF engine is still loading — please retry in a second.","error");return false}
+  const doc=new Ctor({unit:"mm",format:"a4"});
+  const margin=18,maxWidth=174;
+  let y=18;
+  const checkPage=(need=10)=>{if(y+need>278){doc.addPage();y=18}};
+  const writeHeading=text=>{checkPage(12);doc.setFont("helvetica","bold");doc.setFontSize(12);doc.setTextColor(35,31,24);doc.text(text,margin,y);y+=2;doc.setDrawColor(190,175,140);doc.line(margin,y,margin+maxWidth,y);y+=6};
+  const writePara=(text,opts={})=>{
+    doc.setFont("helvetica",opts.bold?"bold":"normal");
+    doc.setFontSize(opts.size||10);
+    doc.setTextColor(opts.muted?95:28,opts.muted?90:26,opts.muted?82:22);
+    const lines=doc.splitTextToSize(String(text||""),maxWidth);
+    checkPage(lines.length*4.8+2);
+    doc.text(lines,margin,y);
+    y+=lines.length*4.6+(opts.gap??2.5);
+  };
+  doc.setFont("helvetica","bold");doc.setFontSize(10);doc.setTextColor(140,101,16);
+  doc.text((sellerName||"3 PEDALS AUTO KE").toUpperCase(),margin,y);y+=7;
+  const titles={agreement:"Motor Vehicle Sale Agreement — Draft",checklist:"Vehicle & Logbook Due-Diligence Checklist",inspection:"Vehicle Inspection Report"};
+  doc.setFont("helvetica","bold");doc.setFontSize(16);doc.setTextColor(23,21,18);
+  doc.text(titles[docKey]||"Vehicle Document",margin,y);y+=6;
+  writePara(`Prepared on ${v.date||new Date().toISOString().slice(0,10)}`,{muted:true,size:9.5,gap:5});
+  if(docKey==="agreement"){
+    const total=Number(v.price||0),deposit=Number(v.deposit||0),bal=Math.max(0,total-deposit);
+    writeHeading("1. Parties");
+    writePara(`Seller: ${v.seller} | ID / Reg: ${v.sellerId||"Not provided"} | Contact: ${v.sellerContact||"Not provided"}`);
+    writePara(`Buyer: ${v.buyer} | ID / Reg: ${v.buyerId||"Not provided"} | Contact: ${v.buyerContact||"Not provided"}`);
+    writeHeading("2. Vehicle");
+    writePara(`${v.makeModel} | Year: ${v.year||"Not stated"} | Registration: ${v.registration}`);
+    writePara(`Chassis / VIN: ${v.chassis} | Engine: ${v.engine||"Not stated"} | Odometer: ${v.mileage||"Not stated"} km`);
+    writeHeading("3. Price, payment & handover");
+    writePara(`Agreed price: KES ${total.toLocaleString("en-KE")} | Deposit: KES ${deposit.toLocaleString("en-KE")} | Balance due: KES ${bal.toLocaleString("en-KE")}`,{bold:true});
+    writePara(`Payment terms: ${v.payment||"To be agreed before signing."}`);
+    if(v.bankDetails)writePara(`Seller payment details: ${v.bankDetails}`);
+    writePara(`Handover: ${v.handover||"To be agreed"} | Location: ${v.location||"To be agreed"}`);
+    writeHeading("4. Disclosures & ownership transfer");
+    writePara(`Disclosures: ${v.disclosures||"None recorded in this draft."}`);
+    writePara("The parties will complete official NTSA / eCitizen ownership transfer steps. This draft does not update the official register.",{muted:true,size:9.5});
+    writeHeading("5. Signatures");
+    writePara(`Seller: ________________________  (${v.seller})   Date: ____________`);
+    writePara(`Buyer:  ________________________  (${v.buyer})   Date: ____________`);
+    writePara(`Witness: _______________________  (${v.witness||"Optional"})`);
+  }else if(docKey==="checklist"){
+    const groups=buildChecklistRowsFromValues(v,false);
+    writeHeading("Vehicle Summary");
+    writePara(`Registration: ${v.registration} | Chassis / VIN: ${v.chassis}`);
+    writePara(`Owner / Seller: ${v.owner} | Inspection Date: ${v.date}`);
+    writeHeading("Due-Diligence Checks");
+    groups.checked.forEach(item=>writePara(`[x] ${item}`,{size:9.5,gap:1.5}));
+    groups.unchecked.forEach(item=>writePara(`[ ] ${item}`,{size:9.5,muted:true,gap:1.5}));
+    writeHeading("Notes & Sign-off");
+    writePara(v.notes||"No additional notes.");
+    writePara(`Prepared by: ${v.preparedBy||"Not entered"} | Reviewer initials: ${v.initials||"Not entered"}`);
+  }else{
+    writeHeading("Vehicle & Inspector Details");
+    writePara(`Vehicle: ${v.vehicle} | Registration: ${v.registration} | Chassis / VIN: ${v.chassis}`);
+    writePara(`Odometer: ${v.mileage||"Not stated"} km | Date: ${v.date} | Inspector: ${v.inspector}`);
+    writeHeading("Inspection Observations");
+    items.forEach((area,i)=>{
+      writePara(`${area}: ${v["check_"+i]||"Not checked"}${v["note_"+i]?" — "+v["note_"+i]:""}`,{size:9.5,gap:1.6});
+    });
+    writeHeading("Road Test & Recommendation");
+    writePara(`Road test: ${v.roadTest||"Not performed"} | Recommendation: ${v.recommendation||"Further checks recommended"}`,{bold:true});
+    writePara(`Observations / limitations: ${v.limitations||"None recorded."}`);
+    writePara(`Inspector signature: _______________________  (${v.inspector})`,{gap:4});
+  }
+  const slug=String(v.registration||"draft").replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"")||"draft";
+  doc.save(`3-pedals-${docKey}-${slug}.pdf`);
+  return true;
+}
+document.querySelectorAll(".docform").forEach(form=>{
+  form.onsubmit=e=>{
+    e.preventDefault();
+    const {valid,values}=validateDocumentForm(form);
+    if(!valid)return;
+    renderPreviewFromValues(form.id,values);
+    clearActiveDocumentForm(form,{keepPreview:true});
+    setDocStatus("Preview generated below and active form fields cleared.","ok");
+    document.getElementById("preview").scrollIntoView({behavior:"smooth"});
+    setTimeout(()=>window.print(),150);
+  };
+});
+document.querySelectorAll("[data-download-pdf]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const docKey=btn.dataset.downloadPdf;
+    const form=document.getElementById(docKey);
+    if(!form)return;
+    const {valid,values}=validateDocumentForm(form);
+    if(!valid)return;
+    renderPreviewFromValues(docKey,values);
+    if(downloadDocumentPdf(docKey,values)){
+      clearActiveDocumentForm(form,{keepPreview:true});
+      setDocStatus("PDF downloaded and active form fields cleared.","ok");
+    }
+  });
+});
+document.querySelectorAll("[data-clear-form]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const form=document.getElementById(btn.dataset.clearForm);
+    if(!form)return;
+    clearActiveDocumentForm(form,{keepPreview:false});
+    setDocStatus("All fields in this template have been cleared.","");
+  });
+});
+document.getElementById("previewDownloadPdfBtn")?.addEventListener("click",()=>{
+  if(!lastGeneratedDoc){setDocStatus("Fill and generate a document first to download its PDF.","error");return}
+  if(downloadDocumentPdf(lastGeneratedDoc.docKey,lastGeneratedDoc.values)){
+    setDocStatus("PDF downloaded.","ok");
+  }
+});
 </script>
 <style id="site-wide-mobile-full-screen-scroll">
 @media(max-width:760px){

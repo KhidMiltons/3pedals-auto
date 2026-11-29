@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chauffeur Hire | 3 Pedals Auto KE</title>
-<meta name="description" content="Request premium chauffeur-driven travel with 3 Pedals Auto KE. Explore available vehicles, choose your hire arrangement and receive a confirmed quotation before payment.">
+<title>Cars for Hire (Chauffeured &amp; Self-Drive) | 3 Pedals Auto KE</title>
+<meta name="description" content="Request chauffeured or verified self-drive hire with 3 Pedals Auto KE. Compare vehicles, choose hourly, daily or airport arrangements, and receive a confirmed quotation before payment.">
 <script>(function(){try{var t=localStorage.getItem("3pedals:theme")||"dark";document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");document.documentElement.dataset.ux="1";}catch(e){}})();</script>
 <script src="/consent.js?v=20261128-ux1"></script>
 <link rel="preload" as="image" href="/public/assets/hero-backdrop-mobile.webp" fetchpriority="high">
@@ -208,6 +208,25 @@ input[type=checkbox]{accent-color:#d7bd83}
 .customer-action{margin-top:9px;display:flex;gap:8px;flex-wrap:wrap}
 .review-form{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.review-form select,.review-form input{max-width:170px}
 .calendar-day{padding:11px;margin:7px 0;border-left:2px solid var(--chauffeur-gold);background:rgba(255,255,255,.04);border-radius:0 10px 10px 0}
+.service-mode-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:12px 14px;margin:16px 0 6px;border:1px solid var(--chauffeur-edge);border-radius:14px;background:rgba(255,255,255,.03)}
+.service-mode-copy{display:grid;gap:2px}
+.service-mode-copy strong{font-size:13px;color:var(--chauffeur-ink)}
+.service-mode-copy span{font-size:12px;color:var(--chauffeur-muted)}
+.service-mode-switch{display:inline-grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:4px;border-radius:12px;background:rgba(12,15,18,.52);border:1px solid var(--chauffeur-edge)}
+.service-mode-switch--wide{width:100%}
+.service-mode-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 14px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--chauffeur-muted);font:600 12.5px "Manrope",sans-serif;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
+.service-mode-btn:hover{color:var(--chauffeur-ink)}
+.service-mode-btn.is-active,.service-mode-btn[aria-pressed="true"]{background:rgba(215,189,131,.15);border-color:rgba(215,189,131,.42);color:var(--chauffeur-gold);font-weight:700}
+.service-mode-btn svg{width:16px;height:16px;flex:0 0 16px}
+.self-drive-box{padding:16px;border:1px solid rgba(215,189,131,.28);border-radius:14px;background:rgba(215,189,131,.05)}
+.self-drive-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.self-drive-head-icon{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:9px;background:rgba(215,189,131,.14);color:var(--chauffeur-gold);flex:0 0 32px}
+.self-drive-head strong{display:block;font-size:13.5px;color:var(--chauffeur-ink)}
+.self-drive-head small{display:block;font-size:12px;color:var(--chauffeur-muted)}
+.self-drive-terms-label{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;font-weight:500;line-height:1.55;cursor:pointer}
+.self-drive-terms-label input[type="checkbox"]{width:auto;min-height:0;margin:3px 0 0;padding:0;flex:0 0 auto}
+.is-invalid{border-color:#dc2626 !important;outline:2px solid rgba(220,38,38,.28) !important}
+.mode-tag{display:inline-block;margin-left:6px;padding:2px 8px;border:1px solid rgba(215,189,131,.38);border-radius:6px;background:rgba(215,189,131,.10);color:var(--chauffeur-gold);font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;vertical-align:middle}
 
 /* Dual-Theme Daylight (Parchment) Parity */
 html[data-theme="light"] {
@@ -271,6 +290,14 @@ html[data-theme="light"] .calendar-day{background:rgba(255,255,255,.78);border-c
 html[data-theme="light"] .notice{background:rgba(255,255,255,.86);border-color:rgba(138,114,62,.28);color:#171512}
 html[data-theme="light"] .notice.error{background:rgba(220,38,38,.08);border-color:rgba(185,28,28,.36);color:#991b1b}
 html[data-theme="light"] .notice.success{background:rgba(21,128,61,.08);border-color:rgba(21,128,61,.35);color:#166534}
+html[data-theme="light"] .service-mode-bar{background:rgba(255,252,246,.82);border-color:rgba(138,114,62,.26)}
+html[data-theme="light"] .service-mode-switch{background:rgba(255,255,255,.88);border-color:rgba(138,114,62,.28)}
+html[data-theme="light"] .service-mode-btn{color:#575145}
+html[data-theme="light"] .service-mode-btn.is-active,
+html[data-theme="light"] .service-mode-btn[aria-pressed="true"]{background:rgba(158,116,21,.12);border-color:rgba(158,116,21,.38);color:#7c580a}
+html[data-theme="light"] .self-drive-box{background:rgba(158,116,21,.07);border-color:rgba(138,114,62,.30)}
+html[data-theme="light"] .self-drive-head-icon{background:rgba(158,116,21,.14);color:#7c580a}
+html[data-theme="light"] .mode-tag{border-color:rgba(138,114,62,.34);background:rgba(158,116,21,.10);color:#7c580a}
 
 @media(max-width:800px){
   .shell{width:calc(100% - 24px)}
@@ -319,18 +346,28 @@ html[data-theme="light"] .notice.success{background:rgba(21,128,61,.08);border-c
 }
 </style>
 <link rel="stylesheet" href="/site-theme.css?v=20261128-ux1">
-<link rel="stylesheet" href="/site-ux.css?v=20261128-ux1">
-<link rel="stylesheet" href="/header-modern.css?v=20261128-ux1">
+<link rel="stylesheet" href="/site-ux.css?v=20261129-ux3">
+<link rel="stylesheet" href="/header-modern.css?v=20261129-ux3">
 </head>
 <body>
 <header class="head"><div class="wrap headin">
   <a class="brand" href="/" aria-label="3 Pedals Auto KE home">3 Pedals Auto KE</a>
 </div></header>
 <div class="shell">
-<section class="hero"><div class="eyebrow">ARRIVE WITH CONFIDENCE</div><h1>Every journey,<br>beautifully driven.</h1><p>Book a chauffeur-driven vehicle for city travel, business, airport transfers and longer journeys. Choose your vehicle and preferred hire arrangement; our team will review your request and confirm the price before payment.</p></section>
+<section class="hero"><div class="eyebrow">CHAUFFEURED &amp; SELF-DRIVE HIRE</div><h1>Every journey,<br>driven your way.</h1><p>Book a chauffeur-driven car or apply for verified self-drive hire for city travel, business, airport transfers, and longer journeys. Choose your mode and vehicle; our team reviews availability and confirms the quotation before payment.</p></section>
 <section class="chauffeur-fleet-section" id="chauffeurFleet">
-<div class="section-heading"><div><div class="eyebrow">THE CHAUFFEUR COLLECTION</div><h2 class="section-title">A vehicle for every journey.</h2></div><p class="section-intro">Choose a comfortable, professionally chauffeured option for everyday travel, executive appointments and longer journeys.</p></div>
-<div class="fleet" id="fleet" aria-live="polite"><p class="fleet-footnote">Loading available chauffeur vehicles…</p></div><p class="fleet-footnote">Vehicle availability and passenger capacity are confirmed by our team when reviewing your request.</p>
+<div class="section-heading"><div><div class="eyebrow">THE HIRE COLLECTION</div><h2 class="section-title">A vehicle for every journey.</h2></div><p class="section-intro">Choose a professionally chauffeured journey or apply for self-drive hire with driving licence verification.</p></div>
+<div class="service-mode-bar" role="region" aria-label="Choose hire service mode">
+  <div class="service-mode-copy">
+    <strong>Choose how you want to travel</strong>
+    <span id="fleetModeHint">Chauffeur-driven with an assigned 3 Pedals driver.</span>
+  </div>
+  <div class="service-mode-switch" role="group" aria-label="Hire mode">
+    <button type="button" class="service-mode-btn is-active" data-service-mode="chauffeured" aria-pressed="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/></svg><span>Chauffeured</span></button>
+    <button type="button" class="service-mode-btn" data-service-mode="self_drive" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 14v7"/><path d="m10.3 11-6-3.5"/><path d="m13.7 11 6-3.5"/></svg><span>Self-Drive</span></button>
+  </div>
+</div>
+<div class="fleet" id="fleet" aria-live="polite"><p class="fleet-footnote">Loading available hire vehicles…</p></div><p class="fleet-footnote">Vehicle availability, deposit requirements, and passenger capacity are confirmed by our team when reviewing your request.</p>
 </section>
 <section class="chauffeur-services" aria-labelledby="servicesTitle"><div class="eyebrow">TRAVEL YOUR WAY</div><h2 class="section-title" id="servicesTitle">Choose your hire arrangement.</h2><p class="section-intro">From a quick airport pickup to a full day on the move, tell us what your journey requires.</p><div class="service-grid">
 <article class="service-card"><div class="service-icon" aria-hidden="true"><svg class="ux-svg-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Hourly hire</h3><p>Flexible city travel, appointments and multiple stops within your booked time.</p><button class="service-select" type="button" data-pricing-method="hourly">Choose hourly hire →</button></article>
@@ -347,16 +384,38 @@ html[data-theme="light"] .notice.success{background:rgba(21,128,61,.08);border-c
 <article><span class="step-icon" aria-hidden="true"><svg class="ux-svg-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l2-5h10l2 5"/><path d="M3 11h18v6H3z"/></svg></span><h3>Choose your vehicle</h3><p>Select the vehicle and hire arrangement that suit your journey.</p></article><article><span class="step-icon" aria-hidden="true"><svg class="ux-svg-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></span><h3>Send your request</h3><p>Share your pickup, destination, timing and passenger requirements.</p></article><article><span class="step-icon" aria-hidden="true"><svg class="ux-svg-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><h3>Receive confirmation</h3><p>Our team reviews availability and confirms your quotation.</p></article><article><span class="step-icon" aria-hidden="true"><svg class="ux-svg-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span><h3>Pay and travel</h3><p>After approval, complete payment and receive your chauffeur assignment.</p></article>
 </div></section>
 <section class="glass booking" id="booking">
-<h2>Request a chauffeur</h2><p class="sub">Submit your request first. We will review vehicle availability and send you the confirmed quote. Payment is only requested after approval.</p>
+<h2 id="bookingHeading">Request chauffeured or self-drive hire</h2><p class="sub">Submit your request first. We review vehicle availability (and licence details for self-drive) before sending the confirmed quote. Payment is only requested after approval.</p>
 <div id="authPanel"><div class="price-note">Sign in with your existing 3 Pedals account, or create an account to submit and track your booking requests.</div><div class="auth"><div class="field" id="authDobWrap" hidden><label for="authDob">Date of birth</label><input id="authDob" type="date" autocomplete="bday"><p class="hint">You must be at least 13 years old to create an account.</p></div><div class="field"><label for="authEmail">Email address</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"></div><div class="field"><label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 8 characters"></div><div class="field" id="authNameWrap" hidden><label for="authName">Full name</label><input id="authName" autocomplete="name"></div><div class="field" id="authPhoneWrap" hidden><label for="authPhone">Phone number</label><input id="authPhone" type="tel" autocomplete="tel"></div></div><div class="actions"><button class="btn" id="signInBtn" type="button">Sign in</button><button class="ghost" id="showRegister" type="button">Create account</button><button class="ghost" id="showLogin" type="button" hidden>Back to sign in</button></div><p class="hint" id="authLegal">By creating an account, you confirm you are at least 13 and agree to our <a href="/terms.html" target="_blank" rel="noopener">Terms of Service</a> and acknowledge our <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p><div class="notice" id="authNotice" role="status"></div></div>
-<form id="requestForm" hidden>
+<form id="requestForm" hidden novalidate>
 <div class="grid">
+<div class="field wide">
+  <label id="serviceModeLabel">Service mode</label>
+  <input type="hidden" id="serviceMode" value="chauffeured">
+  <div class="service-mode-switch service-mode-switch--wide" role="group" aria-labelledby="serviceModeLabel">
+    <button type="button" class="service-mode-btn is-active" data-service-mode="chauffeured" aria-pressed="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/></svg><span>Chauffeured (with driver)</span></button>
+    <button type="button" class="service-mode-btn" data-service-mode="self_drive" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 14v7"/><path d="m10.3 11-6-3.5"/><path d="m13.7 11 6-3.5"/></svg><span>Self-Drive (you drive)</span></button>
+  </div>
+</div>
 <div class="field"><label for="vehicleId">Vehicle</label><select id="vehicleId" required></select></div>
 <div class="field"><label for="pricingMethod">Hire arrangement</label><select id="pricingMethod" required><option value="hourly">Hourly hire</option><option value="daily">Daily hire</option><option value="distance">Distance-based journey</option><option value="airport_transfer">Airport transfer</option><option value="half_day">Half-day package</option><option value="full_day">Full-day package</option></select></div>
 <div class="field"><label for="customerName">Your name</label><input id="customerName" required autocomplete="name"></div>
 <div class="field"><label for="customerPhone">Phone number</label><input id="customerPhone" required type="tel" autocomplete="tel"></div>
 <div class="field"><label for="pickup">Pickup location</label><input id="pickup" required placeholder="e.g. Westlands, Nairobi"></div>
-<div class="field"><label for="destination">Destination</label><input id="destination" required placeholder="Where are you going?"></div>
+<div class="field"><label for="destination">Destination or planned area</label><input id="destination" required placeholder="Where are you heading?"></div>
+<div class="field wide self-drive-box" id="selfDriveFields" hidden>
+  <div class="self-drive-head">
+    <span class="self-drive-head-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2"/><path d="M14 10h4"/><path d="M14 14h4"/></svg></span>
+    <div>
+      <strong>Self-Drive driver verification</strong>
+      <small>Enter your driving licence and National ID or Passport so our dispatch team can review your self-drive application.</small>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="field"><label for="driverLicenseNumber">Driving licence number *</label><input id="driverLicenseNumber" maxlength="40" autocomplete="off" placeholder="e.g. DL-492019"></div>
+    <div class="field"><label for="nationalIdNumber">National ID or Passport number *</label><input id="nationalIdNumber" maxlength="40" autocomplete="off" placeholder="e.g. 31940211 or AK123456"></div>
+  </div>
+  <label class="self-drive-terms-label"><input id="selfDriveTerms" type="checkbox"><span>I confirm I hold a valid driving licence and agree to 3 Pedals Self-Drive security deposit, fuel return, and vehicle care terms. *</span></label>
+</div>
 <div class="field wide" id="airportDetails" hidden><label for="flightNumber">Flight number (airport transfers)</label><input id="flightNumber" maxlength="30" placeholder="e.g. KQ 100"><p class="hint">If the flight number is not known yet, add airline and arrival details to your notes.</p></div>
 <div class="field wide"><label for="stops">Additional stops or return journey</label><textarea id="stops" maxlength="500" placeholder="Add intermediate stops, return pickup details or preferred return time"></textarea></div>
 <div class="field wide"><div class="route-preview"><div><span class="eyebrow">ROUTE PREVIEW</span><p id="routePreviewText">Enter pickup and destination to prepare directions.</p></div><a id="routePreviewLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Preview route ↗</a></div></div>
@@ -366,7 +425,7 @@ html[data-theme="light"] .notice.success{background:rgba(21,128,61,.08);border-c
 <div class="field"><label for="passengers">Number of passengers</label><select id="passengers" required><option value="1">1 passenger</option><option value="2">2 passengers</option><option value="3">3 passengers</option><option value="4">4 passengers</option><option value="5">5 passengers</option><option value="6">6 passengers</option><option value="7">7 passengers</option></select></div>
 <div class="field"><label for="luggage">Luggage items</label><select id="luggage" required><option value="0">No luggage</option><option value="1">1 item</option><option value="2">2 items</option><option value="3">3 items</option><option value="4">4 items</option><option value="5">5 items</option><option value="6">6 items</option></select></div>
 <div class="field wide"><label for="notes">Special requests and trip details</label><textarea id="notes" maxlength="1000" placeholder="Return journey, extra stops, child seat request, flight number or anything else we should know"></textarea><p class="hint">Please do not include payment details or other sensitive information.</p></div>
-<div class="field wide"><aside class="trip-summary" aria-live="polite" aria-labelledby="tripSummaryTitle"><div class="trip-summary-head"><span class="eyebrow">YOUR JOURNEY</span><strong id="tripSummaryTitle">Trip summary</strong></div><div class="trip-summary-grid"><div><small>Vehicle</small><span id="summaryVehicle">Select a vehicle</span></div><div><small>Hire arrangement</small><span id="summaryHire">Hourly hire</span></div><div><small>Pickup</small><span id="summaryPickup">Not selected</span></div><div><small>Destination</small><span id="summaryDestination">Not selected</span></div><div><small>Pickup time</small><span id="summaryDate">Choose a date and time</span></div><div><small>Passengers / luggage</small><span id="summaryPeople">1 passenger · No luggage</span></div></div><p class="trip-summary-note">This is a request summary, not a confirmed booking or final price. Our team will confirm availability and the quotation.</p></aside></div>
+<div class="field wide"><aside class="trip-summary" aria-live="polite" aria-labelledby="tripSummaryTitle"><div class="trip-summary-head"><span class="eyebrow">YOUR JOURNEY</span><strong id="tripSummaryTitle">Trip summary</strong></div><div class="trip-summary-grid"><div><small>Service mode</small><span id="summaryServiceMode">Chauffeured</span></div><div><small>Vehicle</small><span id="summaryVehicle">Select a vehicle</span></div><div><small>Hire arrangement</small><span id="summaryHire">Hourly hire</span></div><div><small>Pickup</small><span id="summaryPickup">Not selected</span></div><div><small>Destination</small><span id="summaryDestination">Not selected</span></div><div><small>Pickup time</small><span id="summaryDate">Choose a date and time</span></div><div><small>Passengers / luggage</small><span id="summaryPeople">1 passenger · No luggage</span></div></div><p class="trip-summary-note">This is a request summary, not a confirmed booking or final price. Our team will confirm availability and the quotation.</p></aside></div>
 <div class="field wide"><label style="display:flex;gap:10px;align-items:flex-start"><input id="whatsappOptIn" type="checkbox" style="width:auto;margin-top:4px"><span>I agree to receive booking updates for this request by WhatsApp. This is optional.</span></label></div>
 <div class="field wide"><div class="price-note" id="estimateNote">Select your vehicle and hire arrangement to see an estimate when rates are available. The final quote is confirmed after review; no payment is collected with this request.</div></div>
 </div><div class="actions"><button class="btn" id="submitRequest" type="submit">Submit booking request</button><button class="ghost" id="signOutBtn" type="button">Sign out</button></div>
@@ -386,10 +445,33 @@ html[data-theme="light"] .notice.success{background:rgba(21,128,61,.08);border-c
 </div></section>
 </div>
 <footer class="ux-site-footer no-print"><div class="wrap">© <span data-ux-year>2026</span> 3 Pedals Auto KE · Chauffeur Hire.</div></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/config.js"></script><script src="/lib/auto-logic.js?v=20261129-ux1"></script>
 <script>
 const cfg=window.SB_CONFIG||{};const sb=window.supabase&&cfg.url?window.supabase.createClient(cfg.url,cfg.key):null;
-const $=id=>document.getElementById(id);let currentUser=null,vehicles=[];
+const $=id=>document.getElementById(id);let currentUser=null,vehicles=[],serviceMode='chauffeured';
+function getHireModeLabel(mode){return mode==='self_drive'?'Self-Drive':'Chauffeured'}
+function isSelfDriveNotes(notes){return /Service mode:\s*Self-Drive/i.test(String(notes||''))}
+function setServiceMode(nextMode){
+ serviceMode=nextMode==='self_drive'?'self_drive':'chauffeured';
+ if($('serviceMode'))$('serviceMode').value=serviceMode;
+ document.querySelectorAll('[data-service-mode]').forEach(btn=>{
+  const active=btn.dataset.serviceMode===serviceMode;
+  btn.classList.toggle('is-active',active);
+  btn.setAttribute('aria-pressed',String(active));
+ });
+ const selfFields=$('selfDriveFields');
+ if(selfFields){
+  selfFields.hidden=serviceMode!=='self_drive';
+  ['driverLicenseNumber','nationalIdNumber','selfDriveTerms'].forEach(id=>{
+   const el=$(id);
+   if(el)el.required=serviceMode==='self_drive';
+   el?.classList.remove('is-invalid');
+  });
+ }
+ if($('fleetModeHint'))$('fleetModeHint').textContent=serviceMode==='self_drive'?'Self-Drive application: requires valid driving licence and National ID or Passport verification.':'Chauffeur-driven with an assigned 3 Pedals driver.';
+ if($('submitRequest'))$('submitRequest').textContent=serviceMode==='self_drive'?'Submit self-drive request':'Submit booking request';
+ if(typeof updateEstimate==='function')updateEstimate();
+}
 function notice(id,msg,type){const el=$(id);el.textContent=msg;el.className='notice show'+(type?' '+type:'')}
 function hide(id){$(id).className='notice'}
 function localInputDate(d){const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes())}
@@ -401,19 +483,19 @@ async function loadVehicles(){
  vehicles=data||[];
  $('vehicleId').innerHTML=vehicles.map(v=>'<option value="'+esc(v.id)+'">'+esc(v.display_name)+' · '+esc(v.passenger_capacity)+' seats</option>').join('');
  const fleet=$('fleet');
- if(!vehicles.length){fleet.innerHTML='<p class="fleet-footnote">No chauffeur vehicles are currently listed. Please contact our team for assistance.</p>';return}
+ if(!vehicles.length){fleet.innerHTML='<p class="fleet-footnote">No hire vehicles are currently listed. Please contact our team for assistance.</p>';return}
  fleet.innerHTML=vehicles.map(v=>{
   const category=String(v.category||'').toLowerCase(),name=String(v.display_name||'').toLowerCase();
   const suv=category.includes('suv')||name.includes('prado')||name.includes('land cruiser');
   const photo=suv?'vehicle-photo-suv':'vehicle-photo-sedan';
   const type=suv?'SUV · EXTRA SPACE':'CITY & EXECUTIVE COMFORT';
   const description=v.description|| (suv?'A spacious option for family journeys, executive travel and longer routes.':'A comfortable option for everyday city journeys and individual trips.');
-  const capacity=v.passenger_capacity?'<li>Up to '+esc(v.passenger_capacity)+' passengers</li>':'<li>Capacity confirmed on request</li>';return '<article class="glass vehicle"><div class="vehicle-photo '+photo+'" '+(v.photo_url?'style="background-image:url(&quot;'+esc(v.photo_url)+'&quot;)"':'')+' role="img" aria-label="'+esc(v.display_name)+' chauffeur vehicle"></div><div class="vehicle-copy"><span class="tag">'+type+'</span><h2>'+esc(v.display_name)+'</h2><p>'+esc(description)+'</p><ul class="vehicle-facts">'+capacity+'<li>Chauffeur-driven</li><li>Availability confirmed on request</li></ul><button class="vehicle-select" type="button" data-select-vehicle-id="'+esc(v.id)+'">Select this vehicle <span aria-hidden="true">→</span></button></div></article>';
+  const capacity=v.passenger_capacity?'<li>Up to '+esc(v.passenger_capacity)+' passengers</li>':'<li>Capacity confirmed on request</li>';return '<article class="glass vehicle"><div class="vehicle-photo '+photo+'" '+(v.photo_url?'style="background-image:url(&quot;'+esc(v.photo_url)+'&quot;)"':'')+' role="img" aria-label="'+esc(v.display_name)+' hire vehicle"></div><div class="vehicle-copy"><span class="tag">'+type+'</span><h2>'+esc(v.display_name)+'</h2><p>'+esc(description)+'</p><ul class="vehicle-facts">'+capacity+'<li>Chauffeured or Self-Drive</li><li>Availability confirmed on request</li></ul><button class="vehicle-select" type="button" data-select-vehicle-id="'+esc(v.id)+'">Select this vehicle <span aria-hidden="true">→</span></button></div></article>';
  }).join('');
  fleet.querySelectorAll('[data-select-vehicle-id]').forEach(button=>button.addEventListener('click',()=>{
   $('vehicleId').value=button.dataset.selectVehicleId;updateEstimate();
   $('booking').scrollIntoView({behavior:'smooth',block:'start'});
-  notice('bookingNotice',$('vehicleId').selectedOptions[0]?.textContent+' selected. Complete your journey details below.','success');
+  notice('bookingNotice',($('vehicleId').selectedOptions[0]?.textContent||'Vehicle')+' selected ('+getHireModeLabel(serviceMode)+'). Complete your details below.','success');
  }));
 }
 let adminMode=false,adminBookings=[],adminDrivers=[],adminNotificationEvents=[];
@@ -424,10 +506,11 @@ async function loadBookings(){
  const canCancel=['pending_approval','approved_awaiting_payment','confirmed'].includes(b.status);
  const pay=b.status==='approved_awaiting_payment'&&['pending','failed'].includes(b.payment_status)?'<button class="btn" type="button" data-chauffeur-pay="'+esc(b.id)+'">Pay by M-Pesa · KES '+Number(b.final_amount??b.quoted_amount??0).toLocaleString('en-KE')+'</button>':'';
  const driver=b.assigned_driver_name?'<br><strong>Assigned chauffeur:</strong> '+esc(b.assigned_driver_name)+' · '+esc(b.assigned_driver_phone||'Contact office'):'';
+ const modeTag='<span class="mode-tag">'+(isSelfDriveNotes(b.customer_notes)?'Self-Drive':'Chauffeured')+'</span>';
  const cancel=canCancel?'<div class="customer-action"><input aria-label="Cancellation reason" data-cancel-reason="'+esc(b.id)+'" placeholder="Reason for cancellation (optional)"><button class="ghost" data-cancel-booking="'+esc(b.id)+'" type="button">Request cancellation</button></div>':'';
  const review=b.status==='completed'?'<form class="review-form" data-review-booking="'+esc(b.id)+'"><select name="rating" required><option value="">Rate journey</option><option value="5">5 — Excellent</option><option value="4">4 — Good</option><option value="3">3 — Average</option><option value="2">2 — Poor</option><option value="1">1 — Very poor</option></select><input name="review" maxlength="1000" placeholder="Share feedback (optional)"><button class="ghost" type="submit">Submit review</button></form>':'';
- return '<div class="booking-row"><span><strong>'+esc(b.booking_ref)+'</strong><br>'+esc(b.chauffeur_vehicles?.display_name||'Chauffeur hire')+' · '+new Date(b.start_at).toLocaleString('en-KE')+'<br>'+esc(b.pickup_location)+' → '+esc(b.destination)+driver+(b.mpesa_receipt_number?'<br>M-Pesa receipt: '+esc(b.mpesa_receipt_number):'')+pay+cancel+review+'</span><span class="status">'+esc(b.status.replaceAll('_',' '))+'<br><small>'+esc(b.payment_status.replaceAll('_',' '))+'</small></span></div>';
- }).join(''):'<p class="hint">You have not submitted a chauffeur request yet.</p>';
+ return '<div class="booking-row"><span><strong>'+esc(b.booking_ref)+'</strong>'+modeTag+'<br>'+esc(b.chauffeur_vehicles?.display_name||'Vehicle hire')+' · '+new Date(b.start_at).toLocaleString('en-KE')+'<br>'+esc(b.pickup_location)+' → '+esc(b.destination)+driver+(b.mpesa_receipt_number?'<br>M-Pesa receipt: '+esc(b.mpesa_receipt_number):'')+pay+cancel+review+'</span><span class="status">'+esc(b.status.replaceAll('_',' '))+'<br><small>'+esc(b.payment_status.replaceAll('_',' '))+'</small></span></div>';
+ }).join(''):'<p class="hint">You have not submitted a hire request yet.</p>';
  if(adminMode)await loadAdmin();
 }
 async function persistChauffeurConsent(choice){
@@ -441,7 +524,7 @@ async function syncSession(){const {data:{user}}=await sb.auth.getUser();current
 
 async function loadAdmin(){
  const [{data:bookings,error:bErr},{data:drivers,error:dErr},{data:cancels,error:cErr},{data:waEvents,error:waErr}]=await Promise.all([
-  sb.from('chauffeur_bookings').select('id,booking_ref,status,payment_status,start_at,end_at,quoted_amount,final_amount,customer_name,customer_phone,pickup_location,destination,pricing_method,whatsapp_opt_in,driver_id,assigned_driver_name,assigned_driver_phone,chauffeur_vehicles(display_name)').order('start_at',{ascending:true}),
+  sb.from('chauffeur_bookings').select('id,booking_ref,status,payment_status,start_at,end_at,quoted_amount,final_amount,customer_name,customer_phone,pickup_location,destination,pricing_method,customer_notes,whatsapp_opt_in,driver_id,assigned_driver_name,assigned_driver_phone,chauffeur_vehicles(display_name)').order('start_at',{ascending:true}),
   sb.from('chauffeur_drivers').select('id,full_name,phone,is_active,licence_expiry').order('full_name'),
   sb.from('chauffeur_cancellation_requests').select('id,booking_id,reason,status,created_at,chauffeur_bookings(booking_ref,customer_name)').order('created_at',{ascending:false}),
   sb.from('chauffeur_notification_events').select('id,booking_id,event_key,delivery_status,error_message,provider_message_id,created_at').order('created_at',{ascending:false}).limit(200)
@@ -465,7 +548,8 @@ function renderAdminBookings(){
  const waEvent=waKey?adminNotificationEvents.find(e=>e.booking_id===b.id&&e.event_key===waKey):null;
  const waLabel=!b.whatsapp_opt_in?'Customer opted out':waEvent?(waEvent.delivery_status==='sent'?'Accepted by WhatsApp API':waEvent.delivery_status==='failed'?'Failed: '+(waEvent.error_message||'No provider detail'):waEvent.delivery_status):'No attempt recorded';
  const retryWa=waKey&&b.whatsapp_opt_in&&waEvent?.delivery_status!=='sent'?'<button class="ghost" type="button" data-retry-whatsapp="'+esc(b.id)+'" data-wa-event="'+waKey+'">Retry WhatsApp update</button>':'';
- return '<article class="admin-booking"><div class="admin-booking-top"><strong>'+esc(b.booking_ref)+' · '+esc(b.customer_name)+'</strong><span class="status">'+esc(b.status.replaceAll('_',' '))+'</span></div><p>'+esc(b.customer_phone)+' · '+esc(b.chauffeur_vehicles?.display_name||'Vehicle')+'<br>'+new Date(b.start_at).toLocaleString('en-KE')+(b.end_at?' – '+new Date(b.end_at).toLocaleString('en-KE'):'')+'<br>'+esc(b.pickup_location)+' → '+esc(b.destination)+'<br>Hire: '+esc(b.pricing_method)+' · Payment: '+esc(b.payment_status)+' · WhatsApp consent: '+(b.whatsapp_opt_in?'Yes':'No')+'<br>WhatsApp update: '+esc(waLabel)+(waEvent?.provider_message_id?'<br>Provider message ID: '+esc(waEvent.provider_message_id):'')+(b.customer_notes?'<br>Trip notes: '+esc(b.customer_notes):'')+(b.assigned_driver_name?'<br>Driver: '+esc(b.assigned_driver_name)+' · '+esc(b.assigned_driver_phone):'')+'</p><div class="admin-booking-controls"><input type="number" min="0" step="1" placeholder="Quote (KES)" aria-label="Quote in KES" data-quote="'+esc(b.id)+'" value="'+(b.final_amount??b.quoted_amount??'')+'"><select aria-label="Booking status" data-status="'+esc(b.id)+'"><option value="pending_approval" '+(b.status==='pending_approval'?'selected':'')+'>Pending review</option><option value="approved_awaiting_payment" '+(b.status==='approved_awaiting_payment'?'selected':'')+'>Approve · awaiting payment</option><option value="confirmed" '+(b.status==='confirmed'?'selected':'')+'>Confirmed</option><option value="declined" '+(b.status==='declined'?'selected':'')+'>Declined</option><option value="completed" '+(b.status==='completed'?'selected':'')+'>Completed</option><option value="cancelled" '+(b.status==='cancelled'?'selected':'')+'>Cancelled</option></select><select aria-label="Assign driver" data-driver="'+esc(b.id)+'"><option value="">Unassigned</option>'+opts+'</select><div class="actions"><button class="btn" type="button" data-save-booking="'+esc(b.id)+'">Save booking</button>'+retryWa+'</div></div></article>';
+ const modeTag='<span class="mode-tag">'+(isSelfDriveNotes(b.customer_notes)?'Self-Drive':'Chauffeured')+'</span>';
+ return '<article class="admin-booking"><div class="admin-booking-top"><span><strong>'+esc(b.booking_ref)+' · '+esc(b.customer_name)+'</strong>'+modeTag+'</span><span class="status">'+esc(b.status.replaceAll('_',' '))+'</span></div><p>'+esc(b.customer_phone)+' · '+esc(b.chauffeur_vehicles?.display_name||'Vehicle')+'<br>'+new Date(b.start_at).toLocaleString('en-KE')+(b.end_at?' – '+new Date(b.end_at).toLocaleString('en-KE'):'')+'<br>'+esc(b.pickup_location)+' → '+esc(b.destination)+'<br>Hire: '+esc(b.pricing_method)+' · Payment: '+esc(b.payment_status)+' · WhatsApp consent: '+(b.whatsapp_opt_in?'Yes':'No')+'<br>WhatsApp update: '+esc(waLabel)+(waEvent?.provider_message_id?'<br>Provider message ID: '+esc(waEvent.provider_message_id):'')+(b.customer_notes?'<br>Trip notes: '+esc(b.customer_notes):'')+(b.assigned_driver_name?'<br>Driver: '+esc(b.assigned_driver_name)+' · '+esc(b.assigned_driver_phone):'')+'</p><div class="admin-booking-controls"><input type="number" min="0" step="1" placeholder="Quote (KES)" aria-label="Quote in KES" data-quote="'+esc(b.id)+'" value="'+(b.final_amount??b.quoted_amount??'')+'"><select aria-label="Booking status" data-status="'+esc(b.id)+'"><option value="pending_approval" '+(b.status==='pending_approval'?'selected':'')+'>Pending review</option><option value="approved_awaiting_payment" '+(b.status==='approved_awaiting_payment'?'selected':'')+'>Approve · awaiting payment</option><option value="confirmed" '+(b.status==='confirmed'?'selected':'')+'>Confirmed</option><option value="declined" '+(b.status==='declined'?'selected':'')+'>Declined</option><option value="completed" '+(b.status==='completed'?'selected':'')+'>Completed</option><option value="cancelled" '+(b.status==='cancelled'?'selected':'')+'>Cancelled</option></select><select aria-label="Assign driver" data-driver="'+esc(b.id)+'"><option value="">Unassigned</option>'+opts+'</select><div class="actions"><button class="btn" type="button" data-save-booking="'+esc(b.id)+'">Save booking</button>'+retryWa+'</div></div></article>';
  }).join(''):'<p class="hint">No bookings match these filters.</p>';
 }
 async function saveAdminBooking(id){
@@ -524,7 +608,8 @@ function updateEstimate(){
  }else if(method==='distance'){
   const km=Number($('distance').value);if(km>0){amount=km*rate;detail=km+' km × KES '+rate.toLocaleString('en-KE')}else detail='Enter an estimated journey distance to calculate this estimate.'
  }else{amount=rate;detail='Configured fixed package rate'}
- $('estimateNote').innerHTML=amount!==null&&Number.isFinite(amount)?'<strong>Estimated price: KES '+Math.round(amount).toLocaleString('en-KE')+'</strong><br>'+detail+'. Final quote is confirmed after review. No payment is collected now.':detail+' Final quote is confirmed after review. No payment is collected now.';
+ const modeSuffix=serviceMode==='self_drive'?' Self-drive security deposit & verification terms are confirmed before approval.':'';
+ $('estimateNote').innerHTML=amount!==null&&Number.isFinite(amount)?'<strong>Estimated price: KES '+Math.round(amount).toLocaleString('en-KE')+'</strong><br>'+detail+'. Final quote is confirmed after review.'+modeSuffix+' No payment is collected now.':detail+' Final quote is confirmed after review.'+modeSuffix+' No payment is collected now.';
  updateTripSummary();
 }
 function updateTripSummary(){
@@ -532,6 +617,7 @@ function updateTripSummary(){
  const car=vehicles.find(v=>v.id===$('vehicleId').value);
  const method=$('pricingMethod').selectedOptions[0]?.textContent||'Hourly hire';
  const start=$('startAt').value,passengers=Number($('passengers')?.value||1),luggage=Number($('luggage')?.value||0);
+ text('summaryServiceMode',getHireModeLabel(serviceMode));
  text('summaryVehicle',car?.display_name||'Select a vehicle');text('summaryHire',method);
  text('summaryPickup',$('pickup').value.trim());text('summaryDestination',$('destination').value.trim());
  text('summaryDate',start?new Date(start).toLocaleString('en-KE',{dateStyle:'medium',timeStyle:'short'}):'Choose a date and time');
@@ -542,6 +628,7 @@ function updateTripSummary(){
  const link=$('routePreviewLink');if(pickup&&destination){link.href='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(pickup)+'&destination='+encodeURIComponent(destination);link.hidden=false}else{link.hidden=true;link.removeAttribute('href')}
 }
 
+document.querySelectorAll('[data-service-mode]').forEach(btn=>btn.addEventListener('click',()=>setServiceMode(btn.dataset.serviceMode)));
 ['pickup','destination','startAt','passengers','luggage','stops','flightNumber'].forEach(id=>$(id)?.addEventListener('input',updateTripSummary));
 ['pickup','destination','startAt','passengers','luggage','stops','flightNumber'].forEach(id=>$(id)?.addEventListener('change',updateTripSummary));
 document.querySelectorAll('[data-pricing-method]').forEach(button=>button.addEventListener('click',()=>{
@@ -567,8 +654,73 @@ $('bookingRows').addEventListener('click',async e=>{const b=e.target.closest('[d
 $('bookingRows').addEventListener('submit',async e=>{const form=e.target.closest('[data-review-booking]');if(!form)return;e.preventDefault();try{const rating=Number(form.elements.rating.value),review=form.elements.review.value.trim(),booking_id=form.dataset.reviewBooking;const booking=adminBookings.find(b=>b.id===booking_id);const {data,error}=await sb.from('chauffeur_bookings').select('driver_id').eq('id',booking_id).single();if(error)throw error;const {error:insertError}=await sb.from('chauffeur_reviews').insert({booking_id,user_id:currentUser.id,driver_id:data.driver_id,rating,review});if(insertError)throw insertError;form.innerHTML='<span class="hint">Thank you for reviewing your journey.</span>'}catch(err){notice('bookingNotice',err.message,'error')}});
 
 $('bookingRows').onclick=async e=>{const btn=e.target.closest('[data-chauffeur-pay]');if(!btn)return;btn.disabled=true;btn.textContent='Connecting to M-Pesa…';try{const {data,error}=await sb.functions.invoke('create-chauffeur-payment',{body:{booking_id:btn.dataset.chauffeurPay}});if(error)throw error;if(data?.error)throw Error(data.error);notice('bookingNotice',data?.message||'M-Pesa payment request started. Complete the prompt on your phone.','success');await loadBookings()}catch(err){notice('bookingNotice',err.message||'Could not start M-Pesa payment.','error');btn.disabled=false;btn.textContent='Retry M-Pesa payment'}};
-$('requestForm').onsubmit=async e=>{e.preventDefault();hide('bookingNotice');const btn=$('submitRequest');btn.disabled=true;btn.textContent='Submitting…';try{const start=new Date($('startAt').value),end=new Date($('endAt').value);if(!Number.isFinite(start.getTime())||start.getTime()<=Date.now())throw Error('Choose a future pickup date and time.');if(!Number.isFinite(end.getTime()))throw Error('Please choose the expected end date and time for your journey.');if(end<=start)throw Error('The end time must be after the pickup time.');const method=$('pricingMethod').value,dist=$('distance').value;const car=vehicles.find(v=>v.id===$('vehicleId').value);const passengerCount=Number($('passengers').value),luggageCount=Number($('luggage').value);if(!car)throw Error('Please select an available vehicle.');if(car.passenger_capacity&&passengerCount>Number(car.passenger_capacity))throw Error('This vehicle accommodates up to '+car.passenger_capacity+' passengers. Please reduce the passenger count or choose another vehicle.');if(!Number.isInteger(passengerCount)||passengerCount<1)throw Error('Choose a valid passenger count.');const notes=[$('notes').value.trim(),'Trip details: '+passengerCount+' passenger(s); '+luggageCount+' luggage item(s).',$('stops').value.trim()?'Stops / return: '+$('stops').value.trim():'',$('flightNumber').value.trim()?'Flight: '+$('flightNumber').value.trim():''].filter(Boolean).join('\\n');const payload={user_id:currentUser.id,vehicle_id:$('vehicleId').value,customer_name:$('customerName').value.trim(),customer_phone:$('customerPhone').value.trim(),pickup_location:$('pickup').value.trim(),destination:$('destination').value.trim(),start_at:start.toISOString(),end_at:end.toISOString(),pricing_method:method,estimated_distance_km:dist?Number(dist):null,customer_notes:notes.slice(0,1200),whatsapp_opt_in:$('whatsappOptIn').checked};const {data,error}=await sb.from('chauffeur_bookings').insert(payload).select('booking_ref').single();if(error)throw error;notice('bookingNotice','Request '+data.booking_ref+' submitted. It is pending review; no payment has been taken. We will share the confirmed quote and M-Pesa instructions after approval.','success');$('requestForm').reset();$('startAt').min=localInputDate(new Date(Date.now()+60000));updateEstimate();await loadBookings()}catch(e){notice('bookingNotice',e.message||'Could not submit your request.','error')}finally{btn.disabled=false;btn.textContent='Submit booking request'}};
-(async()=>{if(!sb){notice('authNotice','The booking service is not configured. Please contact 3 Pedals Auto KE.','error');return}try{const min=localInputDate(new Date(Date.now()+60000));$('startAt').min=min;$('endAt').min=min;$('startAt').addEventListener('change',()=>{$('endAt').min=$('startAt').value||min;if($('endAt').value&&$('endAt').value<=$('startAt').value)$('endAt').value=''});await loadVehicles();updateEstimate();await syncSession();sb.auth.onAuthStateChange(()=>setTimeout(()=>syncSession().catch(console.error),0))}catch(e){notice('bookingNotice','Could not load the chauffeur service: '+e.message,'error')}})();
+['vehicleId','customerName','customerPhone','pickup','destination','startAt','endAt','passengers','driverLicenseNumber','nationalIdNumber','selfDriveTerms'].forEach(id=>{
+ $(id)?.addEventListener('input',()=>$(id)?.classList.remove('is-invalid'));
+ $(id)?.addEventListener('change',()=>$(id)?.classList.remove('is-invalid'));
+});
+$('requestForm').onsubmit=async e=>{
+ e.preventDefault();hide('bookingNotice');
+ const btn=$('submitRequest');btn.disabled=true;btn.textContent='Submitting…';
+ try{
+  const start=$('startAt').value?new Date($('startAt').value).getTime():NaN;
+  const end=$('endAt').value?new Date($('endAt').value).getTime():NaN;
+  const car=vehicles.find(v=>v.id===$('vehicleId').value);
+  const method=$('pricingMethod').value,dist=$('distance').value;
+  const passengerCount=Number($('passengers').value),luggageCount=Number($('luggage').value);
+  const driverLicenseNumber=$('driverLicenseNumber')?.value.trim()||'';
+  const nationalIdNumber=$('nationalIdNumber')?.value.trim()||'';
+  const selfDriveTermsAccepted=!!$('selfDriveTerms')?.checked;
+  const validate=window.ThreePedalsLogic?.validateHireRequest;
+  const validation=validate?validate({
+   serviceMode,
+   vehicleSelected:!!car,
+   startMs:start,
+   endMs:end,
+   nowMs:Date.now(),
+   customerName:$('customerName').value.trim(),
+   customerPhone:$('customerPhone').value.trim(),
+   pickup:$('pickup').value.trim(),
+   destination:$('destination').value.trim(),
+   passengers:passengerCount,
+   maxPassengers:Number(car?.passenger_capacity||0),
+   driverLicenseNumber,
+   nationalIdNumber,
+   selfDriveTermsAccepted
+  }):{valid:true,errors:{},firstErrorField:null,firstErrorMessage:''};
+  document.querySelectorAll('#requestForm .is-invalid').forEach(el=>el.classList.remove('is-invalid'));
+  if(!validation.valid){
+   Object.keys(validation.errors||{}).forEach(fieldId=>$(fieldId)?.classList.add('is-invalid'));
+   if(validation.firstErrorField&&$(validation.firstErrorField))$(validation.firstErrorField).focus();
+   throw Error(validation.firstErrorMessage||'Please complete all required booking fields.');
+  }
+  const formatNotes=window.ThreePedalsLogic?.formatHireCustomerNotes;
+  const notes=formatNotes?formatNotes({
+   serviceMode,
+   passengers:passengerCount,
+   luggage:luggageCount,
+   stops:$('stops').value.trim(),
+   flightNumber:$('flightNumber').value.trim(),
+   driverLicenseNumber,
+   nationalIdNumber,
+   extraNotes:$('notes').value.trim()
+  }):['Service mode: '+getHireModeLabel(serviceMode),$('notes').value.trim(),'Trip details: '+passengerCount+' passenger(s); '+luggageCount+' luggage item(s).',$('stops').value.trim()?'Stops / return: '+$('stops').value.trim():'',$('flightNumber').value.trim()?'Flight: '+$('flightNumber').value.trim():''].filter(Boolean).join('\n');
+  const payload={user_id:currentUser.id,vehicle_id:$('vehicleId').value,customer_name:$('customerName').value.trim(),customer_phone:$('customerPhone').value.trim(),pickup_location:$('pickup').value.trim(),destination:$('destination').value.trim(),start_at:new Date(start).toISOString(),end_at:new Date(end).toISOString(),pricing_method:method,estimated_distance_km:dist?Number(dist):null,customer_notes:notes.slice(0,1200),whatsapp_opt_in:$('whatsappOptIn').checked};
+  const {data,error}=await sb.from('chauffeur_bookings').insert(payload).select('booking_ref').single();
+  if(error)throw error;
+  notice('bookingNotice','Request '+data.booking_ref+' ('+getHireModeLabel(serviceMode)+') submitted. It is pending review; no payment has been taken. We will share the confirmed quote and M-Pesa instructions after approval.','success');
+  $('requestForm').reset();
+  setServiceMode('chauffeured');
+  $('startAt').min=localInputDate(new Date(Date.now()+60000));
+  updateEstimate();
+  await loadBookings();
+ }catch(err){
+  notice('bookingNotice',err.message||'Could not submit your request.','error');
+ }finally{
+  btn.disabled=false;
+  btn.textContent=serviceMode==='self_drive'?'Submit self-drive request':'Submit booking request';
+ }
+};
+(async()=>{setServiceMode('chauffeured');if(!sb){notice('authNotice','The booking service is not configured. Please contact 3 Pedals Auto KE.','error');return}try{const min=localInputDate(new Date(Date.now()+60000));$('startAt').min=min;$('endAt').min=min;$('startAt').addEventListener('change',()=>{$('endAt').min=$('startAt').value||min;if($('endAt').value&&$('endAt').value<=$('startAt').value)$('endAt').value=''});await loadVehicles();updateEstimate();await syncSession();sb.auth.onAuthStateChange(()=>setTimeout(()=>syncSession().catch(console.error),0))}catch(e){notice('bookingNotice','Could not load the hire service: '+e.message,'error')}})();
 </script>
 
 <script>

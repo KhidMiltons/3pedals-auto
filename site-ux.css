@@ -1171,16 +1171,19 @@ html[data-ux="1"][data-theme="light"] #accDlg #accountMenu.account-sidebar {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0 14px;
-  border-radius: 14px;
-  border: 1px solid rgba(215, 189, 131, 0.55);
-  background: rgba(16, 18, 22, 0.90);
+  gap: 6px;
+  min-width: 40px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(11, 11, 14, 0.88);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
   color: #e9d298;
   font: 700 12px/1 Manrope, system-ui, sans-serif;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
@@ -1189,8 +1192,10 @@ html[data-ux="1"][data-theme="light"] #accDlg #accountMenu.account-sidebar {
   transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
-body:has(#publicWhatsappFab, #garageFab, .whatsapp-fab, .fab) .ux-back-to-top {
-  bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+body:has(#publicWhatsappFab:not([hidden]), #garageFab, .whatsapp-fab, .fab):not(:has(#home[hidden])) .ux-back-to-top,
+body:has(.ux-chat-fab) .ux-back-to-top,
+body:has(#publicWhatsappFab, #garageFab, .whatsapp-fab, .fab):has(.ux-chat-fab) .ux-back-to-top {
+  bottom: calc(68px + env(safe-area-inset-bottom, 0px));
 }
 
 .ux-back-to-top.is-visible {
@@ -1201,37 +1206,45 @@ body:has(#publicWhatsappFab, #garageFab, .whatsapp-fab, .fab) .ux-back-to-top {
 }
 
 .ux-back-to-top:hover {
-  background: #dfc070;
-  color: #171512;
-  border-color: #d7bd83;
+  background: #E5B96F;
+  color: #111114;
+  border-color: #E5B96F;
 }
 
 .ux-back-to-top svg {
-  width: 16px;
-  height: 16px;
-  flex: 0 0 16px;
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
 }
 
 html[data-theme="light"] .ux-back-to-top {
   background: rgba(253, 250, 243, 0.96);
   color: #7c580a;
-  border-color: rgba(158, 116, 21, 0.45);
+  border-color: rgba(158, 116, 21, 0.42);
   box-shadow: 0 10px 28px rgba(48, 38, 18, 0.16);
 }
 
 html[data-theme="light"] .ux-back-to-top:hover {
-  background: #dfc070;
+  background: #E5B96F;
   color: #171512;
+  border-color: #E5B96F;
 }
 
-@media (max-width: 560px) {
+@media (max-width: 760px) {
   .ux-back-to-top {
     right: 14px;
     padding: 0;
-    width: 44px;
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    min-height: 40px;
   }
   .ux-back-to-top span {
     display: none;
+  }
+  body:has(.ux-chat-fab) .ux-back-to-top,
+  body:has(#publicWhatsappFab, #garageFab, .whatsapp-fab, .fab):has(.ux-chat-fab) .ux-back-to-top {
+    bottom: calc(64px + env(safe-area-inset-bottom, 0px));
   }
 }
 
@@ -1473,17 +1486,17 @@ html[data-ux="1"] body > footer.ux-site-footer,
   width: 100% !important;
   max-width: none !important;
   margin: auto 0 0 0 !important;
-  padding: 24px 0 calc(28px + env(safe-area-inset-bottom, 0px)) !important;
+  padding: 28px 0 calc(114px + env(safe-area-inset-bottom, 0px)) !important;
   border: 0 !important;
   border-top: 0 !important;
   border-bottom: 0 !important;
   box-shadow: none !important;
-  background: rgba(18, 20, 24, 0.42) !important;
-  background-color: rgba(18, 20, 24, 0.42) !important;
+  background: transparent !important;
+  background-color: transparent !important;
   background-image: none !important;
-  color: rgba(244, 240, 232, 0.72) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(140%) !important;
-  backdrop-filter: blur(22px) saturate(140%) !important;
+  color: rgba(244, 240, 232, 0.76) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
   text-align: left !important;
 }
 
@@ -1494,10 +1507,12 @@ html[data-theme="light"] .ux-site-footer {
   border: 0 !important;
   border-top: 0 !important;
   box-shadow: none !important;
-  background: rgba(252, 249, 242, 0.78) !important;
-  background-color: rgba(252, 249, 242, 0.78) !important;
+  background: transparent !important;
+  background-color: transparent !important;
   background-image: none !important;
   color: #453f35 !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
 }
 
 .ux-footer-inner {
@@ -1520,24 +1535,31 @@ html[data-theme="light"] .ux-site-footer {
 }
 
 .ux-footer-newsletter {
-  padding: 22px 24px;
-  border: 1px solid rgba(255, 255, 255, 0.17) !important;
-  border-radius: 20px;
-  background: rgba(18, 23, 30, 0.36) !important;
+  position: relative;
+  padding: 24px 26px;
+  border: 0 !important;
+  border-radius: 24px !important;
+  background: transparent !important;
+  background-color: transparent !important;
   background-image: none !important;
-  -webkit-backdrop-filter: blur(24px) saturate(125%);
-  backdrop-filter: blur(24px) saturate(125%);
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   gap: 16px 24px;
   align-items: start;
+  transition: background-color 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html[data-theme="light"] .ux-footer-newsletter {
-  background: rgba(255, 255, 255, 0.72) !important;
-  border: 1px solid rgba(138, 114, 62, 0.25) !important;
-  box-shadow: 0 12px 32px rgba(48, 38, 18, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  background: rgba(253, 250, 243, 0.42) !important;
+  background-color: rgba(253, 250, 243, 0.42) !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  backdrop-filter: blur(8px) !important;
+  border: 0 !important;
+  box-shadow: none !important;
 }
 
 .ux-nl-header {
@@ -1553,7 +1575,7 @@ html[data-theme="light"] .ux-footer-newsletter {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #d7bd83;
+  color: #E5B96F;
 }
 
 html[data-theme="light"] .ux-nl-kicker {
@@ -1570,15 +1592,21 @@ html[data-theme="light"] .ux-nl-kicker {
   margin: 0;
   font-size: 13.5px;
   line-height: 1.65;
-  color: var(--mute, #a8a08a);
+  color: rgba(244, 240, 232, 0.84);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.48);
+}
+
+html[data-theme="light"] .ux-nl-copy p {
+  color: #453f35;
+  text-shadow: none;
 }
 
 .ux-nl-lang-mini {
   min-height: 30px;
   padding: 4px 9px;
   border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
   color: inherit;
   font: 700 11px/1 Manrope, sans-serif;
   cursor: pointer;
@@ -1605,15 +1633,23 @@ html[data-theme="light"] .ux-nl-lang-mini {
 .ux-nl-topic {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   min-height: 36px;
-  padding: 6px 10px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.04);
+  padding: 6px 11px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: rgba(244, 240, 232, 0.88) !important;
   font: 600 12px/1.2 Manrope, sans-serif;
   cursor: pointer;
   margin: 0;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.ux-nl-topic:has(input:checked) {
+  border-color: rgba(229, 185, 111, 0.56) !important;
+  background: rgba(229, 185, 111, 0.14) !important;
+  color: #f7f4ed !important;
 }
 
 .ux-nl-topic input[type="checkbox"] {
@@ -1622,12 +1658,18 @@ html[data-theme="light"] .ux-nl-lang-mini {
   min-height: 15px;
   padding: 0;
   margin: 0;
-  accent-color: #d4a017;
+  accent-color: #E5B96F;
 }
 
 html[data-theme="light"] .ux-nl-topic {
-  background: #ffffff;
-  border-color: rgba(138, 114, 62, 0.32);
+  background: #ffffff !important;
+  border-color: rgba(138, 114, 62, 0.28) !important;
+  color: #171512 !important;
+}
+
+html[data-theme="light"] .ux-nl-topic:has(input:checked) {
+  border-color: rgba(158, 116, 21, 0.65) !important;
+  background: rgba(223, 192, 112, 0.24) !important;
   color: #171512 !important;
 }
 
@@ -1642,10 +1684,21 @@ html[data-theme="light"] .ux-nl-topic {
   min-height: 44px;
   padding: 10px 13px;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(12, 14, 18, 0.65);
-  color: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  color: #f7f4ed !important;
   font: 500 14px/1.3 Manrope, sans-serif;
+}
+
+.ux-nl-row input[type="email"]:focus {
+  border-color: rgba(229, 185, 111, 0.65) !important;
+  outline: none;
+}
+
+html[data-theme="light"] .ux-nl-row input[type="email"] {
+  background: #ffffff !important;
+  border-color: rgba(138, 114, 62, 0.34) !important;
+  color: #171512 !important;
 }
 
 .ux-nl-submit {
@@ -1653,8 +1706,8 @@ html[data-theme="light"] .ux-nl-topic {
   padding: 10px 18px;
   border: 0;
   border-radius: 10px;
-  background: #dfc070;
-  color: #171512 !important;
+  background: #E5B96F !important;
+  color: #111114 !important;
   font: 700 13px/1 Manrope, sans-serif;
   white-space: nowrap;
   cursor: pointer;
@@ -1730,6 +1783,12 @@ html[data-theme="light"] .ux-nl-confirmed-actions button {
   color: var(--mute, #a8a08a);
 }
 
+@media (min-width: 761px) {
+  .ux-footer-legal {
+    padding-right: 228px;
+  }
+}
+
 .ux-footer-legal .legal-footer-links {
   display: inline-flex;
   gap: 8px;
@@ -1740,7 +1799,7 @@ html[data-theme="light"] .ux-nl-confirmed-actions button {
 
 .ux-footer-legal .legal-footer-links a,
 .ux-footer-legal .legal-footer-links button {
-  color: #e0c37f;
+  color: #E5B96F;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -1764,7 +1823,7 @@ html[data-theme="light"] .ux-footer-legal .legal-footer-links button {
 @media (max-width: 820px) {
   .ux-footer-newsletter {
     grid-template-columns: 1fr;
-    padding: 15px 16px;
+    padding: 18px;
     gap: 12px;
   }
 }
@@ -1774,16 +1833,16 @@ html[data-theme="light"] .ux-footer-legal .legal-footer-links button {
   body > footer,
   html[data-ux="1"] body > footer.ux-site-footer,
   .ux-site-footer {
-    padding: 16px 0 calc(78px + env(safe-area-inset-bottom, 0px)) !important;
+    padding: 20px 0 calc(108px + env(safe-area-inset-bottom, 0px)) !important;
   }
   .ux-footer-inner {
     width: calc(100% - 24px);
     gap: 12px;
   }
   .ux-footer-newsletter {
-    padding: 12px 13px !important;
-    gap: 9px !important;
-    border-radius: 13px !important;
+    padding: 16px !important;
+    gap: 10px !important;
+    border-radius: 24px !important;
   }
   .ux-nl-kicker {
     font-size: 9.5px;
@@ -3858,7 +3917,7 @@ html[data-theme="light"] .ux-map-place-card {
   position: fixed !important;
   left: auto !important;
   right: 20px !important;
-  bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+  bottom: calc(19px + env(safe-area-inset-bottom, 0px)) !important;
   z-index: 955 !important;
   display: inline-flex !important;
   align-items: center !important;
@@ -3866,19 +3925,20 @@ html[data-theme="light"] .ux-map-place-card {
   max-width: max-content !important;
   flex: none !important;
   gap: 8px;
-  height: 44px;
-  padding: 0 15px;
+  height: 40px;
+  padding: 0 14px;
   border-radius: 999px;
-  border: 1px solid rgba(223, 190, 111, 0.72);
-  background: #dfc070;
-  color: #171512;
+  border: 1px solid rgba(229, 185, 111, 0.65);
+  background: #E5B96F;
+  color: #111114;
   font: 700 12.5px/1 Manrope, system-ui, sans-serif;
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.34);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36);
   cursor: pointer;
 }
 
-body:has(#publicWhatsappFab, #garageFab, .whatsapp-fab, .fab) .ux-chat-fab {
-  bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+body:has(#publicWhatsappFab:not([hidden]), #garageFab, .whatsapp-fab, .fab):not(:has(#home[hidden])) .ux-chat-fab {
+  right: 76px !important;
+  bottom: calc(19px + env(safe-area-inset-bottom, 0px)) !important;
 }
 
 @media (max-width: 760px) {
@@ -3895,9 +3955,9 @@ body:has(#publicWhatsappFab, #garageFab, .whatsapp-fab, .fab) .ux-chat-fab {
     height: 15px !important;
     flex-basis: 15px !important;
   }
-  body:has(#publicWhatsappFab, #garageFab, .whatsapp-fab, .fab) .ux-chat-fab {
+  body:has(#publicWhatsappFab:not([hidden]), #garageFab, .whatsapp-fab, .fab):not(:has(#home[hidden])) .ux-chat-fab {
     bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
-    right: 72px !important;
+    right: 68px !important;
   }
   body:has(.ux-chat-fab) :is(#publicWhatsappFab, #garageFab) {
     right: 14px !important;
@@ -3923,7 +3983,7 @@ html[data-ux="1"] .ux-chat-drawer,
   position: fixed !important;
   left: auto !important;
   right: 20px !important;
-  bottom: calc(126px + env(safe-area-inset-bottom, 0px)) !important;
+  bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
   z-index: 1260 !important;
   isolation: isolate;
   width: min(410px, calc(100vw - 24px));
@@ -8379,7 +8439,7 @@ html[data-theme="light"] .ux-inspect-secondary {
   }
 }
 
-/* ===== 18. Transparent Cards with Subtle Sleek Corner-Only Borders ===== */
+/* ===== 18. Unified Smoked-Glass Cards with Corner-Only 24px Border Frame (corner-frame) ===== */
 html:not([data-theme="light"]) body :is(
   main.wrap > .inventory-intro-compact,
   .ux-recent-section,
@@ -8447,13 +8507,105 @@ html:not([data-theme="light"]) body :is(
   background-color: transparent !important;
   background-image: none !important;
   border: 0 !important;
-  border-radius: 20px !important;
+  border-radius: 24px !important;
   box-shadow: none !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
 
-/* Position relative on flow cards so ::after corner border mask spans full card bounds */
+html:not([data-theme="light"]) body #home .hero {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="light"] body :is(
+  main.wrap > .inventory-intro-compact,
+  .ux-recent-section,
+  .ux-map-section,
+  .about-faq,
+  .garage-faq-section,
+  .ux-footer-newsletter,
+  .ux-journal-recent-strip,
+  #home .hero,
+  #home #autoQuoteRail,
+  #home .showroom-vehicle-note,
+  #home .tile,
+  .tiles .tile,
+  #home .journal-intro,
+  #home .project-intro,
+  .card,
+  #grid .card,
+  .featured-grid .card,
+  .ux-recent-card,
+  .ux-map-place-card,
+  .dealer,
+  .panel,
+  .stat,
+  .state,
+  .empty,
+  .error,
+  .seller-card,
+  .info,
+  .gallery,
+  .seller,
+  .spec,
+  .note,
+  .listing,
+  .contact-card,
+  .contact-intro-card,
+  #contact #publicContactForm,
+  #home #garageContactCard.contact,
+  .project-card,
+  .project-public-empty,
+  .journal-card,
+  .journal-entry,
+  .vehicle-card,
+  .story-card,
+  .mechanic-card,
+  .service-card,
+  .booking-card,
+  .garage-card,
+  .related-card,
+  .request-hero,
+  .chauffeur-assurance,
+  .assurance-grid article,
+  .steps-grid article,
+  .route-preview,
+  .trip-summary,
+  .about-glass-card,
+  .about-value-card,
+  .article-toc,
+  .inline-article-photo,
+  .journal-internal-links a,
+  .details,
+  .info-card,
+  .spec-card,
+  .vehicle-details,
+  .inventory-filter-sidebar
+):not(#accDlg *):not(#accActionDlg *):not(#sellerEditListingDialog *):not(.a4-sheet *):not(.a4-sheet) {
+  background: rgba(253, 250, 243, 0.42) !important;
+  background-color: rgba(253, 250, 243, 0.42) !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 24px !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  backdrop-filter: blur(8px) !important;
+  color: #171512 !important;
+}
+
+html[data-theme="light"] body #home .hero {
+  background: rgba(253, 250, 243, 0.28) !important;
+  background-color: rgba(253, 250, 243, 0.28) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+  backdrop-filter: blur(6px) !important;
+}
+
+/* Position relative on flow cards so ::before corner-only mask spans full card bounds */
 html body :is(
   main.wrap > .inventory-intro-compact,
   .ux-recent-section,
@@ -8522,7 +8674,7 @@ html body :is(
   position: relative !important;
 }
 
-/* Subtle 4-corner-only rim-light border (no full horizontal or vertical edge lines) */
+/* Unified 1px corner-only single-line border via ::before + mask-composite (straight edges dissolve cleanly) */
 html:not([data-theme="light"]) body :is(
   main.wrap > .inventory-intro-compact,
   .ux-recent-section,
@@ -8587,14 +8739,10 @@ html:not([data-theme="light"]) body :is(
   .spec-card,
   .vehicle-details,
   .inventory-filter-sidebar
-):not(#accDlg *):not(#accActionDlg *):not(#sellerEditListingDialog *):not(.a4-sheet *):not(.a4-sheet)::after {
+):not(#accDlg *):not(#accActionDlg *):not(#sellerEditListingDialog *):not(.a4-sheet *):not(.a4-sheet)::before {
   content: "" !important;
   display: block !important;
   position: absolute !important;
-  top: 0 !important;
-  right: 0 !important;
-  bottom: 0 !important;
-  left: 0 !important;
   inset: 0 !important;
   width: auto !important;
   height: auto !important;
@@ -8603,21 +8751,22 @@ html:not([data-theme="light"]) body :is(
   box-shadow: none !important;
   transform: none !important;
   border-radius: inherit !important;
-  padding: 0 !important;
+  padding: 1px !important;
   pointer-events: none !important;
   z-index: 4 !important;
+  background-color: transparent !important;
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cpath d='M1 17V5a4 4 0 0 1 4-4h12' fill='none' stroke='rgba(255,255,255,0.28)' stroke-width='1.25' stroke-linecap='round'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cpath d='M1 1h12a4 4 0 0 1 4 4v12' fill='none' stroke='rgba(255,255,255,0.28)' stroke-width='1.25' stroke-linecap='round'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cpath d='M1 1v12a4 4 0 0 0 4 4h12' fill='none' stroke='rgba(255,255,255,0.20)' stroke-width='1.25' stroke-linecap='round'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cpath d='M17 1v12a4 4 0 0 1-4 4H1' fill='none' stroke='rgba(255,255,255,0.20)' stroke-width='1.25' stroke-linecap='round'/%3E%3C/svg%3E") !important;
-  background-position: top left, top right, bottom left, bottom right !important;
-  background-size: 18px 18px !important;
+    radial-gradient(64px 48px at 0% 0%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.18) 40%, rgba(255, 255, 255, 0.05) 72%, transparent 100%),
+    radial-gradient(64px 48px at 100% 0%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.18) 40%, rgba(255, 255, 255, 0.05) 72%, transparent 100%) !important;
+  background-position: 0 0 !important;
+  background-size: 100% 100% !important;
   background-repeat: no-repeat !important;
-  -webkit-mask: none !important;
-  mask: none !important;
-  opacity: 0 !important;
-  transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0) !important;
+  -webkit-mask-composite: xor !important;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0) !important;
+  mask-composite: exclude !important;
+  opacity: 1 !important;
+  transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 html[data-theme="light"] body :is(
@@ -8684,14 +8833,10 @@ html[data-theme="light"] body :is(
   .spec-card,
   .vehicle-details,
   .inventory-filter-sidebar
-):not(#accDlg *):not(#accActionDlg *):not(#sellerEditListingDialog *):not(.a4-sheet *):not(.a4-sheet)::after {
+):not(#accDlg *):not(#accActionDlg *):not(#sellerEditListingDialog *):not(.a4-sheet *):not(.a4-sheet)::before {
   content: "" !important;
   display: block !important;
   position: absolute !important;
-  top: 0 !important;
-  right: 0 !important;
-  bottom: 0 !important;
-  left: 0 !important;
   inset: 0 !important;
   width: auto !important;
   height: auto !important;
@@ -8700,21 +8845,92 @@ html[data-theme="light"] body :is(
   box-shadow: none !important;
   transform: none !important;
   border-radius: inherit !important;
-  padding: 0 !important;
+  padding: 1px !important;
   pointer-events: none !important;
   z-index: 4 !important;
+  background-color: transparent !important;
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cpath d='M1 17V5a4 4 0 0 1 4-4h12' fill='none' stroke='rgba(138,114,62,0.52)' stroke-width='1.35' stroke-linecap='round'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cpath d='M1 1h12a4 4 0 0 1 4 4v12' fill='none' stroke='rgba(138,114,62,0.52)' stroke-width='1.35' stroke-linecap='round'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cpath d='M1 1v12a4 4 0 0 0 4 4h12' fill='none' stroke='rgba(138,114,62,0.40)' stroke-width='1.35' stroke-linecap='round'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cpath d='M17 1v12a4 4 0 0 1-4 4H1' fill='none' stroke='rgba(138,114,62,0.40)' stroke-width='1.35' stroke-linecap='round'/%3E%3C/svg%3E") !important;
-  background-position: top left, top right, bottom left, bottom right !important;
-  background-size: 18px 18px !important;
+    radial-gradient(64px 48px at 0% 0%, rgba(138, 114, 62, 0.40) 0%, rgba(138, 114, 62, 0.26) 40%, rgba(138, 114, 62, 0.08) 72%, transparent 100%),
+    radial-gradient(64px 48px at 100% 0%, rgba(138, 114, 62, 0.40) 0%, rgba(138, 114, 62, 0.26) 40%, rgba(138, 114, 62, 0.08) 72%, transparent 100%) !important;
+  background-position: 0 0 !important;
+  background-size: 100% 100% !important;
   background-repeat: no-repeat !important;
-  -webkit-mask: none !important;
-  mask: none !important;
-  opacity: 0 !important;
-  transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0) !important;
+  -webkit-mask-composite: xor !important;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0) !important;
+  mask-composite: exclude !important;
+  opacity: 1 !important;
+  transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* Disable legacy ::after perimeter border so there is never a double outline */
+html body :is(
+  main.wrap > .inventory-intro-compact,
+  .ux-recent-section,
+  .ux-map-section,
+  .about-faq,
+  .garage-faq-section,
+  .ux-footer-newsletter,
+  .ux-journal-recent-strip,
+  #home .hero,
+  #home #autoQuoteRail,
+  #home .showroom-vehicle-note,
+  #home .tile,
+  .tiles .tile,
+  #home .journal-intro,
+  #home .project-intro,
+  .card,
+  #grid .card,
+  .featured-grid .card,
+  .ux-recent-card,
+  .ux-map-place-card,
+  .dealer,
+  .panel,
+  .stat,
+  .state,
+  .empty,
+  .error,
+  .seller-card,
+  .info,
+  .gallery,
+  .seller,
+  .spec,
+  .note,
+  .listing,
+  .contact-card,
+  .contact-intro-card,
+  #contact #publicContactForm,
+  #home #garageContactCard.contact,
+  .project-card,
+  .project-public-empty,
+  .journal-card,
+  .journal-entry,
+  .vehicle-card,
+  .story-card,
+  .mechanic-card,
+  .service-card,
+  .booking-card,
+  .garage-card,
+  .related-card,
+  .request-hero,
+  .chauffeur-assurance,
+  .assurance-grid article,
+  .steps-grid article,
+  .route-preview,
+  .trip-summary,
+  .about-glass-card,
+  .about-value-card,
+  .article-toc,
+  .inline-article-photo,
+  .journal-internal-links a,
+  .details,
+  .info-card,
+  .spec-card,
+  .vehicle-details,
+  .inventory-filter-sidebar
+):not(#accDlg *):not(#accActionDlg *):not(#sellerEditListingDialog *):not(.a4-sheet *):not(.a4-sheet)::after {
+  content: none !important;
+  display: none !important;
 }
 
 html:not([data-theme="light"]) body :is(.ux-recent-card, .ux-map-place-card):not(#accDlg *) {
@@ -8724,11 +8940,11 @@ html:not([data-theme="light"]) body :is(.ux-recent-card, .ux-map-place-card):not
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
   border: 0 !important;
-  border-radius: 16px !important;
+  border-radius: 18px !important;
   box-shadow: none !important;
 }
 
-/* Soften inner horizontal dividers on Motoring Wisdom card so it matches borderless aesthetic */
+/* Soften inner horizontal dividers on Motoring Wisdom card so it matches corner-frame aesthetic */
 #home #autoQuoteRail .auto-quote-top,
 #home #autoQuoteRail .auto-quote-footer {
   border-color: rgba(255, 255, 255, 0.08) !important;
@@ -8777,6 +8993,7 @@ html:not([data-theme="light"]) body :is(
     border-color: rgba(255, 255, 255, 0.34) !important;
   }
 
+  /* Clean smoked-glass hover without pale/white gradient washout */
   html:not([data-theme="light"]) body :is(
     main.wrap > .inventory-intro-compact,
     .ux-recent-section,
@@ -8785,7 +9002,6 @@ html:not([data-theme="light"]) body :is(
     .garage-faq-section,
     .ux-footer-newsletter,
     .ux-journal-recent-strip,
-    #home .hero,
     #home #autoQuoteRail,
     #home .showroom-vehicle-note,
     #home .tile,
@@ -8842,11 +9058,8 @@ html:not([data-theme="light"]) body :is(
     .vehicle-details,
     .inventory-filter-sidebar
   ):not(#accDlg *):not(#accActionDlg *):not(#sellerEditListingDialog *):not(.a4-sheet *):not(.a4-sheet):is(:hover, :focus-visible) {
-    background: transparent !important;
-    background-color: transparent !important;
+    background-color: rgba(255, 255, 255, 0.03) !important;
     background-image: none !important;
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
     border: 0 !important;
     box-shadow: none !important;
   }
@@ -8915,13 +9128,10 @@ html:not([data-theme="light"]) body :is(
     .spec-card,
     .vehicle-details,
     .inventory-filter-sidebar
-  ):not(#accDlg *):not(#accActionDlg *):not(#sellerEditListingDialog *):not(.a4-sheet *):not(.a4-sheet):is(:hover, :focus-visible)::after {
-    opacity: 1 !important;
+  ):not(#accDlg *):not(#accActionDlg *):not(#sellerEditListingDialog *):not(.a4-sheet *):not(.a4-sheet):is(:hover, :focus-visible)::before {
     background-image:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cpath d='M1 17V5a4 4 0 0 1 4-4h12' fill='none' stroke='rgba(229,185,111,0.72)' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cpath d='M1 1h12a4 4 0 0 1 4 4v12' fill='none' stroke='rgba(229,185,111,0.72)' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cpath d='M1 1v12a4 4 0 0 0 4 4h12' fill='none' stroke='rgba(229,185,111,0.48)' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cpath d='M17 1v12a4 4 0 0 1-4 4H1' fill='none' stroke='rgba(229,185,111,0.48)' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+      radial-gradient(64px 48px at 0% 0%, rgba(229, 185, 111, 0.42) 0%, rgba(229, 185, 111, 0.22) 40%, rgba(229, 185, 111, 0.06) 72%, transparent 100%),
+      radial-gradient(64px 48px at 100% 0%, rgba(229, 185, 111, 0.42) 0%, rgba(229, 185, 111, 0.22) 40%, rgba(229, 185, 111, 0.06) 72%, transparent 100%) !important;
   }
 
   html[data-theme="light"] body :is(
@@ -8932,7 +9142,6 @@ html:not([data-theme="light"]) body :is(
     .garage-faq-section,
     .ux-footer-newsletter,
     .ux-journal-recent-strip,
-    #home .hero,
     #home #autoQuoteRail,
     #home .showroom-vehicle-note,
     #home .tile,
@@ -8990,6 +9199,8 @@ html:not([data-theme="light"]) body :is(
     .inventory-filter-sidebar
   ):not(#accDlg *):not(#accActionDlg *):not(#sellerEditListingDialog *):not(.a4-sheet *):not(.a4-sheet):is(:hover, :focus-visible) {
     border: 0 !important;
+    background-color: rgba(255, 252, 246, 0.56) !important;
+    background-image: none !important;
     box-shadow: none !important;
   }
 
@@ -9057,8 +9268,10 @@ html:not([data-theme="light"]) body :is(
     .spec-card,
     .vehicle-details,
     .inventory-filter-sidebar
-  ):not(#accDlg *):not(#accActionDlg *):not(#sellerEditListingDialog *):not(.a4-sheet *):not(.a4-sheet):is(:hover, :focus-visible)::after {
-    opacity: 1 !important;
+  ):not(#accDlg *):not(#accActionDlg *):not(#sellerEditListingDialog *):not(.a4-sheet *):not(.a4-sheet):is(:hover, :focus-visible)::before {
+    background-image:
+      radial-gradient(64px 48px at 0% 0%, rgba(158, 116, 21, 0.62) 0%, rgba(158, 116, 21, 0.34) 40%, rgba(158, 116, 21, 0.10) 72%, transparent 100%),
+      radial-gradient(64px 48px at 100% 0%, rgba(158, 116, 21, 0.62) 0%, rgba(158, 116, 21, 0.34) 40%, rgba(158, 116, 21, 0.10) 72%, transparent 100%) !important;
   }
 }
 
@@ -9070,7 +9283,6 @@ html:not([data-theme="light"]) body :is(
     .about-faq,
     .garage-faq-section,
     .ux-footer-newsletter,
-    #home .hero,
     #home #autoQuoteRail,
     #home .tile,
     .tiles .tile,
@@ -9102,7 +9314,16 @@ html:not([data-theme="light"]) body :is(
     background-color: transparent !important;
     background-image: none !important;
     border: 0 !important;
+    border-radius: 24px !important;
     box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  html:not([data-theme="light"]) body #home .hero {
+    background: transparent !important;
+    background-color: transparent !important;
+    border-radius: 24px !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
@@ -9110,12 +9331,9 @@ html:not([data-theme="light"]) body :is(
   html:not([data-theme="light"]) body :is(
     #grid .card,
     .featured-grid .card,
-    .ux-recent-card,
-    .contact-card,
-    #home .tile,
-    .tiles .tile
+    .ux-recent-card
   ):not(#accDlg *) {
-    border-radius: 16px !important;
+    border-radius: 18px !important;
   }
 }
 

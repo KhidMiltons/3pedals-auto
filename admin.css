@@ -314,6 +314,24 @@ textarea {
   transition: background-color 0.16s var(--ad-ease), border-color 0.16s var(--ad-ease), color 0.16s ease;
 }
 
+.admin-nav-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.admin-nav-main svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  opacity: 0.85;
+}
+
+.admin-nav-btn.active .admin-nav-main svg {
+  opacity: 1;
+}
+
 .admin-nav-btn:hover {
   background: var(--ad-surface-hover);
 }
@@ -350,9 +368,27 @@ textarea {
 }
 
 .admin-sidebar-footer button {
-  width: 100%;
+  display: inline-flex;
+  align-items: center;
   justify-content: flex-start;
+  gap: 9px;
+  width: 100%;
   min-height: 38px;
+}
+
+.admin-sidebar-footer button svg,
+#refresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.admin-sidebar-footer button svg,
+#refresh svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  opacity: 0.88;
 }
 
 .admin-menu-backdrop {
