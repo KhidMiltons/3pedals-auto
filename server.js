@@ -614,45 +614,45 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
   );
 
   // Repair recurring prose corruption in individual tax-base statements.
-  value = value.replace(/does not\\s+not specified(?:\\s+in the cited KRA procedure)?/gi,
+  value = value.replace(/does not\s+not specified(?:\s+in the cited KRA procedure)?/gi,
     "does not specify the tax base in the cited KRA procedure");
-  value = value.replace(/base\\s+not specified in the cited KRA procedure\\.(?!\\*)/gi,
+  value = value.replace(/base\s+not specified in the cited KRA procedure\.(?!\*)/gi,
     "base not specified in the cited KRA procedure.");
-  value = value.replace(/^\\s*\\*\\s*$/gm, "");
+  value = value.replace(/^\s*\*\s*$/gm, "");
 
   // When the corresponding official source was actually returned by Search,
   // carry the 2026 KEBS year-of-first-registration cutoff into section 1.
   const returnedSources = Array.isArray(groundingSources) ? groundingSources : [];
   const kebs2026Source = returnedSources.find((source) =>
-    /mygov\\.go\\.ke\\/sites\\/default\\/files\\/2026-01\\/MyGov%20Novemba%2018%2C%202025\\.pdf/i.test(String(source.uri || "")) ||
-    (/mygov\\.go\\.ke/i.test(String(source.uri || "")) && /18.{0,4}November.{0,4}2025|Novemba 18, 2025/i.test(String(source.title || "")))
+    /mygov\.go\.ke\/sites\/default\/files\/2026-01\/MyGov%20Novemba%2018%2C%202025\.pdf/i.test(String(source.uri || "")) ||
+    (/mygov\.go\.ke/i.test(String(source.uri || "")) && /18.{0,4}November.{0,4}2025|Novemba 18, 2025/i.test(String(source.title || "")))
   );
-  if (kebs2026Source && !/1\\s*(?:st)?\\s+January\\s+2019|2019\\s+and\\s+later/i.test(value)) {
+  if (kebs2026Source && !/1\s*(?:st)?\s+January\s+2019|2019\s+and\s+later/i.test(value)) {
     value = value.replace(
-      /((?:\\*{0,2})1\\.[\\s\\S]*?)(?=\\n\\s*\\*{0,2}2\\.)/i,
+      /((?:\*{0,2})1\.[\s\S]*?)(?=\n\s*\*{0,2}2\.)/i,
       (section) => section.trimEnd() +
-        "\\n\\nThe KEBS notice reproduced in the MyGov issue of 18 November 2025 states that only RHD vehicles with a Year of First Registration from 1 January 2019 onward are allowed effective 1 January 2026; it gives a year-based cutoff but no anniversary/day-count method. *Source:* **Notice to Importers of Used/Second-Hand Motor Vehicles** (MyGov, 18 November 2025) – <https://www.mygov.go.ke/sites/default/files/2026-01/MyGov%20Novemba%2018%2C%202025.pdf>\\n"
+        "\n\nThe KEBS notice reproduced in the MyGov issue of 18 November 2025 states that only RHD vehicles with a Year of First Registration from 1 January 2019 onward are allowed effective 1 January 2026; it gives a year-based cutoff but no anniversary/day-count method. *Source:* **Notice to Importers of Used/Second-Hand Motor Vehicles** (MyGov, 18 November 2025) – <https://www.mygov.go.ke/sites/default/files/2026-01/MyGov%20Novemba%2018%2C%202025.pdf>\n"
     );
   }
 
   // Surface the differing rates in the undated KRA FAQ only when Search
   // actually retrieved that FAQ. Do not assign it a legal status.
   const kraFaqSource = returnedSources.find((source) =>
-    /kra\\.go\\.ke\\/component\\/kra_faq\\/faq\\/168/i.test(String(source.uri || ""))
+    /kra\.go\.ke\/component\/kra_faq\/faq\/168/i.test(String(source.uri || ""))
   );
-  if (kraFaqSource && !/kra\\.go\\.ke\\/component\\/kra_faq\\/faq\\/168/i.test(value)) {
+  if (kraFaqSource && !/kra\.go\.ke\/component\/kra_faq\/faq\/168/i.test(value)) {
     value = value.replace(
-      /((?:\\*{0,2})3\\.[\\s\\S]*?)(?=\\n\\s*\\*{0,2}4\\.)/i,
+      /((?:\*{0,2})3\.[\s\S]*?)(?=\n\s*\*{0,2}4\.)/i,
       (section) => section.trimEnd() +
-        "\\n\\n**KRA FAQ conflict:** The undated FAQ *How much duty can I expect to pay on importation of a second hand motor vehicle* lists IDF at 2% and RDL at 1.5%, unlike the procedure page's 3.5% and 2%. The retrieved KRA pages do not resolve this conflict. *Source:* <https://www.kra.go.ke/component/kra_faq/faq/168>\\n"
+        "\n\n**KRA FAQ conflict:** The undated FAQ *How much duty can I expect to pay on importation of a second hand motor vehicle* lists IDF at 2% and RDL at 1.5%, unlike the procedure page's 3.5% and 2%. The retrieved KRA pages do not resolve this conflict. *Source:* <https://www.kra.go.ke/component/kra_faq/faq/168>\n"
     );
   }
 
   // Close an unmatched bold span on its own output line, avoiding broken
   // emphasis in tax bullets and the final inspection caveat.
-  value = value.split("\\n").map((line) =>
-    ((line.match(/\\*\\*/g) || []).length % 2 === 1) ? line + "**" : line
-  ).join("\\n");
+  value = value.split("\n").map((line) =>
+    ((line.match(/\*\*/g) || []).length % 2 === 1) ? line + "**" : line
+  ).join("\n");
 
   // Remove a dangling Markdown bold delimiter occasionally appended after
   // the final sentence, without changing properly balanced emphasis.
@@ -1781,7 +1781,7 @@ app.post("/api/chat", async (req, res) => {
       finalReply = enforceKenyaRhdSection(finalReply);
       stages.afterRhdSection = taxRowDiagnostics(finalReply);
       finalReply = sanitizeKenyaTaxAndFaqClaims(finalReply);
-      finalReply = finalizeKenyaImportAnswer(finalReply);
+      finalReply = finalizeKenyaImportAnswer(finalReply, groundingSources);
       stages.afterTaxSanitizer = taxRowDiagnostics(finalReply);
       console.info("Kenya import response sanitizer diagnostics:", {
         requestedMode,
