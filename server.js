@@ -609,7 +609,7 @@ function finalizeKenyaImportAnswer(text) {
   // does not use that opposite-category wording; remove the unsupported
   // comparison and leave the age-method/boundary caveat intact.
   value = value.replace(
-    /\\bThe same wording is used for the opposite category\\s*\\([^()\\n]*older than eight years[^()\\n]*\\)\\.?/gi,
+    /\bThe same wording is used for the opposite category\s*\([^()\n]*older than eight years[^()\n]*\)\.?/gi,
     ""
   );
 
