@@ -86,14 +86,21 @@ html[data-ux="1"][data-theme][lang] body > .wrap > header.top::after {
   display: none !important;
 }
 
-/* Desktop horizontal width parity: Header, Hero, Card grids, and Footer align edge-to-edge */
-@media (min-width: 1024px) {
+/* Desktop & Tablet (>= 768px) horizontal width parity: Header, Hero, Card grids, and Footer align edge-to-edge */
+@media (min-width: 768px) {
+  html[data-ux="1"][data-theme][lang] body > header,
+  html[data-ux="1"][data-theme][lang] body > header.head,
+  html[data-ux="1"][data-theme][lang] body > header.top,
+  html[data-ux="1"][data-theme][lang] body > header.site-header {
+    width: min(1132px, calc(100% - 36px)) !important;
+  }
+
   html[data-ux="1"][data-theme][lang] body:not(:has(#app)) > main,
   html[data-ux="1"][data-theme][lang] body:not(:has(#app)) > main.wrap,
   html[data-ux="1"][data-theme][lang] body:not(:has(#app)) > .shell,
   html[data-ux="1"][data-theme][lang] body:not(:has(#app)) > .wrap {
     box-sizing: border-box !important;
-    width: min(1132px, calc(100% - 48px)) !important;
+    width: min(1132px, calc(100% - 36px)) !important;
     max-width: 1132px !important;
     margin-left: auto !important;
     margin-right: auto !important;
@@ -109,8 +116,28 @@ html[data-ux="1"][data-theme][lang] body > .wrap > header.top::after {
   }
 
   html[data-ux="1"][data-theme][lang] body:not(:has(#adminSidebar)) > footer .ux-footer-inner {
-    width: min(1132px, calc(100% - 48px)) !important;
+    width: min(1132px, calc(100% - 36px)) !important;
     max-width: 1132px !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  html[data-ux="1"][data-theme][lang] body > header,
+  html[data-ux="1"][data-theme][lang] body > header.head,
+  html[data-ux="1"][data-theme][lang] body > header.top,
+  html[data-ux="1"][data-theme][lang] body > header.site-header {
+    width: min(1132px, calc(100% - 48px)) !important;
+  }
+
+  html[data-ux="1"][data-theme][lang] body:not(:has(#app)) > main,
+  html[data-ux="1"][data-theme][lang] body:not(:has(#app)) > main.wrap,
+  html[data-ux="1"][data-theme][lang] body:not(:has(#app)) > .shell,
+  html[data-ux="1"][data-theme][lang] body:not(:has(#app)) > .wrap {
+    width: min(1132px, calc(100% - 48px)) !important;
+  }
+
+  html[data-ux="1"][data-theme][lang] body:not(:has(#adminSidebar)) > footer .ux-footer-inner {
+    width: min(1132px, calc(100% - 48px)) !important;
   }
 }
 
@@ -1264,8 +1291,8 @@ html[data-ux="1"][data-theme][lang] body > .wrap > header.top .back.ux-home-icon
   flex: 0 0 17px !important;
 }
 
-/* Hide redundant Back/Home buttons on desktop where top nav already includes primary links */
-@media (min-width: 1024px) {
+/* Hide redundant Back/Home buttons on desktop & tablet where top nav already includes primary links */
+@media (min-width: 768px) {
   html[data-ux="1"][data-theme][lang] body > header .back.ux-back-dealers,
   html[data-ux="1"][data-theme][lang] body > header .back[href*="dealers"],
   html[data-ux="1"][data-theme][lang] body > .wrap > header.top .back.ux-back-dealers,
@@ -1281,7 +1308,7 @@ html[data-ux="1"][data-theme][lang] body > header #inventoryBackButton,
 html[data-ux="1"][data-theme][lang] body > header .back#inventoryBackButton {
   display: none !important;
 }
-/* Mobile Toggle Button (Hidden on >= 1024px) */
+/* Mobile Toggle Button (Hidden on >= 768px) */
 html[data-ux="1"][data-theme][lang] body > header :is(#navToggle, #garageNavToggle, .ux-mobile-subtoggle),
 html[data-ux="1"][data-theme][lang] body > .wrap > header.top .ux-mobile-subtoggle {
   display: none !important;
@@ -1317,14 +1344,16 @@ html[data-ux="1"][data-theme][lang] body > header :is(#navToggle, #garageNavTogg
   height: 18px !important;
 }
 
-/* Compact Desktop Fit (1024px - 1200px): clean 1-line layout within 1132px/1024px card width */
-@media (min-width: 1024px) and (max-width: 1200px) {
+/* Compact Desktop & Scaled Big-Screen Fit (768px - 1200px): clean 1-line layout */
+@media (min-width: 768px) and (max-width: 1200px) {
   html[data-ux="1"][data-theme][lang] body > header > .wrap,
-  html[data-ux="1"][data-theme][lang] body > header > .headin {
+  html[data-ux="1"][data-theme][lang] body > header > .headin,
+  html[data-ux="1"][data-theme][lang] body > .wrap > header.top {
     padding: 8px 16px !important;
     gap: 8px !important;
   }
-  html[data-ux="1"][data-theme][lang] body > header :is(.logo, .brand) {
+  html[data-ux="1"][data-theme][lang] body > header :is(.logo, .brand),
+  html[data-ux="1"][data-theme][lang] body > .wrap > header.top :is(.logo, .brand) {
     padding: 2px 0 !important;
     border: 0 !important;
     border-radius: 0 !important;
@@ -1337,7 +1366,7 @@ html[data-ux="1"][data-theme][lang] body > header :is(#navToggle, #garageNavTogg
     nav.ux-subnav-links > a.ux-subnav-link
   ) {
     padding: 0 6px !important;
-    font-size: 12px !important;
+    font-size: 12.5px !important;
   }
   html[data-ux="1"][data-theme][lang] body > header .ux-theme-btn .ux-theme-text {
     display: none !important;
@@ -1353,14 +1382,52 @@ html[data-ux="1"][data-theme][lang] body > header :is(#navToggle, #garageNavTogg
   }
 }
 
-/* Drawer utility controls stay hidden on desktop (>= 1024px) */
+@media (min-width: 768px) and (max-width: 920px) {
+  html[data-ux="1"][data-theme][lang] body > header,
+  html[data-ux="1"][data-theme][lang] body > header.head,
+  html[data-ux="1"][data-theme][lang] body > header.top,
+  html[data-ux="1"][data-theme][lang] body > header.site-header {
+    width: calc(100% - 24px) !important;
+  }
+  html[data-ux="1"][data-theme][lang] body > header > .wrap,
+  html[data-ux="1"][data-theme][lang] body > header > .headin,
+  html[data-ux="1"][data-theme][lang] body > .wrap > header.top {
+    padding: 7px 12px !important;
+    gap: 6px !important;
+  }
+  html[data-ux="1"][data-theme][lang] body > header :is(.logo, .brand),
+  html[data-ux="1"][data-theme][lang] body > .wrap > header.top :is(.logo, .brand) {
+    font-size: 13.5px !important;
+    gap: 0.32em !important;
+  }
+  html[data-ux="1"][data-theme][lang] body > header :is(
+    #nav > button, #nav > a.navlink,
+    #garageSectionNav > button, #garageSectionNav > a.navlink,
+    nav.ux-subnav-links > a.ux-subnav-link
+  ) {
+    padding: 0 4.5px !important;
+    font-size: 11.5px !important;
+  }
+  html[data-ux="1"][data-theme][lang] body > header .ux-header-actions,
+  html[data-ux="1"][data-theme][lang] body > header .ux-header-right,
+  html[data-ux="1"][data-theme][lang] body > header .ux-controls {
+    gap: 5px !important;
+  }
+  html[data-ux="1"][data-theme][lang] body > header .ux-lang-switch button {
+    min-width: 24px !important;
+    padding: 0 5px !important;
+    font-size: 10px !important;
+  }
+}
+
+/* Drawer utility controls stay hidden on desktop & tablet (>= 768px) */
 html[data-ux="1"][data-theme][lang] body > header .ux-drawer-controls,
 html[data-ux="1"][data-theme][lang] body > .wrap > header.top .ux-drawer-controls {
   display: none !important;
 }
 
-/* 5. Responsive Mobile & Tablet Floating Frosted-Glass Header (< 1024px) */
-@media (max-width: 1023px) {
+/* 5. Responsive Mobile Phone Floating Frosted-Glass Header (< 768px) */
+@media (max-width: 767px) {
   html[data-ux="1"][data-theme][lang] {
     height: auto !important;
     max-height: none !important;

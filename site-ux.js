@@ -274,7 +274,7 @@
   }
 
   function syncBackButtonsForViewport() {
-    const isCompact = window.matchMedia && window.matchMedia("(max-width: 1023px)").matches;
+    const isCompact = window.matchMedia && window.matchMedia("(max-width: 767px)").matches;
     document.querySelectorAll("body > header .back, body > .wrap > header.top .back").forEach((el) => {
       if (!el.dataset.uxFullLabel) {
         const raw = el.textContent.replace(/\s+/g, " ").trim();
@@ -395,7 +395,7 @@
 
       const syncAccountPlacement = () => {
         if (!accountPill) return;
-        const isCompact = window.matchMedia && window.matchMedia("(max-width: 1023px)").matches;
+        const isCompact = window.matchMedia && window.matchMedia("(max-width: 767px)").matches;
         const drawerControlsWrap = targetDrawer.querySelector(".ux-drawer-controls");
         if (isCompact && drawerControlsWrap) {
           if (accountPill.parentElement !== targetDrawer || accountPill.nextElementSibling !== drawerControlsWrap) {
@@ -420,7 +420,7 @@
       }
 
       syncAccountPlacement();
-      window.matchMedia?.("(max-width: 1023px)")?.addEventListener("change", syncAccountPlacement);
+      window.matchMedia?.("(max-width: 767px)")?.addEventListener("change", syncAccountPlacement);
     } else if (!chauffeurNav) {
       // Subpages: inventory, vehicle, dealers, yard, journal, chauffeur, vehicle_documents
       const container = header.querySelector(".wrap, .headin") || header;
@@ -497,7 +497,7 @@
         document.addEventListener("keydown", (e) => {
           if (e.key === "Escape") closeSub();
         });
-        window.matchMedia("(min-width: 1024px)").addEventListener("change", (ev) => {
+        window.matchMedia("(min-width: 768px)").addEventListener("change", (ev) => {
           if (ev.matches) closeSub();
           syncBackButtonsForViewport();
         });
@@ -505,7 +505,7 @@
     }
 
     syncBackButtonsForViewport();
-    window.matchMedia?.("(max-width: 1023px)")?.addEventListener("change", syncBackButtonsForViewport);
+    window.matchMedia?.("(max-width: 767px)")?.addEventListener("change", syncBackButtonsForViewport);
 
     // Bind global delegated clicks for theme & language switchers
     document.addEventListener("click", (e) => {

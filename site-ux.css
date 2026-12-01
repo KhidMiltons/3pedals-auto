@@ -690,8 +690,8 @@ html[data-theme="light"] .ux-drawer-controls {
   border-top-color: rgba(138, 114, 62, 0.24);
 }
 
-/* Prevent awkward header wrapping on compact desktop (981-1180px) for index & garage */
-@media (min-width: 981px) {
+/* Prevent awkward header wrapping on compact desktop & tablet (768-1180px) for index & garage */
+@media (min-width: 768px) {
   html[data-ux="1"] body > header > .wrap:has(#nav) {
     width: 100% !important;
     max-width: none !important;
@@ -706,7 +706,7 @@ html[data-theme="light"] .ux-drawer-controls {
   html[data-ux="1"] body > header #nav :is(button, a.navlink) {
     white-space: nowrap !important;
     font-size: clamp(11.5px, 0.92vw, 13.5px) !important;
-    padding-inline: clamp(6px, 0.75vw, 11px) !important;
+    padding-inline: clamp(5px, 0.75vw, 11px) !important;
   }
   html[data-ux="1"] body > header .ux-header-controls-desktop {
     display: inline-flex;
@@ -717,7 +717,7 @@ html[data-theme="light"] .ux-drawer-controls {
   }
 }
 
-@media (max-width: 980px) {
+@media (max-width: 767px) {
   html[data-ux="1"] body > header > .wrap:has(#nav) {
     display: flex !important;
     flex-wrap: nowrap !important;
@@ -741,7 +741,7 @@ html[data-theme="light"] .ux-drawer-controls {
 }
 
 /* Garage desktop header alignment with UX controls */
-@media (min-width: 801px) {
+@media (min-width: 768px) {
   html[data-ux="1"] body > header > .wrap:has(#garageSectionNav) {
     width: 100% !important;
     max-width: none !important;
@@ -756,12 +756,12 @@ html[data-theme="light"] .ux-drawer-controls {
   html[data-ux="1"] body > header #garageSectionNav :is(button, a.navlink) {
     white-space: nowrap !important;
     font-size: clamp(11.5px, 0.92vw, 13.5px) !important;
-    padding-inline: clamp(7px, 0.8vw, 12px) !important;
+    padding-inline: clamp(6px, 0.8vw, 12px) !important;
   }
 }
 
 /* Garage mobile header alignment (overrides garage-mobile-account-menu-adjacent-final 3-col grid) */
-@media (max-width: 800px) {
+@media (max-width: 767px) {
   html[data-ux="1"] body > header > .wrap:has(#garageSectionNav) {
     display: flex !important;
     flex-wrap: nowrap !important;
@@ -786,7 +786,7 @@ html[data-ux="1"] body > .wrap > header.top {
   z-index: 1000 !important;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 767px) {
   html[data-ux="1"] body > header nav.ux-subnav-links,
   html[data-ux="1"] body > .wrap > header.top nav.ux-subnav-links {
     display: none !important;
