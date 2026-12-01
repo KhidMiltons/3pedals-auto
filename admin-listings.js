@@ -75,6 +75,7 @@
 
   function getFilteredListings() {
     const q = String($("listingSearch")?.value || "").trim().toLowerCase();
+    const makeFilter = String($("listingMakeFilter")?.value || "all").trim().toLowerCase();
     const sellerType = $("listingSellerFilter")?.value || "all";
     const sort = $("listingSort")?.value || "newest";
 
@@ -86,6 +87,9 @@
           );
 
     const list = statusList.filter((x) => {
+      const makeMatch =
+        makeFilter === "all" ||
+        String(x.make || "").trim().toLowerCase() === makeFilter;
       const typeMatch =
         sellerType === "all" ||
         String(x.seller_type || "private").toLowerCase() === sellerType;
@@ -103,7 +107,7 @@
           x.seller_type,
           x.status,
         ].some((v) => String(v ?? "").toLowerCase().includes(q));
-      return typeMatch && queryMatch;
+      return makeMatch && typeMatch && queryMatch;
     });
 
     list.sort((a, b) =>
@@ -141,21 +145,49 @@
     }
   }
 
+  function syncMakeFilterOptions() {
+    const select = $("listingMakeFilter");
+    if (!select) return;
+    const previous = select.value || "all";
+    const makes = [...new Set(
+      state.listings
+        .map((x) => String(x.make || "").trim())
+        .filter(Boolean)
+    )].sort((a, b) => a.localeCompare(b));
+    select.innerHTML =
+      '<option value="all">All makes</option>' +
+      makes.map((m) => `<option value="${esc(m.toLowerCase())}">${esc(m)}</option>`).join("");
+    if (previous !== "all" && makes.some((m) => m.toLowerCase() === previous.toLowerCase())) {
+      select.value = previous.toLowerCase();
+    } else {
+      select.value = "all";
+    }
+  }
+
   function renderListings() {
+    syncMakeFilterOptions();
     const { list, statusList, q } = getFilteredListings();
-    const pendingTotal = state.listings.filter((x) => x.status === "pending").length;
+    const summaryCounts = window.ThreePedalsLogic?.computeListingSummaryCounts
+      ? window.ThreePedalsLogic.computeListingSummaryCounts(state.listings)
+      : {
+          active: state.listings.filter((x) => String(x.status || "").trim().toLowerCase() === "approved").length,
+          pending: state.listings.filter((x) => String(x.status || "").trim().toLowerCase() === "pending").length,
+          total: state.listings.length,
+        };
+    const pendingTotal = summaryCounts.pending;
     if ($("pendingCount")) $("pendingCount").textContent = String(pendingTotal);
-    if ($("approvedCount"))
-      $("approvedCount").textContent = String(
-        state.listings.filter((x) => x.status === "approved").length
-      );
+    if ($("approvedCount")) $("approvedCount").textContent = String(summaryCounts.active);
     if ($("rejectedCount"))
       $("rejectedCount").textContent = String(
-        state.listings.filter((x) => x.status === "rejected").length
+        state.listings.filter((x) => String(x.status || "").trim().toLowerCase() === "rejected").length
       );
-    if ($("totalCount")) $("totalCount").textContent = String(state.listings.length);
+    if ($("totalCount")) $("totalCount").textContent = String(summaryCounts.total);
     if ($("pendingQuickCount"))
       $("pendingQuickCount").textContent = pendingTotal ? String(pendingTotal) : "";
+    if ($("summaryActiveListingsCount"))
+      $("summaryActiveListingsCount").textContent = String(summaryCounts.active);
+    if ($("summaryPendingListingsCount"))
+      $("summaryPendingListingsCount").textContent = String(summaryCounts.pending);
 
     const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
     if (currentPage > totalPages) currentPage = totalPages;
@@ -179,6 +211,12 @@
       return;
     }
 
+    const iconDetails = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+    const iconEdit = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+    const iconApprove = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+    const iconReject = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+    const iconDelete = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>';
+
     container.innerHTML = pageItems
       .map((x) => {
         const photos = photosOf(x);
@@ -186,54 +224,56 @@
         const checked = selectedIds.has(idStr) ? "checked" : "";
         const name = x.seller_name || x.yard_name || "Private seller";
         const phone = x.seller_phone || x.phone || x.whatsapp || "—";
+        const title = [x.year, x.make, x.model].filter(Boolean).join(" ") || "Vehicle listing";
+        const statusRaw = String(x.status || "pending").toLowerCase();
+        const statusText = statusRaw === "approved" ? "LIVE" : statusRaw;
         const thumb = photos[0]
-          ? `<img src="${esc(photos[0])}" alt="" class="listing-thumb" loading="lazy" decoding="async">`
-          : `<div class="listing-thumb" style="display:grid;place-items:center;font-size:11px;color:var(--ad-mute)">No photo</div>`;
+          ? `<img src="${esc(photos[0])}" alt="${esc(title)}" class="listing-thumb" loading="lazy" decoding="async">`
+          : `<div class="listing-thumb listing-thumb-empty">3 PEDALS</div>`;
         return `
-        <article class="listing" data-id="${esc(idStr)}">
+        <article class="listing corner-frame" data-id="${esc(idStr)}">
           <div class="summary">
-            <div class="listing-summary-lead">
-              <input type="checkbox" class="listing-check" data-select-listing="${esc(idStr)}" ${checked} aria-label="Select ${esc(
-          [x.year, x.make, x.model].filter(Boolean).join(" ")
-        )}">
+            <div class="listing-thumb-wrap">
+              <label class="listing-check-wrap" aria-label="Select ${esc(title)}">
+                <input type="checkbox" class="listing-check" data-select-listing="${esc(idStr)}" ${checked} aria-label="Select ${esc(title)}">
+              </label>
               ${thumb}
+              <span class="listing-photo-count">${photos.length} photo${photos.length === 1 ? "" : "s"}</span>
+            </div>
+            <div class="listing-summary-lead">
               <div class="vehicle">
-                <h2>${esc(x.year || "")} ${esc(x.make || "")} ${esc(x.model || "")}</h2>
+                <h2>${esc(title)}</h2>
                 <div class="meta-line">
-                  <span>KES ${fmt(x.price)}</span><span class="sep">·</span>
                   <span>${fmt(x.km)} km</span><span class="sep">·</span>
                   <span>${esc(x.fuel || "Fuel not specified")}</span><span class="sep">·</span>
                   <span>${esc(name)}</span>
                 </div>
-                <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="status ${esc(
-                  statusClass(x.status || "pending")
-                )}">${esc(x.status || "pending")}</span>${
-                  isGarageChecked(x)
-                    ? `<span class="status approved" title="Verified 3 Pedals Garage Pre-Purchase Inspection">✓ 3P Garage Checked</span>`
-                    : ""
-                }</div>
+                <div class="listing-price-row">
+                  <strong class="listing-price">KES ${fmt(x.price)}</strong>
+                  <div class="listing-badges">
+                    <span class="status ${esc(statusClass(statusRaw))}">${esc(statusText)}</span>${
+                      isGarageChecked(x)
+                        ? `<span class="status approved" title="Verified 3 Pedals Garage Pre-Purchase Inspection">✓ 3P Checked</span>`
+                        : ""
+                    }
+                  </div>
+                </div>
               </div>
             </div>
             <div class="actions">
-              <button class="ghost" type="button" data-view="${esc(idStr)}">Details</button>
-              <button class="ghost" type="button" data-edit-listing="${esc(idStr)}">Edit specs</button>
+              <button class="ghost listing-action-btn" type="button" data-view="${esc(idStr)}">${iconDetails}<span>Details</span></button>
+              <button class="ghost listing-action-btn" type="button" data-edit-listing="${esc(idStr)}">${iconEdit}<span>Edit</span></button>
               ${
-                x.status !== "approved"
-                  ? `<button class="approve" type="button" data-action="approve" data-id="${esc(
-                      idStr
-                    )}">Approve</button>`
+                statusRaw !== "approved"
+                  ? `<button class="approve listing-action-btn" type="button" data-action="approve" data-id="${esc(idStr)}">${iconApprove}<span>Approve</span></button>`
                   : ""
               }
               ${
-                x.status !== "rejected"
-                  ? `<button class="reject" type="button" data-action="reject" data-id="${esc(
-                      idStr
-                    )}">Reject</button>`
+                statusRaw !== "rejected"
+                  ? `<button class="reject listing-action-btn" type="button" data-action="reject" data-id="${esc(idStr)}">${iconReject}<span>Reject</span></button>`
                   : ""
               }
-              <button class="danger" type="button" data-action="delete" data-id="${esc(
-                idStr
-              )}">Delete</button>
+              <button class="danger listing-action-btn" type="button" data-action="delete" data-id="${esc(idStr)}">${iconDelete}<span>Delete</span></button>
             </div>
           </div>
           <div class="details">
@@ -631,6 +671,10 @@
       renderListings();
     }, 150)
   );
+  $("listingMakeFilter")?.addEventListener("change", () => {
+    currentPage = 1;
+    renderListings();
+  });
   $("listingSellerFilter")?.addEventListener("change", () => {
     currentPage = 1;
     renderListings();
@@ -641,6 +685,7 @@
   });
   $("clearListingSearch")?.addEventListener("click", () => {
     if ($("listingSearch")) $("listingSearch").value = "";
+    if ($("listingMakeFilter")) $("listingMakeFilter").value = "all";
     if ($("listingSellerFilter")) $("listingSellerFilter").value = "all";
     if ($("listingSort")) $("listingSort").value = "newest";
     currentPage = 1;

@@ -84,25 +84,36 @@ main.wrap { padding-top: clamp(20px, 3vw, 34px); }
 }
 .detail {
   display: flex; align-items: center; gap: 8px;
-  margin: 6px 0; padding: 9px 11px; border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 10px; background: rgba(255, 255, 255, 0.04); color: var(--mute); overflow-wrap: anywhere; font-size: 13.5px;
+  margin: 6px 0; padding: 9px 11px; border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 10px; background: rgba(255, 255, 255, 0.03); color: var(--mute); overflow-wrap: anywhere; font-size: 13.5px;
+}
+.detail svg, .actions .btn svg, .yard-card-footer svg {
+  width: 15px !important;
+  height: 15px !important;
+  flex: 0 0 15px !important;
+  display: inline-block;
+}
+.card-wishlist-btn svg {
+  width: 16px !important;
+  height: 16px !important;
+  flex: 0 0 16px !important;
 }
 .detail a { color: var(--ink); font-weight: 700; text-decoration: none; overflow-wrap: anywhere; }
 .detail a:hover { color: var(--gold); text-decoration: underline; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .actions .btn { flex: 1 1 140px; min-width: 0; }
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
   text-decoration: none; border-radius: 10px; padding: 10px 13px; font: 700 13px/1.2 "Manrope", system-ui, sans-serif;
-  border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.07); color: var(--ink); cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.06); color: var(--ink); cursor: pointer;
   transition: transform 0.2s var(--ease), border-color 0.2s, background 0.2s;
 }
-.btn.primary { background: rgba(255, 255, 255, 0.15); border-color: rgba(215, 189, 131, 0.42); color: #fff; }
-.btn.gold { background: #d7bd83; color: #16140f; border-color: transparent; }
+.btn.primary { background: rgba(229, 185, 111, 0.16); border-color: rgba(229, 185, 111, 0.42); color: #f6ead0; }
+.btn.gold { background: #E5B96F; color: #121215; border-color: transparent; }
 .statgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .stat {
-  padding: 15px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 14px;
-  background: rgba(255, 255, 255, 0.045);
+  padding: 15px; border: 0; border-radius: 18px;
+  background: rgba(18, 18, 21, 0.60);
 }
 .stat b { display: block; font: 700 23px/1.2 "Sora", "Manrope", system-ui, sans-serif; font-variant-numeric: tabular-nums; color: var(--ink); }
 .stat span { color: var(--mute); font-size: 12px; }
@@ -129,14 +140,11 @@ main.wrap { padding-top: clamp(20px, 3vw, 34px); }
 .grid [data-yard-car][hidden], #yardNoMatches[hidden] { display: none !important; }
 .card[data-yard-car] {
   display: flex; flex-direction: column; min-width: 0; overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 16px;
-  background: rgba(20, 22, 26, 0.58); color: var(--ink);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  -webkit-backdrop-filter: blur(18px) saturate(135%); backdrop-filter: blur(18px) saturate(135%);
-  transition:
-    transform var(--ux-card-hover-duration, 210ms) var(--ux-card-ease, var(--ease)),
-    border-color var(--ux-card-glow-duration, 240ms) var(--ux-card-ease, var(--ease)),
-    box-shadow var(--ux-card-glow-duration, 240ms) var(--ux-card-ease, var(--ease));
+  border: 0; border-radius: 20px;
+  background: rgba(18, 18, 21, 0.72); color: var(--ink);
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(20px) saturate(135%); backdrop-filter: blur(20px) saturate(135%);
+  transition: transform var(--ux-card-hover-duration, 210ms) var(--ux-card-ease, var(--ease));
 }
 .photo { position: relative; aspect-ratio: 4/3; background: rgba(15, 17, 20, 0.85); overflow: hidden; }
 .yard-photo-link { display: block; width: 100%; height: 100%; }
@@ -150,9 +158,7 @@ main.wrap { padding-top: clamp(20px, 3vw, 34px); }
 @media (hover: hover) and (pointer: fine) {
   .btn:hover { transform: translateY(-1px); border-color: rgba(215, 189, 131, 0.5); }
   .card[data-yard-car]:hover {
-    transform: translate3d(0, var(--ux-card-lift-y, -5px), 0) scale(var(--ux-card-hover-scale, 1.012));
-    border-color: var(--ux-card-border-hover, rgba(215, 189, 131, 0.68));
-    box-shadow: var(--ux-card-shadow-hover), var(--ux-card-inset-hover);
+    transform: translate3d(0, var(--ux-card-lift-y, -4px), 0);
   }
   .card[data-yard-car]:hover .photo img { transform: scale(var(--ux-card-photo-scale, 1.03)); }
 }
@@ -178,7 +184,7 @@ main.wrap { padding-top: clamp(20px, 3vw, 34px); }
 </style>
 <!-- Meta Pixel loads only after explicit optional-cookie consent. -->
 <link rel="stylesheet" href="/site-theme.css?v=20261128-ux1">
-<link rel="stylesheet" href="/site-ux.css?v=20261129-ux3">
+<link rel="stylesheet" href="/site-ux.css?v=20261201-ux1">
 <style id="yard-dual-theme-shell">
 /* Dual-Theme Daylight (Parchment) Parity for Yard Profile */
 html[data-theme="light"] {
@@ -197,11 +203,11 @@ html[data-theme="light"] body {
 html[data-theme="light"] .hero,
 html[data-theme="light"] .panel,
 html[data-theme="light"] .card[data-yard-car] {
-  background-color: rgba(255, 252, 246, 0.90) !important;
+  background-color: rgba(255, 252, 246, 0.88) !important;
   background-image: none !important;
   border: 0 !important;
   color: #171512 !important;
-  box-shadow: 0 12px 30px rgba(48, 38, 18, 0.09) !important;
+  box-shadow: none !important;
 }
 html[data-theme="light"] .photo { background: #ebe5d8 !important; }
 html[data-theme="light"] .yardmark {
@@ -249,7 +255,7 @@ html[data-theme="light"] .btn.gold {
   border-color: transparent !important;
 }
 </style>
-<link rel="stylesheet" href="/header-modern.css?v=20261129-ux3">
+<link rel="stylesheet" href="/header-modern.css?v=20261201-ux1">
 </head>
 <body>
 <!-- Meta Pixel Code (noscript) -->
@@ -281,8 +287,8 @@ function yardNameFor(r){return String(r?.yard_name||r?.seller_name||'').trim()}
 function normalizeYardName(name){return String(name||'').trim().replace(/\s+(?:ke|kenya)$/i,'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'')}
 const YARD_CACHE_KEY='3pedals:yard-approved:v4';
 const YARD_GUEST_SAVED_KEY='3pedals:guest-saved-vehicles:v1';
-const YARD_HEART_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.6c-.3 0-.6-.1-.8-.3C6.1 16 3 12.9 3 8.9 3 6.1 5.1 4 7.9 4c1.6 0 3.1.8 4.1 2 1-1.2 2.5-2 4.1-2 2.8 0 4.9 2.1 4.9 4.9 0 4-3.1 7.1-8.2 11.4-.2.2-.5.3-.8.3z"/></svg>';
-const YARD_SHARE_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>';
+const YARD_HEART_SVG='<svg class="ux-svg-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.6c-.3 0-.6-.1-.8-.3C6.1 16 3 12.9 3 8.9 3 6.1 5.1 4 7.9 4c1.6 0 3.1.8 4.1 2 1-1.2 2.5-2 4.1-2 2.8 0 4.9 2.1 4.9 4.9 0 4-3.1 7.1-8.2 11.4-.2.2-.5.3-.8.3z"/></svg>';
+const YARD_SHARE_SVG='<svg class="ux-svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>';
 let yardAllRows=[];
 let yardActiveRows=[];
 let yardSavedIds=new Set();

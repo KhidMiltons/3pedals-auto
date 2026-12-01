@@ -1396,6 +1396,23 @@
       </div>
     `;
 
+    const sellerMakes = [...new Set(L.map((x) => String(x.make || "").trim()).filter(Boolean))].sort((a, b) =>
+      a.localeCompare(b)
+    );
+    const apIconEdit = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+    const apIconPromote = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>';
+    const apIconView = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+    const apIconSold = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+    const apIconDelete = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>';
+
+    const listingSummaryCounts = window.ThreePedalsLogic?.computeListingSummaryCounts
+      ? window.ThreePedalsLogic.computeListingSummaryCounts(L)
+      : {
+          active: listingStatusCounts.approved || 0,
+          pending: listingStatusCounts.pending || 0,
+          total: L.length,
+        };
+
     const listingsHtml = `
       <div class="ap-panel-title">
         <div>
@@ -1403,77 +1420,105 @@
           <h1 id="sellerListings">My listings</h1>
           <p class="meta">Search, filter, update photos, record completed sales, or boost live vehicles.</p>
         </div>
+        <div class="ap-actions">
+          <button type="button" class="ap-btn ap-btn-gold-cta" data-add-vehicle>+ Add new vehicle</button>
+        </div>
       </div>
-      <div class="ap-tools-bar">
-        <input id="sellerListingSearch" type="search" placeholder="Search make, model or year…" aria-label="Search your vehicles">
+      <div class="ap-tools-bar ap-tools-bar--listings">
         <select id="sellerListingStatus" aria-label="Filter by status">
-          <option value="">All listings</option>
+          <option value="">All statuses</option>
           <option value="approved">Live</option>
           <option value="pending">Waiting for approval</option>
           <option value="rejected">Not approved</option>
           <option value="sold">Sold</option>
         </select>
+        <select id="sellerListingMake" aria-label="Filter by make">
+          <option value="">All makes</option>
+          ${sellerMakes.map((m) => `<option value="${esc(m.toLowerCase())}">${esc(m)}</option>`).join("")}
+        </select>
+        <input id="sellerListingSearch" type="search" placeholder="Search in Listings..." aria-label="Search in Listings">
         <span class="tools-count" id="sellerListingCount" aria-live="polite"></span>
       </div>
+      <div class="ap-listings-summary-row" aria-label="Listings summary">
+        <div class="ap-listings-summary-pill">
+          <span class="ap-listings-summary-dot" aria-hidden="true"></span>
+          <span class="ap-listings-summary-label">Total active listings</span>
+          <strong>${listingSummaryCounts.active}</strong>
+        </div>
+        <div class="ap-listings-summary-pill">
+          <span class="ap-listings-summary-dot" aria-hidden="true"></span>
+          <span class="ap-listings-summary-label">Pending vehicle approvals</span>
+          <strong>${listingSummaryCounts.pending}</strong>
+        </div>
+      </div>
       ${
-        L.map((x) => {
-          const promotion = PM.filter((p) => String(p.listing_id) === String(x.id)).sort(
-            (a, b) => new Date(b.created_at || b.starts_at || 0) - new Date(a.created_at || a.starts_at || 0)
-          )[0];
-          const promotionActive = promotion && String(promotion.status || "").toLowerCase() === "active";
-          const promotionExpiry = promotion?.ends_at || promotion?.expires_at;
-          const fullTitle = [x.year, x.make, x.model].filter(Boolean).join(" ");
-          const statusKey = esc(x.status || "pending");
-          return `<article data-seller-listing data-listing-id="${esc(x.id)}" data-listing-status="${statusKey}" data-listing-search="${esc(fullTitle.toLowerCase())}" class="seller-listing ap-listing-card">
-            <div class="ap-listing-thumb">
-              ${
-                Array.isArray(x.photos) && x.photos[0]
-                  ? `<img src="${esc(x.photos[0])}" alt="${esc(fullTitle)}" loading="lazy" decoding="async">`
-                  : `<span class="ap-listing-placeholder">3 PEDALS</span>`
-              }
-            </div>
-            <div class="seller-garage-content">
-              <div class="ap-listing-head">
-                <div>
-                  <span class="ap-eyebrow">${esc(x.stock_mode === "local" ? "Kenya Stock" : x.stock_mode === "import" ? "Import" : "Vehicle Listing")}</span>
-                  <h3>${esc(fullTitle)}</h3>
+        L.length
+          ? `<div class="seller-listings-grid">${L.map((x) => {
+              const promotion = PM.filter((p) => String(p.listing_id) === String(x.id)).sort(
+                (a, b) => new Date(b.created_at || b.starts_at || 0) - new Date(a.created_at || a.starts_at || 0)
+              )[0];
+              const promotionActive = promotion && String(promotion.status || "").toLowerCase() === "active";
+              const promotionExpiry = promotion?.ends_at || promotion?.expires_at;
+              const fullTitle = [x.year, x.make, x.model].filter(Boolean).join(" ");
+              const statusKey = esc(x.status || "pending");
+              const makeKey = esc(String(x.make || "").trim().toLowerCase());
+              const photosCount = Array.isArray(x.photos) ? x.photos.length : 0;
+              const statusText = x.status === "approved" ? "LIVE" : label[x.status] || formatStatus(x.status);
+              return `<article data-seller-listing data-listing-id="${esc(x.id)}" data-listing-status="${statusKey}" data-listing-make="${makeKey}" data-listing-search="${esc(`${fullTitle} ${x.fuel || ""} ${x.status || ""}`.toLowerCase())}" class="seller-listing ap-listing-card corner-frame">
+                <div class="ap-listing-thumb">
+                  ${
+                    photosCount
+                      ? `<img src="${esc(x.photos[0])}" alt="${esc(fullTitle)}" loading="lazy" decoding="async">`
+                      : `<span class="ap-listing-placeholder">3 PEDALS</span>`
+                  }
+                  <span class="ap-listing-photo-count">${photosCount} photo${photosCount === 1 ? "" : "s"}</span>
                 </div>
-                <div class="ap-listing-head-right">
-                  <strong class="ap-listing-price">KES ${fmt(x.price)}</strong>
-                  <span class="ap-status ${statusKey}">${esc(label[x.status] || formatStatus(x.status))}</span>
+                <div class="seller-garage-content">
+                  <div class="ap-listing-head">
+                    <div>
+                      <span class="ap-eyebrow">${esc(x.stock_mode === "local" ? "Kenya Stock" : x.stock_mode === "import" ? "Import" : "Vehicle Listing")}</span>
+                      <h3>${esc(fullTitle)}</h3>
+                    </div>
+                  </div>
+                  <div class="ap-meta-line">
+                    <span>${esc(x.km ? `${fmt(x.km)} km` : "Mileage not set")}</span>
+                    <span class="sep">·</span>
+                    <span>${esc(x.fuel || "Fuel not set")}</span>
+                  </div>
+                  <div class="ap-listing-head-right">
+                    <strong class="ap-listing-price">KES ${fmt(x.price)}</strong>
+                    <span class="ap-status ${statusKey}">${esc(statusText)}</span>
+                  </div>
+                  <div class="ap-listing-promo-note">
+                    ${
+                      promotion
+                        ? `<strong>${esc(promotion.package_name || "Promotion")}</strong> · ${promotionActive ? "Active promotion" : esc(formatStatus(promotion.status))}${promotionExpiry ? ` · Ends ${esc(new Date(promotionExpiry).toLocaleDateString())}` : ""}`
+                        : "No active promotion"
+                    }
+                  </div>
+                  <div class="seller-listing-actions">
+                    ${
+                      x.status === "sold"
+                        ? `<span class="meta">Reported sale: KES ${fmt(S.find((s) => String(s.listing_id) === String(x.id))?.reported_sale_price || 0)}</span>`
+                        : `<button class="ap-btn ap-btn-ghost ap-listing-action" type="button" data-edit="${esc(x.id)}">${apIconEdit}<span class="ap-action-label">Edit</span></button>`
+                    }
+                    ${
+                      x.status === "approved"
+                        ? `<button class="ap-btn ap-btn-ghost ap-listing-action" type="button" data-promote-listing="${esc(x.id)}">${apIconPromote}<span class="ap-action-label">Promote</span></button>`
+                        : ""
+                    }
+                    ${["approved", "sold"].includes(x.status) ? `<button class="ap-btn ap-btn-ghost ap-listing-action" type="button" data-view="${esc(x.id)}">${apIconView}<span class="ap-action-label">View</span></button>` : ""}
+                    ${
+                      x.status === "approved"
+                        ? `<button class="ap-btn ap-btn-ghost ap-listing-action" type="button" data-sold="${esc(x.id)}" data-title="${esc(fullTitle)}">${apIconSold}<span class="ap-action-label">Mark sold</span></button>`
+                        : ""
+                    }
+                    <button class="ap-btn ap-btn-ghost ap-listing-action ap-listing-action--danger" type="button" data-del="${esc(x.id)}">${apIconDelete}<span class="ap-action-label">Delete</span></button>
+                  </div>
                 </div>
-              </div>
-              <div class="ap-meta-line">
-                <span>${Array.isArray(x.photos) ? x.photos.length : 0} photos</span>
-                <span class="sep">·</span>
-                <span>${esc(x.km ? `${fmt(x.km)} km` : "Mileage not set")}</span>
-                <span class="sep">·</span>
-                <span>${esc(x.fuel || "Fuel not set")}</span>
-              </div>
-              <div class="ap-listing-promo-note">
-                ${
-                  promotion
-                    ? `<strong>${esc(promotion.package_name || "Promotion")}</strong> · ${promotionActive ? "Active promotion" : esc(formatStatus(promotion.status))}${promotionExpiry ? ` · Ends ${esc(new Date(promotionExpiry).toLocaleDateString())}` : ""}`
-                    : "No active promotion"
-                }
-              </div>
-              <div class="seller-listing-actions">
-                ${
-                  x.status === "approved"
-                    ? `<button class="ap-btn ap-btn-ghost" type="button" data-sold="${esc(x.id)}" data-title="${esc(fullTitle)}">Mark sold</button><button class="ap-btn ap-btn-ghost" type="button" data-promote-listing="${esc(x.id)}">Promote</button>`
-                    : ""
-                }
-                ${
-                  x.status === "sold"
-                    ? `<span class="meta">Reported sale: KES ${fmt(S.find((s) => String(s.listing_id) === String(x.id))?.reported_sale_price || 0)}</span>`
-                    : `<button class="ap-btn ap-btn-ghost" type="button" data-edit="${esc(x.id)}">Edit listing</button>`
-                }
-                ${["approved", "sold"].includes(x.status) ? `<button class="ap-btn ap-btn-ghost" type="button" data-view="${esc(x.id)}">View</button>` : ""}
-                <button class="ap-btn ap-btn-ghost" type="button" data-del="${esc(x.id)}">Delete</button>
-              </div>
-            </div>
-          </article>`;
-        }).join("") || '<div class="ap-empty">You have no listings yet.</div>'
+              </article>`;
+            }).join("")}</div>`
+          : '<div class="ap-empty">You have no listings yet.</div>'
       }
     `;
 
@@ -1970,6 +2015,13 @@
             $("accBody")?.querySelector(`[data-settings-tab="${tab}"]`)?.click();
           });
         }
+      });
+    });
+    pages.querySelector("[data-add-vehicle]")?.addEventListener("click", () => {
+      if (d.open) d.close();
+      requestAnimationFrame(() => {
+        if (typeof host().show === "function") host().show("sell");
+        else window.location.href = "/#sell";
       });
     });
     pages.querySelector("[data-browse-buying]")?.addEventListener("click", (event) => {

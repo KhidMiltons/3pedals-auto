@@ -290,7 +290,7 @@ html[data-theme="light"] #home #autoQuoteRail .auto-quote-next {
 
 html[data-theme="light"] body :is(
   .card, .panel, .dealer, .stat, .state, .empty, .error, .seller-card,
-  .info, .gallery, .seller, .spec, .note, .listing, .article-item,
+  .info, .gallery, .seller, .note, .listing, .article-item,
   .project-item, .vehicle-card, .story-card, .contact-card, .promotion-package,
   .dashboard-card, .featured-panel, .filter-panel, .search-panel,
   .vehicle-detail-card, .article-card, .editor, .contact-form,
@@ -452,14 +452,14 @@ html[data-theme="light"] body #contact .contact-specialties span {
   border-color: rgba(138, 114, 62, 0.28) !important;
 }
 
-html[data-theme="light"] body .detail,
-html[data-theme="light"] body .detail-fact {
+html[data-theme="light"] body .detail:not(#dlg *):not(dialog#quickViewModal *),
+html[data-theme="light"] body .detail-fact:not(#dlg *):not(dialog#quickViewModal *) {
   background: rgba(246, 240, 227, 0.85) !important;
   border-color: rgba(138, 114, 62, 0.24) !important;
   color: #171512 !important;
 }
 
-html[data-theme="light"] body :is(dialog, #dlg, #authDlg):not(#accDlg):not(#accActionDlg):not(#sellerEditListingDialog) {
+html[data-theme="light"] body :is(dialog, #authDlg):not(#accDlg):not(#accActionDlg):not(#sellerEditListingDialog):not(#dlg):not(#quickViewModal) {
   background: #faf6ec !important;
   color: #171512 !important;
   border-color: rgba(138, 114, 62, 0.32) !important;
@@ -485,12 +485,12 @@ html[data-theme="light"] body footer.foot {
     .project-card, .project-intro, .project-public-empty, .contact-card, .promotion-package,
     .dashboard-card, .filter-panel, .search-panel, .featured-panel, .about-glass-card,
     .about-value-card, .contact-intro-card, .service-card, .booking-card,
-    .garage-card, .gallery, .info, .seller, .specs, .spec, .related-card,
+    .garage-card, .gallery, .info, .seller, .specs, .related-card,
     .vehicle, .booking, .account-box, .chauffeur-assurance, .assurance-grid article,
     .steps-grid article, .route-preview, .trip-summary, .admin-stat, .calendar-day,
     .mechanic-card, .request-hero, .contact, #home #garageContactCard.contact,
     .auto-quote-rail, #home #autoQuoteRail, .showroom-vehicle-note, .check
-  ):not(#accDlg *):not(#accActionDlg *):not(#sellerEditListingDialog *) {
+  ):not(#accDlg *):not(#accActionDlg *):not(#sellerEditListingDialog *):not(#dlg *):not(dialog#quickViewModal *) {
     -webkit-backdrop-filter: blur(14px) saturate(135%) !important;
     backdrop-filter: blur(14px) saturate(135%) !important;
     background-color: rgba(253, 250, 243, 0.84) !important;
@@ -693,9 +693,9 @@ html[data-theme="light"] .ux-drawer-controls {
 /* Prevent awkward header wrapping on compact desktop (981-1180px) for index & garage */
 @media (min-width: 981px) {
   html[data-ux="1"] body > header > .wrap:has(#nav) {
-    max-width: min(1240px, calc(100% - 16px)) !important;
+    width: 100% !important;
+    max-width: none !important;
     column-gap: 12px !important;
-    padding-inline: 18px !important;
   }
   html[data-ux="1"] body > header #nav {
     display: flex !important;
@@ -743,7 +743,8 @@ html[data-theme="light"] .ux-drawer-controls {
 /* Garage desktop header alignment with UX controls */
 @media (min-width: 801px) {
   html[data-ux="1"] body > header > .wrap:has(#garageSectionNav) {
-    max-width: min(1240px, calc(100% - 16px)) !important;
+    width: 100% !important;
+    max-width: none !important;
     gap: 10px !important;
     flex-wrap: nowrap !important;
   }
@@ -1530,7 +1531,31 @@ html[data-theme="light"] .ux-site-footer {
 
 @media (min-width: 1280px) {
   .ux-footer-inner {
-    width: min(1232px, calc(100% - 64px));
+    width: min(1260px, calc(100% - 64px));
+  }
+}
+
+@media (min-width: 1536px) {
+  .ux-footer-inner {
+    width: min(1420px, calc(100% - 88px));
+  }
+}
+
+@media (min-width: 1920px) {
+  .ux-footer-inner {
+    width: min(1680px, calc(100% - 120px));
+  }
+}
+
+@media (min-width: 2560px) {
+  .ux-footer-inner {
+    width: min(2120px, calc(100% - 160px));
+  }
+}
+
+@media (min-width: 3400px) {
+  .ux-footer-inner {
+    width: min(2840px, calc(100% - 220px));
   }
 }
 
@@ -1958,9 +1983,9 @@ html[data-theme="light"] .a4-preview-toolbar .meta {
 
 .a4-sheet {
   width: 210mm;
-  min-height: 297mm;
+  min-height: 277mm;
   margin: 0 auto;
-  padding: 14mm 15mm;
+  padding: 11mm 13mm;
   box-sizing: border-box;
   background: #ffffff !important;
   color: #141311 !important;
@@ -1970,7 +1995,7 @@ html[data-theme="light"] .a4-preview-toolbar .meta {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
 }
 
 .a4-sheet * {
@@ -2050,11 +2075,11 @@ html[data-theme="light"] .a4-preview-toolbar .meta {
 
 .a4-photo {
   width: 100%;
-  height: 68mm;
-  object-fit: cover;
+  height: 58mm;
+  object-fit: contain;
   border-radius: 8px;
   border: 1px solid #d7cfbe;
-  background: #f2efe7;
+  background: #f8f5ee;
 }
 
 .a4-title-col h1,
@@ -2178,6 +2203,10 @@ html[data-theme="light"] .a4-preview-toolbar .meta {
 }
 
 /* Off-screen print host unless preview is opened */
+#vehicleA4PrintHost {
+  scroll-margin-top: 96px;
+}
+
 #vehicleA4PrintHost:not(.is-preview-open) {
   position: fixed;
   left: -9999px;
@@ -2207,8 +2236,8 @@ html[data-theme="light"] .a4-preview-toolbar .meta {
   body:before,
   body:after,
   #dealers-blurred-wallpaper,
-  header,
-  footer,
+  header:not(.a4-letterhead),
+  footer:not(.a4-bottom-row),
   .no-print,
   .ux-back-to-top,
   .whatsapp-fab,
@@ -2217,6 +2246,8 @@ html[data-theme="light"] .a4-preview-toolbar .meta {
   #relatedVehicles,
   #recentlyViewedSection,
   .a4-preview-toolbar,
+  section[aria-labelledby="tp-consent-title"],
+  [role="dialog"][aria-labelledby="tp-consent-title"],
   main.wrap > :not(#vehicleA4PrintHost) {
     display: none !important;
   }
@@ -2255,6 +2286,37 @@ html[data-theme="light"] .a4-preview-toolbar .meta {
     margin: 0 !important;
     border: 0 !important;
     box-shadow: none !important;
+    gap: 9px !important;
+    break-inside: avoid !important;
+  }
+
+  .a4-photo {
+    height: 54mm !important;
+    object-fit: contain !important;
+    background: #f8f5ee !important;
+  }
+
+  .a4-bottom-row {
+    display: grid !important;
+    grid-template-columns: 1fr auto !important;
+    gap: 14px !important;
+    align-items: center !important;
+    padding-top: 8px !important;
+    border-top: 1px solid #d7cfbe !important;
+    break-inside: avoid !important;
+  }
+
+  .a4-qr-wrap {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    break-inside: avoid !important;
+  }
+
+  .a4-qr-wrap svg {
+    width: 22mm !important;
+    height: 22mm !important;
+    display: block !important;
   }
 }
 
@@ -2270,7 +2332,7 @@ html[data-ux="1"] .filters:has(#efficiencyClass) {
 }
 
 html[data-ux="1"] .filters #q,
-html[data-ux="1"] .filters input,
+html[data-ux="1"] .filters input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
 html[data-ux="1"] .filters select,
 html[data-ux="1"] .filters .ux-saved-filter,
 html[data-ux="1"] .filters .ux-compare-filter,
@@ -2587,36 +2649,58 @@ html[data-theme="light"] .card-actions-bar .inventory-alert-button[aria-pressed=
 }
 
 @media (max-width: 560px) {
+  .eff-line {
+    margin-top: 6px;
+    padding-top: 6px;
+    gap: 2px 5px;
+    font-size: 11px;
+    line-height: 1.3;
+  }
   .card-actions-bar {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     padding: 0 7px 8px;
-    gap: 6px;
+    gap: 5px;
   }
   .card-actions-top {
     gap: 5px;
   }
+  .card-actions-footer {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 5px;
+    padding-top: 5px;
+  }
   .card-actions-bar .inventory-quickview-button,
   .card-actions-bar .inventory-share-button {
-    min-height: 36px;
-    padding: 6px 5px !important;
-    gap: 4px;
-    font-size: 10.5px !important;
+    min-height: 34px;
+    padding: 5px 6px !important;
+    gap: 3px;
+    font-size: 10px !important;
+    text-overflow: clip;
   }
   .card-actions-bar .inventory-quickview-button svg,
   .card-actions-bar .inventory-share-button svg {
-    width: 12px;
-    height: 12px;
-    flex: 0 0 12px;
+    width: 11px;
+    height: 11px;
+    flex: 0 0 11px;
   }
   .card-actions-bar .inventory-save-button,
   .card-actions-bar .inventory-compare-button {
-    min-height: 38px;
-    padding: 6px 6px !important;
-    font-size: 11px !important;
+    min-height: 34px;
+    padding: 5px 4px !important;
+    font-size: 10.5px !important;
+    text-overflow: clip;
   }
   .card-actions-bar .inventory-alert-button {
-    min-height: 35px;
-    padding: 6px 8px !important;
-    font-size: 11px !important;
+    min-height: 34px;
+    padding: 5px 4px !important;
+    gap: 3px;
+    font-size: 10px !important;
+    text-overflow: clip;
+  }
+  .card-actions-bar .inventory-alert-button svg {
+    width: 11px;
+    height: 11px;
+    flex: 0 0 11px;
   }
 }
 
@@ -4595,13 +4679,13 @@ dialog#quickViewModal {
   height: auto;
   max-height: calc(100dvh - 32px);
   padding: 0;
-  border: 1px solid rgba(215, 189, 131, 0.38);
-  border-radius: 18px;
-  background: rgba(17, 19, 23, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 22px;
+  background: rgba(14, 16, 20, 0.88);
   color: #f4f0e8;
   box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -4628,18 +4712,18 @@ dialog#quickViewModal[open]::backdrop {
     max-width: min(560px, calc(100vw - 24px)) !important;
     height: auto !important;
     max-height: calc(100dvh - 32px) !important;
-    border-radius: 18px !important;
-    border: 1px solid rgba(215, 189, 131, 0.38) !important;
+    border-radius: 22px !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
     padding: 0 !important;
     overflow-y: auto !important;
   }
 }
 
 html[data-theme="light"] dialog#quickViewModal {
-  background: #fbf8f1 !important;
+  background: rgba(253, 250, 243, 0.96) !important;
   color: #171512 !important;
-  border-color: rgba(138, 114, 62, 0.42) !important;
-  box-shadow: 0 24px 64px rgba(48, 38, 18, 0.24) !important;
+  border-color: rgba(138, 114, 62, 0.34) !important;
+  box-shadow: 0 24px 64px rgba(48, 38, 18, 0.22) !important;
 }
 
 .ux-qv-shell {
@@ -5435,7 +5519,7 @@ html[data-theme="light"] .ux-filter-label {
   color: #7c5c19;
 }
 
-html[data-ux="1"] .inventory-filter-sidebar .filters input,
+html[data-ux="1"] .inventory-filter-sidebar .filters input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
 html[data-ux="1"] .inventory-filter-sidebar .filters select {
   width: 100% !important;
   min-width: 0 !important;
@@ -5444,6 +5528,27 @@ html[data-ux="1"] .inventory-filter-sidebar .filters select {
   padding: 8px 11px !important;
   font-size: 13.5px !important;
   border-radius: 10px !important;
+}
+
+html[data-ux="1"] .inventory-filter-sidebar .filters input[type="checkbox"] {
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  min-height: 18px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 4px !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  flex: 0 0 18px !important;
+  appearance: auto !important;
+  -webkit-appearance: checkbox !important;
+  cursor: pointer;
 }
 
 html[data-ux="1"] .inventory-filter-sidebar .filters .ux-saved-filter,
@@ -6383,17 +6488,20 @@ html[data-theme="light"] .card-actions-bar .inventory-compare-check.is-checked {
 
 @media (max-width: 560px) {
   .card-actions-bar .inventory-compare-check {
-    min-height: 38px;
-    padding: 6px 6px !important;
-    gap: 5px;
-    font-size: 11px !important;
+    min-height: 35px;
+    padding: 5px 5px !important;
+    gap: 4px;
+    font-size: 10.5px !important;
+  }
+  .card-actions-bar .inventory-compare-check > span {
+    text-overflow: clip;
   }
   .card-actions-bar .inventory-compare-checkbox {
-    width: 14px !important;
-    height: 14px !important;
-    min-width: 14px !important;
-    min-height: 14px !important;
-    flex-basis: 14px !important;
+    width: 13px !important;
+    height: 13px !important;
+    min-width: 13px !important;
+    min-height: 13px !important;
+    flex-basis: 13px !important;
   }
 }
 
@@ -8468,7 +8576,6 @@ html:not([data-theme="light"]) body :is(
   .info,
   .gallery,
   .seller,
-  .spec,
   .note,
   .listing,
   .contact-card,
@@ -8502,7 +8609,7 @@ html:not([data-theme="light"]) body :is(
   .spec-card,
   .vehicle-details,
   .inventory-filter-sidebar
-):not(#accDlg *):not(#accActionDlg *):not(#sellerEditListingDialog *):not(.a4-sheet *):not(.a4-sheet) {
+):not(#accDlg *):not(#accActionDlg *):not(#sellerEditListingDialog *):not(.a4-sheet *):not(.a4-sheet):not(#dlg *):not(dialog#quickViewModal *) {
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
@@ -8552,7 +8659,6 @@ html[data-theme="light"] body :is(
   .info,
   .gallery,
   .seller,
-  .spec,
   .note,
   .listing,
   .contact-card,
@@ -8586,7 +8692,7 @@ html[data-theme="light"] body :is(
   .spec-card,
   .vehicle-details,
   .inventory-filter-sidebar
-):not(#accDlg *):not(#accActionDlg *):not(#sellerEditListingDialog *):not(.a4-sheet *):not(.a4-sheet) {
+):not(#accDlg *):not(#accActionDlg *):not(#sellerEditListingDialog *):not(.a4-sheet *):not(.a4-sheet):not(#dlg *):not(dialog#quickViewModal *) {
   background: rgba(253, 250, 243, 0.42) !important;
   background-color: rgba(253, 250, 243, 0.42) !important;
   background-image: none !important;
@@ -8636,7 +8742,6 @@ html body :is(
   .info,
   .gallery,
   .seller,
-  .spec,
   .note,
   .listing,
   .contact-card,
@@ -8670,7 +8775,7 @@ html body :is(
   .spec-card,
   .vehicle-details,
   .inventory-filter-sidebar
-):not(#accDlg *):not(#accActionDlg *):not(#sellerEditListingDialog *):not(.a4-sheet *):not(.a4-sheet) {
+):not(#accDlg *):not(#accActionDlg *):not(#sellerEditListingDialog *):not(.a4-sheet *):not(.a4-sheet):not(#dlg *):not(dialog#quickViewModal *) {
   position: relative !important;
 }
 
@@ -8705,7 +8810,6 @@ html:not([data-theme="light"]) body :is(
   .info,
   .gallery,
   .seller,
-  .spec,
   .note,
   .listing,
   .contact-card,
@@ -8739,7 +8843,7 @@ html:not([data-theme="light"]) body :is(
   .spec-card,
   .vehicle-details,
   .inventory-filter-sidebar
-):not(#accDlg *):not(#accActionDlg *):not(#sellerEditListingDialog *):not(.a4-sheet *):not(.a4-sheet)::before {
+):not(#accDlg *):not(#accActionDlg *):not(#sellerEditListingDialog *):not(.a4-sheet *):not(.a4-sheet):not(#dlg *):not(dialog#quickViewModal *)::before {
   content: "" !important;
   display: block !important;
   position: absolute !important;
@@ -8799,7 +8903,6 @@ html[data-theme="light"] body :is(
   .info,
   .gallery,
   .seller,
-  .spec,
   .note,
   .listing,
   .contact-card,
@@ -8833,7 +8936,7 @@ html[data-theme="light"] body :is(
   .spec-card,
   .vehicle-details,
   .inventory-filter-sidebar
-):not(#accDlg *):not(#accActionDlg *):not(#sellerEditListingDialog *):not(.a4-sheet *):not(.a4-sheet)::before {
+):not(#accDlg *):not(#accActionDlg *):not(#sellerEditListingDialog *):not(.a4-sheet *):not(.a4-sheet):not(#dlg *):not(dialog#quickViewModal *)::before {
   content: "" !important;
   display: block !important;
   position: absolute !important;
@@ -8894,7 +8997,6 @@ html body :is(
   .info,
   .gallery,
   .seller,
-  .spec,
   .note,
   .listing,
   .contact-card,
@@ -8928,7 +9030,7 @@ html body :is(
   .spec-card,
   .vehicle-details,
   .inventory-filter-sidebar
-):not(#accDlg *):not(#accActionDlg *):not(#sellerEditListingDialog *):not(.a4-sheet *):not(.a4-sheet)::after {
+):not(#accDlg *):not(#accActionDlg *):not(#sellerEditListingDialog *):not(.a4-sheet *):not(.a4-sheet):not(#dlg *):not(dialog#quickViewModal *)::after {
   content: none !important;
   display: none !important;
 }
@@ -9023,7 +9125,6 @@ html:not([data-theme="light"]) body :is(
     .info,
     .gallery,
     .seller,
-    .spec,
     .note,
     .listing,
     .contact-card,
@@ -9057,7 +9158,7 @@ html:not([data-theme="light"]) body :is(
     .spec-card,
     .vehicle-details,
     .inventory-filter-sidebar
-  ):not(#accDlg *):not(#accActionDlg *):not(#sellerEditListingDialog *):not(.a4-sheet *):not(.a4-sheet):is(:hover, :focus-visible) {
+  ):not(#accDlg *):not(#accActionDlg *):not(#sellerEditListingDialog *):not(.a4-sheet *):not(.a4-sheet):not(#dlg *):not(dialog#quickViewModal *):is(:hover, :focus-visible) {
     background-color: rgba(255, 255, 255, 0.03) !important;
     background-image: none !important;
     border: 0 !important;
@@ -9094,7 +9195,6 @@ html:not([data-theme="light"]) body :is(
     .info,
     .gallery,
     .seller,
-    .spec,
     .note,
     .listing,
     .contact-card,
@@ -9128,7 +9228,7 @@ html:not([data-theme="light"]) body :is(
     .spec-card,
     .vehicle-details,
     .inventory-filter-sidebar
-  ):not(#accDlg *):not(#accActionDlg *):not(#sellerEditListingDialog *):not(.a4-sheet *):not(.a4-sheet):is(:hover, :focus-visible)::before {
+  ):not(#accDlg *):not(#accActionDlg *):not(#sellerEditListingDialog *):not(.a4-sheet *):not(.a4-sheet):not(#dlg *):not(dialog#quickViewModal *):is(:hover, :focus-visible)::before {
     background-image:
       radial-gradient(64px 48px at 0% 0%, rgba(229, 185, 111, 0.42) 0%, rgba(229, 185, 111, 0.22) 40%, rgba(229, 185, 111, 0.06) 72%, transparent 100%),
       radial-gradient(64px 48px at 100% 0%, rgba(229, 185, 111, 0.42) 0%, rgba(229, 185, 111, 0.22) 40%, rgba(229, 185, 111, 0.06) 72%, transparent 100%) !important;
@@ -9163,7 +9263,6 @@ html:not([data-theme="light"]) body :is(
     .info,
     .gallery,
     .seller,
-    .spec,
     .note,
     .listing,
     .contact-card,
@@ -9197,7 +9296,7 @@ html:not([data-theme="light"]) body :is(
     .spec-card,
     .vehicle-details,
     .inventory-filter-sidebar
-  ):not(#accDlg *):not(#accActionDlg *):not(#sellerEditListingDialog *):not(.a4-sheet *):not(.a4-sheet):is(:hover, :focus-visible) {
+  ):not(#accDlg *):not(#accActionDlg *):not(#sellerEditListingDialog *):not(.a4-sheet *):not(.a4-sheet):not(#dlg *):not(dialog#quickViewModal *):is(:hover, :focus-visible) {
     border: 0 !important;
     background-color: rgba(255, 252, 246, 0.56) !important;
     background-image: none !important;
@@ -9234,7 +9333,6 @@ html:not([data-theme="light"]) body :is(
     .info,
     .gallery,
     .seller,
-    .spec,
     .note,
     .listing,
     .contact-card,
@@ -9268,7 +9366,7 @@ html:not([data-theme="light"]) body :is(
     .spec-card,
     .vehicle-details,
     .inventory-filter-sidebar
-  ):not(#accDlg *):not(#accActionDlg *):not(#sellerEditListingDialog *):not(.a4-sheet *):not(.a4-sheet):is(:hover, :focus-visible)::before {
+  ):not(#accDlg *):not(#accActionDlg *):not(#sellerEditListingDialog *):not(.a4-sheet *):not(.a4-sheet):not(#dlg *):not(dialog#quickViewModal *):is(:hover, :focus-visible)::before {
     background-image:
       radial-gradient(64px 48px at 0% 0%, rgba(158, 116, 21, 0.62) 0%, rgba(158, 116, 21, 0.34) 40%, rgba(158, 116, 21, 0.10) 72%, transparent 100%),
       radial-gradient(64px 48px at 100% 0%, rgba(158, 116, 21, 0.62) 0%, rgba(158, 116, 21, 0.34) 40%, rgba(158, 116, 21, 0.10) 72%, transparent 100%) !important;
@@ -9309,7 +9407,7 @@ html:not([data-theme="light"]) body :is(
     .ux-recent-card,
     .about-glass-card,
     .about-value-card
-  ):not(#accDlg *):not(#accActionDlg *):not(#sellerEditListingDialog *) {
+  ):not(#accDlg *):not(#accActionDlg *):not(#sellerEditListingDialog *):not(#dlg *):not(dialog#quickViewModal *) {
     background: transparent !important;
     background-color: transparent !important;
     background-image: none !important;
@@ -9334,6 +9432,30 @@ html:not([data-theme="light"]) body :is(
     .ux-recent-card
   ):not(#accDlg *) {
     border-radius: 18px !important;
+  }
+}
+
+/* Restore desktop sticky filter sidebar and eliminate mobile top:90px offset overlap */
+@media (min-width: 1024px) {
+  html body .inventory-filter-sidebar {
+    position: sticky !important;
+    top: 90px !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  html body .inventory-workspace {
+    gap: 12px !important;
+  }
+  html body .inventory-filter-sidebar {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    margin-top: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
   }
 }
 
@@ -10580,7 +10702,179 @@ html[data-theme="light"] .ux-field-error {
   flex: 0 0 auto !important;
 }
 
+/* ===== 22. Inventory Vehicle Detail Modal (#dlg & #quickViewModal) Smoked Frosted Glass + Outer Corner-Frame ===== */
+html[data-ux="1"] dialog#dlg,
+html[data-ux="1"] dialog#quickViewModal {
+  position: fixed !important;
+  inset: 0 !important;
+  margin: auto !important;
+  border: 0 !important;
+  border-radius: 24px !important;
+  background: rgba(18, 18, 21, 0.74) !important;
+  background-color: rgba(18, 18, 21, 0.74) !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: blur(26px) saturate(140%) !important;
+  backdrop-filter: blur(26px) saturate(140%) !important;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  color: #f5f1e6 !important;
+}
 
+html[data-ux="1"][data-theme="light"] dialog#dlg,
+html[data-ux="1"][data-theme="light"] dialog#quickViewModal {
+  background: rgba(253, 250, 243, 0.86) !important;
+  background-color: rgba(253, 250, 243, 0.86) !important;
+  color: #171512 !important;
+  box-shadow: 0 26px 76px rgba(48, 38, 18, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
+}
 
+html[data-ux="1"] dialog#dlg::backdrop,
+html[data-ux="1"] dialog#quickViewModal::backdrop {
+  background: rgba(6, 7, 10, 0.56) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  backdrop-filter: blur(8px) !important;
+}
 
+html[data-ux="1"] dialog#dlg[open]::before,
+html[data-ux="1"] dialog#quickViewModal[open]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 40;
+  background-image:
+    radial-gradient(48px 44px at 0% 0%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.11) 44%, transparent 74%),
+    radial-gradient(48px 44px at 100% 0%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.11) 44%, transparent 74%),
+    radial-gradient(48px 44px at 0% 100%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.11) 44%, transparent 74%),
+    radial-gradient(48px 44px at 100% 100%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.11) 44%, transparent 74%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
 
+html[data-ux="1"][data-theme="light"] dialog#dlg[open]::before,
+html[data-ux="1"][data-theme="light"] dialog#quickViewModal[open]::before {
+  background-image:
+    radial-gradient(48px 44px at 0% 0%, rgba(138, 114, 62, 0.44) 0%, rgba(138, 114, 62, 0.18) 44%, transparent 74%),
+    radial-gradient(48px 44px at 100% 0%, rgba(138, 114, 62, 0.44) 0%, rgba(138, 114, 62, 0.18) 44%, transparent 74%),
+    radial-gradient(48px 44px at 0% 100%, rgba(138, 114, 62, 0.44) 0%, rgba(138, 114, 62, 0.18) 44%, transparent 74%),
+    radial-gradient(48px 44px at 100% 100%, rgba(138, 114, 62, 0.44) 0%, rgba(138, 114, 62, 0.18) 44%, transparent 74%);
+}
+
+/* Remove inner split borders/backgrounds on #dlg/.detail/.gallery/.info */
+html[data-ux="1"] dialog#dlg .detail,
+html[data-ux="1"] dialog#dlg .gallery,
+html[data-ux="1"] dialog#dlg .info,
+html[data-ux="1"] dialog#quickViewModal .gallery,
+html[data-ux="1"] dialog#quickViewModal .info {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html[data-ux="1"] dialog#dlg :is(.detail, .gallery, .info)::before,
+html[data-ux="1"] dialog#dlg :is(.detail, .gallery, .info)::after,
+html[data-ux="1"] dialog#quickViewModal :is(.gallery, .info)::before,
+html[data-ux="1"] dialog#quickViewModal :is(.gallery, .info)::after {
+  content: none !important;
+  display: none !important;
+}
+
+html[data-ux="1"] dialog#dlg .mainimg {
+  background: rgba(8, 10, 14, 0.36) !important;
+  border-radius: 14px !important;
+}
+
+html[data-ux="1"][data-theme="light"] dialog#dlg .mainimg {
+  background: rgba(232, 224, 206, 0.48) !important;
+}
+
+html[data-ux="1"] dialog#dlg .gallery-count {
+  background: rgba(14, 16, 20, 0.80) !important;
+  color: #f5f1e6 !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+}
+
+html[data-ux="1"][data-theme="light"] dialog#dlg .gallery-count {
+  background: rgba(253, 250, 243, 0.92) !important;
+  color: #171512 !important;
+  border: 1px solid rgba(138, 114, 62, 0.32) !important;
+}
+
+html[data-ux="1"] dialog#dlg .detail-fact {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10) !important;
+}
+
+html[data-ux="1"][data-theme="light"] dialog#dlg .detail-fact {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(138, 114, 62, 0.20) !important;
+  color: #171512 !important;
+}
+
+html[data-ux="1"] dialog#dlg .seller-card {
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  border-radius: 14px !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  box-shadow: none !important;
+}
+
+html[data-ux="1"] dialog#dlg .seller-card::before,
+html[data-ux="1"] dialog#dlg .seller-card::after {
+  content: none !important;
+  display: none !important;
+}
+
+html[data-ux="1"][data-theme="light"] dialog#dlg .seller-card {
+  background: rgba(255, 255, 255, 0.72) !important;
+  border-color: rgba(138, 114, 62, 0.22) !important;
+  color: #171512 !important;
+}
+
+@media (min-width: 701px) {
+  html[data-ux="1"] dialog#dlg {
+    overflow: hidden !important;
+    max-height: calc(100dvh - 48px) !important;
+  }
+  html[data-ux="1"] dialog#dlg > .detail {
+    position: static !important;
+    max-height: calc(100dvh - 48px) !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+  }
+}
+
+@media (max-width: 700px) {
+  html[data-ux="1"] dialog#dlg {
+    border-radius: 0 !important;
+    overflow-y: auto !important;
+  }
+  html[data-ux="1"] dialog#dlg[open]::before {
+    display: none !important;
+  }
+}
+
+/* ===== 23. Final Print Suppression (Hide Floating Chat Pill & Overlays on A4 PDF) ===== */
+@media print {
+  #uxChatFab,
+  .ux-chat-fab,
+  #uxChatDrawer,
+  .ux-chat-drawer,
+  .ux-back-to-top,
+  #compareTrayBar,
+  .ux-compare-dock,
+  section[aria-labelledby="tp-consent-title"],
+  [role="dialog"][aria-labelledby="tp-consent-title"],
+  dialog:not(#vehicleA4PrintHost) {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+  }
+}

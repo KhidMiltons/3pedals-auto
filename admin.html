@@ -20,7 +20,7 @@ try {
   document.documentElement.setAttribute("data-theme", t);
 } catch (_) {}
 </script>
-<link rel="stylesheet" href="admin.css?v=20261129-ux1">
+<link rel="stylesheet" href="admin.css?v=20261201-ux1">
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script defer src="config.js"></script>
 <script defer src="/vendor/jspdf.umd.min.js"></script>
@@ -239,6 +239,7 @@ try {
           </div>
           <div class="actions">
             <button class="ghost" id="exportListings" type="button">Export CSV</button>
+            <a class="primary admin-add-vehicle-btn" href="/#sell">+ Add new vehicle</a>
           </div>
         </div>
 
@@ -257,7 +258,10 @@ try {
         </div>
 
         <div class="admin-listing-tools">
-          <input id="listingSearch" type="search" placeholder="Search make, model, year, seller or yard…" aria-label="Search vehicle listings">
+          <input id="listingSearch" type="search" placeholder="Search in Listings..." aria-label="Search vehicle listings">
+          <select id="listingMakeFilter" aria-label="Filter by make">
+            <option value="all">All makes</option>
+          </select>
           <select id="listingSellerFilter" aria-label="Filter seller type">
             <option value="all">All sellers</option>
             <option value="private">Private sellers</option>
@@ -273,6 +277,19 @@ try {
           </select>
           <button class="ghost" id="clearListingSearch" type="button">Clear</button>
           <span class="tools-count" id="listingResultCount" aria-live="polite">0 results</span>
+        </div>
+
+        <div id="adminListingsSummary" class="listings-summary-row" aria-label="Listings summary">
+          <div class="listings-summary-pill is-active-pill">
+            <span class="listings-summary-dot" aria-hidden="true"></span>
+            <span class="listings-summary-label">Total active listings</span>
+            <strong id="summaryActiveListingsCount">0</strong>
+          </div>
+          <div class="listings-summary-pill is-pending-pill">
+            <span class="listings-summary-dot" aria-hidden="true"></span>
+            <span class="listings-summary-label">Pending vehicle approvals</span>
+            <strong id="summaryPendingListingsCount">0</strong>
+          </div>
         </div>
 
         <div id="listings"></div>
@@ -762,10 +779,11 @@ try {
 <!-- Toast Host -->
 <div id="adminToastHost" class="admin-toast-host" aria-live="polite"></div>
 
+<script defer src="/lib/auto-logic.js?v=20261130-ux1"></script>
 <script defer src="admin-core.js?v=20261129-ux1"></script>
 <script defer src="admin-overview.js?v=20261123-fix4"></script>
 <script defer src="admin-requests.js?v=20261123-fix4"></script>
-<script defer src="admin-listings.js?v=20261123-fix5"></script>
+<script defer src="admin-listings.js?v=20261130-ux2"></script>
 <script defer src="admin-operations.js?v=20261123-fix4"></script>
 <script defer src="admin-content.js?v=20261123-fix4"></script>
 <script defer src="admin-insights.js?v=20261123-fix4"></script>

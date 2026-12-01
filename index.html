@@ -601,9 +601,9 @@ dialog:has(.journal-modal){width:min(1440px,calc(100vw - 48px));max-width:1440px
 
 <link rel="stylesheet" href="/dashboard-glass.css?v=20261128-ux1">
 <link rel="stylesheet" href="/index-theme.css?v=20261129-ux3">
-<link rel="stylesheet" href="/account-panel.css?v=20261129-ux1">
-<link rel="stylesheet" href="/site-ux.css?v=20261129-ux3">
-<link rel="stylesheet" href="/header-modern.css?v=20261129-ux3">
+<link rel="stylesheet" href="/account-panel.css?v=20261201-ux1">
+<link rel="stylesheet" href="/site-ux.css?v=20261201-ux1">
+<link rel="stylesheet" href="/header-modern.css?v=20261201-ux1">
 </head>
 <body>
 <!-- Meta Pixel Code (noscript) -->
@@ -1230,9 +1230,9 @@ window.ThreePedalsAccountHost={
   rerenderInventory:()=>typeof render==="function"?render():undefined
 };
 </script>
-<script src="/account-listings-crud.js?v=20261129-ux1"></script>
+<script src="/account-listings-crud.js?v=20261130-ux1"></script>
 <script src="/account-promotions.js?v=20261128-ux1"></script>
-<script src="/account-workspace.js?v=20261129-ux1"></script>
+<script src="/account-workspace.js?v=20261130-ux1"></script>
 <script>
 async function getProjectsAdmin(){
   const {data,error}=await sb.from("projects").select("*").order("created_at",{ascending:false});

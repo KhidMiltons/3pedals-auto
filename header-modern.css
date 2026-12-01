@@ -88,6 +88,7 @@ html[data-ux="1"][data-theme][lang] body > .wrap > header.top::after {
 
 /* Desktop horizontal width parity: Header, Hero, Card grids, and Footer align edge-to-edge */
 @media (min-width: 1024px) {
+  html[data-ux="1"][data-theme][lang] body:not(:has(#app)) > main,
   html[data-ux="1"][data-theme][lang] body:not(:has(#app)) > main.wrap,
   html[data-ux="1"][data-theme][lang] body:not(:has(#app)) > .shell,
   html[data-ux="1"][data-theme][lang] body:not(:has(#app)) > .wrap {
@@ -118,21 +119,187 @@ html[data-ux="1"][data-theme][lang] body > .wrap > header.top::after {
   html[data-ux="1"][data-theme][lang] body > header.head,
   html[data-ux="1"][data-theme][lang] body > header.top,
   html[data-ux="1"][data-theme][lang] body > header.site-header {
-    width: min(1232px, calc(100% - 48px)) !important;
-    max-width: 1232px !important;
+    width: min(1260px, calc(100% - 64px)) !important;
+    max-width: 1260px !important;
     margin: 16px auto 14px !important;
   }
 
+  html[data-ux="1"][data-theme][lang] body:not(:has(#app)) > main,
   html[data-ux="1"][data-theme][lang] body:not(:has(#app)) > main.wrap,
   html[data-ux="1"][data-theme][lang] body:not(:has(#app)) > .shell,
   html[data-ux="1"][data-theme][lang] body:not(:has(#app)) > .wrap {
-    width: min(1232px, calc(100% - 48px)) !important;
-    max-width: 1232px !important;
+    width: min(1260px, calc(100% - 64px)) !important;
+    max-width: 1260px !important;
   }
 
   html[data-ux="1"][data-theme][lang] body:not(:has(#adminSidebar)) > footer .ux-footer-inner {
-    width: min(1232px, calc(100% - 48px)) !important;
-    max-width: 1232px !important;
+    width: min(1260px, calc(100% - 64px)) !important;
+    max-width: 1260px !important;
+  }
+}
+
+@media (min-width: 1536px) {
+  html[data-ux="1"][data-theme][lang] body > header,
+  html[data-ux="1"][data-theme][lang] body > header.head,
+  html[data-ux="1"][data-theme][lang] body > header.top,
+  html[data-ux="1"][data-theme][lang] body > header.site-header {
+    width: min(1420px, calc(100% - 88px)) !important;
+    max-width: 1420px !important;
+    min-height: 66px !important;
+  }
+
+  html[data-ux="1"][data-theme][lang] body:not(:has(#app)) > main,
+  html[data-ux="1"][data-theme][lang] body:not(:has(#app)) > main.wrap,
+  html[data-ux="1"][data-theme][lang] body:not(:has(#app)) > .shell,
+  html[data-ux="1"][data-theme][lang] body:not(:has(#app)) > .wrap {
+    width: min(1420px, calc(100% - 88px)) !important;
+    max-width: 1420px !important;
+  }
+
+  html[data-ux="1"][data-theme][lang] body:not(:has(#adminSidebar)) > footer .ux-footer-inner {
+    width: min(1420px, calc(100% - 88px)) !important;
+    max-width: 1420px !important;
+  }
+}
+
+@media (min-width: 1920px) {
+  html[data-ux="1"][data-theme][lang] body > header,
+  html[data-ux="1"][data-theme][lang] body > header.head,
+  html[data-ux="1"][data-theme][lang] body > header.top,
+  html[data-ux="1"][data-theme][lang] body > header.site-header {
+    width: min(1680px, calc(100% - 120px)) !important;
+    max-width: 1680px !important;
+    min-height: 70px !important;
+    margin: 18px auto 16px !important;
+  }
+
+  html[data-ux="1"][data-theme][lang] body:not(:has(#app)) > main,
+  html[data-ux="1"][data-theme][lang] body:not(:has(#app)) > main.wrap,
+  html[data-ux="1"][data-theme][lang] body:not(:has(#app)) > .shell,
+  html[data-ux="1"][data-theme][lang] body:not(:has(#app)) > .wrap {
+    width: min(1680px, calc(100% - 120px)) !important;
+    max-width: 1680px !important;
+  }
+
+  html[data-ux="1"][data-theme][lang] body:not(:has(#adminSidebar)) > footer .ux-footer-inner {
+    width: min(1680px, calc(100% - 120px)) !important;
+    max-width: 1680px !important;
+  }
+}
+
+@media (min-width: 2560px) {
+  html[data-ux="1"][data-theme][lang] body > header,
+  html[data-ux="1"][data-theme][lang] body > header.head,
+  html[data-ux="1"][data-theme][lang] body > header.top,
+  html[data-ux="1"][data-theme][lang] body > header.site-header,
+  html[data-ux="1"][data-theme][lang] body > .wrap > header.top {
+    border-radius: 26px !important;
+  }
+
+  html[data-ux="1"][data-theme][lang] body > header,
+  html[data-ux="1"][data-theme][lang] body > header.head,
+  html[data-ux="1"][data-theme][lang] body > header.top,
+  html[data-ux="1"][data-theme][lang] body > header.site-header {
+    width: min(2120px, calc(100% - 160px)) !important;
+    max-width: 2120px !important;
+    min-height: 78px !important;
+    margin: 22px auto 18px !important;
+  }
+
+  html[data-ux="1"][data-theme][lang] body > header::before,
+  html[data-ux="1"][data-theme][lang] body > header.head::before,
+  html[data-ux="1"][data-theme][lang] body > header.top::before,
+  html[data-ux="1"][data-theme][lang] body > header.site-header::before,
+  html[data-ux="1"][data-theme][lang] body > .wrap > header.top::before {
+    border-radius: 26px !important;
+    background:
+      radial-gradient(84px 60px at 0% 0%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.20) 40%, rgba(255, 255, 255, 0.06) 72%, transparent 100%),
+      radial-gradient(84px 60px at 100% 0%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.20) 40%, rgba(255, 255, 255, 0.06) 72%, transparent 100%),
+      radial-gradient(84px 60px at 0% 100%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.18) 40%, rgba(255, 255, 255, 0.05) 72%, transparent 100%),
+      radial-gradient(84px 60px at 100% 100%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.18) 40%, rgba(255, 255, 255, 0.05) 72%, transparent 100%) !important;
+  }
+
+  html[data-ux="1"][data-theme="light"][lang] body > header::before,
+  html[data-ux="1"][data-theme="light"][lang] body > header.head::before,
+  html[data-ux="1"][data-theme="light"][lang] body > header.top::before,
+  html[data-ux="1"][data-theme="light"][lang] body > header.site-header::before,
+  html[data-ux="1"][data-theme="light"][lang] body > .wrap > header.top::before {
+    background:
+      radial-gradient(84px 60px at 0% 0%, rgba(138, 114, 62, 0.40) 0%, rgba(138, 114, 62, 0.26) 40%, rgba(138, 114, 62, 0.08) 72%, transparent 100%),
+      radial-gradient(84px 60px at 100% 0%, rgba(138, 114, 62, 0.40) 0%, rgba(138, 114, 62, 0.26) 40%, rgba(138, 114, 62, 0.08) 72%, transparent 100%),
+      radial-gradient(84px 60px at 0% 100%, rgba(138, 114, 62, 0.36) 0%, rgba(138, 114, 62, 0.22) 40%, rgba(138, 114, 62, 0.06) 72%, transparent 100%),
+      radial-gradient(84px 60px at 100% 100%, rgba(138, 114, 62, 0.36) 0%, rgba(138, 114, 62, 0.22) 40%, rgba(138, 114, 62, 0.06) 72%, transparent 100%) !important;
+  }
+
+  html[data-ux="1"][data-theme][lang] body:not(:has(#app)) > main,
+  html[data-ux="1"][data-theme][lang] body:not(:has(#app)) > main.wrap,
+  html[data-ux="1"][data-theme][lang] body:not(:has(#app)) > .shell,
+  html[data-ux="1"][data-theme][lang] body:not(:has(#app)) > .wrap {
+    width: min(2120px, calc(100% - 160px)) !important;
+    max-width: 2120px !important;
+  }
+
+  html[data-ux="1"][data-theme][lang] body:not(:has(#adminSidebar)) > footer .ux-footer-inner {
+    width: min(2120px, calc(100% - 160px)) !important;
+    max-width: 2120px !important;
+  }
+}
+
+@media (min-width: 3400px) {
+  html[data-ux="1"][data-theme][lang] body > header,
+  html[data-ux="1"][data-theme][lang] body > header.head,
+  html[data-ux="1"][data-theme][lang] body > header.top,
+  html[data-ux="1"][data-theme][lang] body > header.site-header,
+  html[data-ux="1"][data-theme][lang] body > .wrap > header.top {
+    border-radius: 28px !important;
+  }
+
+  html[data-ux="1"][data-theme][lang] body > header,
+  html[data-ux="1"][data-theme][lang] body > header.head,
+  html[data-ux="1"][data-theme][lang] body > header.top,
+  html[data-ux="1"][data-theme][lang] body > header.site-header {
+    width: min(2840px, calc(100% - 220px)) !important;
+    max-width: 2840px !important;
+    min-height: 88px !important;
+    margin: 26px auto 22px !important;
+  }
+
+  html[data-ux="1"][data-theme][lang] body > header::before,
+  html[data-ux="1"][data-theme][lang] body > header.head::before,
+  html[data-ux="1"][data-theme][lang] body > header.top::before,
+  html[data-ux="1"][data-theme][lang] body > header.site-header::before,
+  html[data-ux="1"][data-theme][lang] body > .wrap > header.top::before {
+    border-radius: 28px !important;
+    background:
+      radial-gradient(96px 68px at 0% 0%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.20) 40%, rgba(255, 255, 255, 0.06) 72%, transparent 100%),
+      radial-gradient(96px 68px at 100% 0%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.20) 40%, rgba(255, 255, 255, 0.06) 72%, transparent 100%),
+      radial-gradient(96px 68px at 0% 100%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.18) 40%, rgba(255, 255, 255, 0.05) 72%, transparent 100%),
+      radial-gradient(96px 68px at 100% 100%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.18) 40%, rgba(255, 255, 255, 0.05) 72%, transparent 100%) !important;
+  }
+
+  html[data-ux="1"][data-theme="light"][lang] body > header::before,
+  html[data-ux="1"][data-theme="light"][lang] body > header.head::before,
+  html[data-ux="1"][data-theme="light"][lang] body > header.top::before,
+  html[data-ux="1"][data-theme="light"][lang] body > header.site-header::before,
+  html[data-ux="1"][data-theme="light"][lang] body > .wrap > header.top::before {
+    background:
+      radial-gradient(96px 68px at 0% 0%, rgba(138, 114, 62, 0.40) 0%, rgba(138, 114, 62, 0.26) 40%, rgba(138, 114, 62, 0.08) 72%, transparent 100%),
+      radial-gradient(96px 68px at 100% 0%, rgba(138, 114, 62, 0.40) 0%, rgba(138, 114, 62, 0.26) 40%, rgba(138, 114, 62, 0.08) 72%, transparent 100%),
+      radial-gradient(96px 68px at 0% 100%, rgba(138, 114, 62, 0.36) 0%, rgba(138, 114, 62, 0.22) 40%, rgba(138, 114, 62, 0.06) 72%, transparent 100%),
+      radial-gradient(96px 68px at 100% 100%, rgba(138, 114, 62, 0.36) 0%, rgba(138, 114, 62, 0.22) 40%, rgba(138, 114, 62, 0.06) 72%, transparent 100%) !important;
+  }
+
+  html[data-ux="1"][data-theme][lang] body:not(:has(#app)) > main,
+  html[data-ux="1"][data-theme][lang] body:not(:has(#app)) > main.wrap,
+  html[data-ux="1"][data-theme][lang] body:not(:has(#app)) > .shell,
+  html[data-ux="1"][data-theme][lang] body:not(:has(#app)) > .wrap {
+    width: min(2840px, calc(100% - 220px)) !important;
+    max-width: 2840px !important;
+  }
+
+  html[data-ux="1"][data-theme][lang] body:not(:has(#adminSidebar)) > footer .ux-footer-inner {
+    width: min(2840px, calc(100% - 220px)) !important;
+    max-width: 2840px !important;
   }
 }
 
@@ -395,13 +562,15 @@ html[data-ux="1"][data-theme][lang] body > header :is(
 
 @media (min-width: 1280px) {
   html[data-ux="1"][data-theme][lang] body > header > .wrap,
-  html[data-ux="1"][data-theme][lang] body > header > .headin {
+  html[data-ux="1"][data-theme][lang] body > header > .headin,
+  html[data-ux="1"][data-theme][lang] body > .wrap > header.top {
     padding: 9px 26px !important;
     gap: 16px !important;
   }
   html[data-ux="1"][data-theme][lang] body > header nav#nav,
   html[data-ux="1"][data-theme][lang] body > header nav#garageSectionNav,
-  html[data-ux="1"][data-theme][lang] body > header nav.ux-subnav-links {
+  html[data-ux="1"][data-theme][lang] body > header nav.ux-subnav-links,
+  html[data-ux="1"][data-theme][lang] body > .wrap > header.top nav.ux-subnav-links {
     gap: 4px !important;
   }
   html[data-ux="1"][data-theme][lang] body > header :is(
@@ -411,6 +580,264 @@ html[data-ux="1"][data-theme][lang] body > header :is(
   ) {
     padding: 0 11px !important;
     font-size: 13.5px !important;
+  }
+}
+
+@media (min-width: 1536px) {
+  html[data-ux="1"][data-theme][lang] body > header > .wrap,
+  html[data-ux="1"][data-theme][lang] body > header > .headin,
+  html[data-ux="1"][data-theme][lang] body > .wrap > header.top {
+    min-height: 66px !important;
+    padding: 10px 30px !important;
+    gap: 18px !important;
+  }
+  html[data-ux="1"][data-theme][lang] body > header :is(.logo, .brand),
+  html[data-ux="1"][data-theme][lang] body > .wrap > header.top :is(.logo, .brand) {
+    font-size: 20px !important;
+  }
+  html[data-ux="1"][data-theme][lang] body > header nav#nav,
+  html[data-ux="1"][data-theme][lang] body > header nav#garageSectionNav,
+  html[data-ux="1"][data-theme][lang] body > header nav.ux-subnav-links,
+  html[data-ux="1"][data-theme][lang] body > .wrap > header.top nav.ux-subnav-links {
+    gap: 6px !important;
+  }
+  html[data-ux="1"][data-theme][lang] body > header :is(
+    #nav > button, #nav > a.navlink,
+    #garageSectionNav > button, #garageSectionNav > a.navlink,
+    nav.ux-subnav-links > a.ux-subnav-link
+  ) {
+    height: 38px !important;
+    min-height: 38px !important;
+    padding: 0 13px !important;
+    font-size: 14px !important;
+  }
+}
+
+@media (min-width: 1920px) {
+  html[data-ux="1"][data-theme][lang] body > header > .wrap,
+  html[data-ux="1"][data-theme][lang] body > header > .headin,
+  html[data-ux="1"][data-theme][lang] body > .wrap > header.top {
+    min-height: 70px !important;
+    padding: 11px 34px !important;
+    gap: 20px !important;
+  }
+  html[data-ux="1"][data-theme][lang] body > header :is(.logo, .brand),
+  html[data-ux="1"][data-theme][lang] body > .wrap > header.top :is(.logo, .brand) {
+    font-size: 21.5px !important;
+  }
+  html[data-ux="1"][data-theme][lang] body > header nav#nav,
+  html[data-ux="1"][data-theme][lang] body > header nav#garageSectionNav,
+  html[data-ux="1"][data-theme][lang] body > header nav.ux-subnav-links,
+  html[data-ux="1"][data-theme][lang] body > .wrap > header.top nav.ux-subnav-links {
+    gap: 8px !important;
+  }
+  html[data-ux="1"][data-theme][lang] body > header :is(
+    #nav > button, #nav > a.navlink,
+    #garageSectionNav > button, #garageSectionNav > a.navlink,
+    nav.ux-subnav-links > a.ux-subnav-link
+  ) {
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 0 15px !important;
+    font-size: 14.5px !important;
+  }
+  html[data-ux="1"][data-theme][lang] body > header .ux-theme-btn,
+  html[data-ux="1"][data-theme][lang] body > header .ux-lang-switch,
+  html[data-ux="1"][data-theme][lang] body > header .back,
+  html[data-ux="1"][data-theme][lang] body > .wrap > header.top .back {
+    height: 38px !important;
+    min-height: 38px !important;
+  }
+  html[data-ux="1"][data-theme][lang] body > header .ux-theme-btn {
+    padding: 0 13px !important;
+    font-size: 12.5px !important;
+  }
+  html[data-ux="1"][data-theme][lang] body > header .ux-lang-switch button {
+    min-width: 32px !important;
+    height: 30px !important;
+    min-height: 30px !important;
+    font-size: 11px !important;
+  }
+  html[data-ux="1"][data-theme][lang] body > header #accountOpen,
+  html[data-ux="1"][data-theme][lang] body > header .account-pill > button {
+    width: 38px !important;
+    min-width: 38px !important;
+    max-width: 38px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+  }
+}
+
+@media (min-width: 2560px) {
+  html[data-ux="1"][data-theme][lang] body > header > .wrap,
+  html[data-ux="1"][data-theme][lang] body > header > .headin,
+  html[data-ux="1"][data-theme][lang] body > .wrap > header.top {
+    min-height: 78px !important;
+    padding: 12px 40px !important;
+    gap: 24px !important;
+    border-radius: 26px !important;
+  }
+  html[data-ux="1"][data-theme][lang] body > header :is(.logo, .brand),
+  html[data-ux="1"][data-theme][lang] body > .wrap > header.top :is(.logo, .brand) {
+    font-size: 24px !important;
+  }
+  html[data-ux="1"][data-theme][lang] body > header nav#nav,
+  html[data-ux="1"][data-theme][lang] body > header nav#garageSectionNav,
+  html[data-ux="1"][data-theme][lang] body > header nav.ux-subnav-links,
+  html[data-ux="1"][data-theme][lang] body > .wrap > header.top nav.ux-subnav-links {
+    gap: 10px !important;
+  }
+  html[data-ux="1"][data-theme][lang] body > header :is(
+    #nav > button, #nav > a.navlink,
+    #garageSectionNav > button, #garageSectionNav > a.navlink,
+    nav.ux-subnav-links > a.ux-subnav-link
+  ) {
+    height: 44px !important;
+    min-height: 44px !important;
+    padding: 0 18px !important;
+    font-size: 16px !important;
+  }
+  html[data-ux="1"][data-theme][lang] body > header :is(
+    #nav > button[aria-selected="true"],
+    #nav > a[aria-current="page"],
+    #garageSectionNav > button[aria-selected="true"],
+    #garageSectionNav > a[aria-current="page"],
+    nav.ux-subnav-links > a.ux-subnav-link[aria-current="page"]
+  )::after {
+    width: 26px !important;
+  }
+  html[data-ux="1"][data-theme][lang] body > header .ux-header-actions,
+  html[data-ux="1"][data-theme][lang] body > header .ux-header-right,
+  html[data-ux="1"][data-theme][lang] body > .wrap > header.top .ux-header-right,
+  html[data-ux="1"][data-theme][lang] body > header .ux-controls {
+    gap: 10px !important;
+  }
+  html[data-ux="1"][data-theme][lang] body > header .ux-theme-btn,
+  html[data-ux="1"][data-theme][lang] body > header .ux-lang-switch,
+  html[data-ux="1"][data-theme][lang] body > header .back,
+  html[data-ux="1"][data-theme][lang] body > .wrap > header.top .back {
+    height: 42px !important;
+    min-height: 42px !important;
+  }
+  html[data-ux="1"][data-theme][lang] body > header .ux-theme-btn {
+    padding: 0 15px !important;
+    font-size: 13.5px !important;
+  }
+  html[data-ux="1"][data-theme][lang] body > header .ux-theme-btn svg {
+    width: 15px !important;
+    height: 15px !important;
+    flex: 0 0 15px !important;
+  }
+  html[data-ux="1"][data-theme][lang] body > header .ux-lang-switch button {
+    min-width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 9px !important;
+    font-size: 12px !important;
+  }
+  html[data-ux="1"][data-theme][lang] body > header #accountOpen,
+  html[data-ux="1"][data-theme][lang] body > header .account-pill > button {
+    width: 42px !important;
+    min-width: 42px !important;
+    max-width: 42px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+  }
+  html[data-ux="1"][data-theme][lang] body > header #accountOpen::before {
+    flex: 0 0 18px !important;
+    width: 18px !important;
+    height: 18px !important;
+  }
+}
+
+@media (min-width: 3400px) {
+  html[data-ux="1"][data-theme][lang] body > header > .wrap,
+  html[data-ux="1"][data-theme][lang] body > header > .headin,
+  html[data-ux="1"][data-theme][lang] body > .wrap > header.top {
+    min-height: 88px !important;
+    padding: 14px 48px !important;
+    gap: 28px !important;
+    border-radius: 28px !important;
+  }
+  html[data-ux="1"][data-theme][lang] body > header :is(.logo, .brand),
+  html[data-ux="1"][data-theme][lang] body > .wrap > header.top :is(.logo, .brand) {
+    font-size: 27px !important;
+  }
+  html[data-ux="1"][data-theme][lang] body > header nav#nav,
+  html[data-ux="1"][data-theme][lang] body > header nav#garageSectionNav,
+  html[data-ux="1"][data-theme][lang] body > header nav.ux-subnav-links,
+  html[data-ux="1"][data-theme][lang] body > .wrap > header.top nav.ux-subnav-links {
+    gap: 14px !important;
+  }
+  html[data-ux="1"][data-theme][lang] body > header :is(
+    #nav > button, #nav > a.navlink,
+    #garageSectionNav > button, #garageSectionNav > a.navlink,
+    nav.ux-subnav-links > a.ux-subnav-link
+  ) {
+    height: 48px !important;
+    min-height: 48px !important;
+    padding: 0 22px !important;
+    border-radius: 12px !important;
+    font-size: 18px !important;
+  }
+  html[data-ux="1"][data-theme][lang] body > header :is(
+    #nav > button[aria-selected="true"],
+    #nav > a[aria-current="page"],
+    #garageSectionNav > button[aria-selected="true"],
+    #garageSectionNav > a[aria-current="page"],
+    nav.ux-subnav-links > a.ux-subnav-link[aria-current="page"]
+  )::after {
+    width: 30px !important;
+    height: 2.5px !important;
+  }
+  html[data-ux="1"][data-theme][lang] body > header .ux-header-actions,
+  html[data-ux="1"][data-theme][lang] body > header .ux-header-right,
+  html[data-ux="1"][data-theme][lang] body > .wrap > header.top .ux-header-right,
+  html[data-ux="1"][data-theme][lang] body > header .ux-controls {
+    gap: 12px !important;
+  }
+  html[data-ux="1"][data-theme][lang] body > header .ux-theme-btn,
+  html[data-ux="1"][data-theme][lang] body > header .ux-lang-switch,
+  html[data-ux="1"][data-theme][lang] body > header .back,
+  html[data-ux="1"][data-theme][lang] body > .wrap > header.top .back {
+    height: 46px !important;
+    min-height: 46px !important;
+    border-radius: 13px !important;
+  }
+  html[data-ux="1"][data-theme][lang] body > header .ux-theme-btn {
+    padding: 0 18px !important;
+    font-size: 15px !important;
+    gap: 8px !important;
+  }
+  html[data-ux="1"][data-theme][lang] body > header .ux-theme-btn svg {
+    width: 17px !important;
+    height: 17px !important;
+    flex: 0 0 17px !important;
+  }
+  html[data-ux="1"][data-theme][lang] body > header .ux-lang-switch {
+    padding: 4px !important;
+    gap: 4px !important;
+  }
+  html[data-ux="1"][data-theme][lang] body > header .ux-lang-switch button {
+    min-width: 38px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    padding: 0 10px !important;
+    font-size: 13px !important;
+    border-radius: 9px !important;
+  }
+  html[data-ux="1"][data-theme][lang] body > header #accountOpen,
+  html[data-ux="1"][data-theme][lang] body > header .account-pill > button {
+    width: 46px !important;
+    min-width: 46px !important;
+    max-width: 46px !important;
+    height: 46px !important;
+    min-height: 46px !important;
+  }
+  html[data-ux="1"][data-theme][lang] body > header #accountOpen::before {
+    flex: 0 0 20px !important;
+    width: 20px !important;
+    height: 20px !important;
   }
 }
 
@@ -488,63 +915,6 @@ html[data-ux="1"][data-theme][lang] body > header :is(
   transform: translateX(-50%) !important;
   opacity: 1 !important;
   pointer-events: none !important;
-}
-
-/* Desktop Bordered Glass Pill for Contact Us CTA */
-@media (min-width: 1024px) {
-  html[data-ux="1"][data-theme][lang] body > header #nav > button[data-tab="contact"],
-  html[data-ux="1"][data-theme][lang] body > header #nav > button.nav-contact {
-    padding: 0 16px !important;
-    margin-left: 4px !important;
-    height: 36px !important;
-    min-height: 36px !important;
-    border-radius: 12px !important;
-    border: 1px solid rgba(255, 255, 255, 0.28) !important;
-    background: rgba(255, 255, 255, 0.055) !important;
-    background-color: rgba(255, 255, 255, 0.055) !important;
-    color: rgba(244, 240, 232, 0.92) !important;
-    -webkit-text-fill-color: currentColor !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
-  }
-
-  html[data-ux="1"][data-theme][lang] body > header #nav > button[data-tab="contact"]:hover,
-  html[data-ux="1"][data-theme][lang] body > header #nav > button.nav-contact:hover {
-    border: 1px solid rgba(229, 185, 111, 0.56) !important;
-    background: rgba(255, 255, 255, 0.10) !important;
-    background-color: rgba(255, 255, 255, 0.10) !important;
-    color: #ffffff !important;
-  }
-
-  html[data-ux="1"][data-theme][lang] body > header #nav > button[data-tab="contact"][aria-selected="true"],
-  html[data-ux="1"][data-theme][lang] body > header #nav > button.nav-contact[aria-selected="true"] {
-    border: 1px solid rgba(229, 185, 111, 0.68) !important;
-    background: rgba(229, 185, 111, 0.14) !important;
-    background-color: rgba(229, 185, 111, 0.14) !important;
-    color: #E5B96F !important;
-    -webkit-text-fill-color: #E5B96F !important;
-  }
-
-  html[data-ux="1"][data-theme][lang] body > header #nav > button[data-tab="contact"][aria-selected="true"]::after,
-  html[data-ux="1"][data-theme][lang] body > header #nav > button.nav-contact[aria-selected="true"]::after {
-    display: none !important;
-  }
-
-  html[data-ux="1"][data-theme="light"][lang] body > header #nav > button[data-tab="contact"],
-  html[data-ux="1"][data-theme="light"][lang] body > header #nav > button.nav-contact {
-    border: 1px solid rgba(138, 114, 62, 0.36) !important;
-    background: rgba(255, 255, 255, 0.80) !important;
-    background-color: rgba(255, 255, 255, 0.80) !important;
-    color: #171512 !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94) !important;
-  }
-
-  html[data-ux="1"][data-theme="light"][lang] body > header #nav > button[data-tab="contact"][aria-selected="true"],
-  html[data-ux="1"][data-theme="light"][lang] body > header #nav > button.nav-contact[aria-selected="true"] {
-    border-color: rgba(158, 116, 21, 0.60) !important;
-    background: rgba(229, 185, 111, 0.22) !important;
-    color: #7c5609 !important;
-    -webkit-text-fill-color: #7c5609 !important;
-  }
 }
 
 html[data-ux="1"][data-theme="light"][lang] body > header :is(
@@ -968,12 +1338,6 @@ html[data-ux="1"][data-theme][lang] body > header :is(#navToggle, #garageNavTogg
   ) {
     padding: 0 6px !important;
     font-size: 12px !important;
-  }
-  html[data-ux="1"][data-theme][lang] body > header #nav > button[data-tab="contact"],
-  html[data-ux="1"][data-theme][lang] body > header #nav > button.nav-contact {
-    padding: 0 11px !important;
-    height: 32px !important;
-    min-height: 32px !important;
   }
   html[data-ux="1"][data-theme][lang] body > header .ux-theme-btn .ux-theme-text {
     display: none !important;

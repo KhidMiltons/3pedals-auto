@@ -40,17 +40,20 @@
     const L = Array.isArray(listings) ? listings : [];
     const listingSearch = $("sellerListingSearch");
     const listingStatus = $("sellerListingStatus");
+    const listingMake = $("sellerListingMake");
     const listingCount = $("sellerListingCount");
 
     const filterSellerListings = () => {
       const query = (listingSearch?.value || "").trim().toLowerCase();
       const status = listingStatus?.value || "";
+      const make = (listingMake?.value || "").trim().toLowerCase();
       let shown = 0;
       const rows = box.querySelectorAll("[data-seller-listing]");
       rows.forEach((row) => {
         const matches =
           (!query || (row.dataset.listingSearch || "").includes(query)) &&
-          (!status || row.dataset.listingStatus === status);
+          (!status || row.dataset.listingStatus === status) &&
+          (!make || (row.dataset.listingMake || "").toLowerCase() === make);
         row.hidden = !matches;
         if (matches) shown++;
       });
@@ -61,6 +64,7 @@
 
     listingSearch?.addEventListener("input", filterSellerListings);
     listingStatus?.addEventListener("change", filterSellerListings);
+    listingMake?.addEventListener("change", filterSellerListings);
     filterSellerListings();
 
     box.querySelectorAll("[data-view]").forEach((bt) => {
@@ -93,8 +97,9 @@
           ui?.toast("Enter a valid sale price greater than zero.", "warn");
           return;
         }
+        const labelEl = bt.querySelector(".ap-action-label") || bt;
         bt.disabled = true;
-        bt.textContent = "Updating…";
+        labelEl.textContent = "Updating…";
         const { data, error } = await sb.rpc("mark_listing_sold", {
           listing_id: bt.dataset.sold,
           reported_price: salePrice,
@@ -102,13 +107,13 @@
         if (error) {
           ui?.toast(error.message || "Could not mark this vehicle as sold.", "err");
           bt.disabled = false;
-          bt.textContent = "Mark sold";
+          labelEl.textContent = "Mark sold";
           return;
         }
         if (data !== true) {
           ui?.toast("We could not mark this vehicle as sold. Please try again.", "err");
           bt.disabled = false;
-          bt.textContent = "Mark sold";
+          labelEl.textContent = "Mark sold";
           return;
         }
         ui?.toast("Vehicle marked as sold.", "ok");
@@ -129,8 +134,9 @@
           danger: true,
         });
         if (!confirmed) return;
+        const labelEl = bt.querySelector(".ap-action-label") || bt;
         bt.disabled = true;
-        bt.textContent = "Deleting…";
+        labelEl.textContent = "Deleting…";
         const { data: deleted, error } = await sb
           .from("listings")
           .delete()
@@ -141,7 +147,7 @@
         if (error) {
           ui?.toast(error.message || "Could not delete listing.", "err");
           bt.disabled = false;
-          bt.textContent = "Delete";
+          labelEl.textContent = "Delete";
           return;
         }
         if (!deleted) {
@@ -434,7 +440,10 @@
             if (!metric) {
               metric = document.createElement("span");
               metric.className = "meta seller-listing-metrics";
-              row.querySelector(".seller-garage-content,.seller-listing-main")?.append(metric);
+              const content = row.querySelector(".seller-garage-content,.seller-listing-main");
+              const actions = content?.querySelector(".seller-listing-actions");
+              if (actions) content.insertBefore(metric, actions);
+              else content?.append(metric);
             }
             const value = metrics.get(String(row.dataset.listingId)) || {
               views: 0,

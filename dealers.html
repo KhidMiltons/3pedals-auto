@@ -34,28 +34,55 @@ main{padding:28px 0 60px}.eyebrow{color:var(--gold);font-size:11px;font-weight:8
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="/site-theme.css?v=20261128-ux1">
-<link rel="stylesheet" href="/site-ux.css?v=20261129-ux3">
+<link rel="stylesheet" href="/site-ux.css?v=20261201-ux1">
 <!-- Meta Pixel loads only after explicit optional-cookie consent. -->
 <style id="dealers-clean-shell">
-/* Unified dual-theme glass shell for Car Dealers directory (Modern Classic Dark & Light Parchment) */
+/* Unified dual-theme smoked glass shell for Car Dealers directory (Modern Classic Dark & Light Parchment) */
+html body .intro {
+  margin-bottom: 18px;
+}
+html body .summary {
+  margin: 16px 0;
+}
 html body .dealer,
 html body .stat,
 html body .state {
-  background-color: rgba(16, 18, 24, 0.56) !important;
+  background-color: rgba(18, 18, 21, 0.72) !important;
   background-image: none !important;
-  border: 1px solid transparent !important;
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.16) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(130%) !important;
-  backdrop-filter: blur(22px) saturate(130%) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: blur(20px) saturate(130%) !important;
+  backdrop-filter: blur(20px) saturate(130%) !important;
   color: #f4f0e8;
+}
+html body .stat {
+  border-radius: 14px !important;
+}
+html body .dealer,
+html body .state {
+  border-radius: 18px !important;
+}
+html body #dealerList.grid {
+  margin-bottom: 24px;
 }
 html[data-theme="light"] body .dealer,
 html[data-theme="light"] body .stat,
 html[data-theme="light"] body .state {
   background-color: rgba(255, 252, 246, 0.88) !important;
   background-image: none !important;
-  border: 1px solid transparent !important;
-  box-shadow: 0 12px 30px rgba(48, 38, 18, 0.08) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: #171512 !important;
+}
+html[data-theme="light"] body .dealer p,
+html[data-theme="light"] body .stat span,
+html[data-theme="light"] body .intro p,
+html[data-theme="light"] body .count {
+  color: #575145 !important;
+}
+html[data-theme="light"] body .dealer h2,
+html[data-theme="light"] body .stat strong,
+html[data-theme="light"] body .intro h1 {
   color: #171512 !important;
 }
 html[data-theme="light"] body .logo {
@@ -65,9 +92,10 @@ html[data-theme="light"] body .logo {
 }
 html body .tools input,
 html body .tools select {
-  background: rgba(20, 22, 26, 0.56) !important;
-  border-color: rgba(255, 255, 255, 0.2) !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
   color: #f4f0e8 !important;
+  border-radius: 12px !important;
   -webkit-backdrop-filter: blur(12px) !important;
   backdrop-filter: blur(12px) !important;
 }
@@ -92,14 +120,13 @@ html[data-theme="light"] body .tools .back {
 @media (hover: hover) and (pointer: fine) {
   html body .dealer:hover,
   html body .dealer:focus-visible {
-    transform: translate3d(0, var(--ux-card-lift-y, -5px), 0) scale(var(--ux-card-hover-scale, 1.012)) !important;
-    border-color: var(--ux-card-border-hover, rgba(215, 189, 131, 0.68)) !important;
-    box-shadow: var(--ux-card-shadow-hover), var(--ux-card-inset-hover) !important;
+    transform: translate3d(0, -4px, 0) !important;
+    border: 0 !important;
     outline: none;
   }
 }
 </style>
-<link rel="stylesheet" href="/header-modern.css?v=20261129-ux3">
+<link rel="stylesheet" href="/header-modern.css?v=20261201-ux1">
 </head>
 <body>
 <!-- Meta Pixel Code (noscript) -->

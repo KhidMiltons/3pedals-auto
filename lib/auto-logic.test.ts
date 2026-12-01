@@ -450,4 +450,23 @@ test("validateHireRequest and formatHireCustomerNotes enforce self-drive verific
   assert.match(formatted, /National ID \/ Passport: 31940211/);
 });
 
+test("computeListingSummaryCounts totals approved active and pending vehicle approvals", () => {
+  assert.deepEqual(logic.computeListingSummaryCounts(null), { active: 0, pending: 0, total: 0 });
+  assert.deepEqual(logic.computeListingSummaryCounts([]), { active: 0, pending: 0, total: 0 });
 
+  const sample = [
+    { id: "1", status: "approved" },
+    { id: "2", status: " APPROVED " },
+    { id: "3", status: "pending" },
+    { id: "4", status: "Pending" },
+    { id: "5", status: "pending" },
+    { id: "6", status: "rejected" },
+    { id: "7", status: "sold" },
+    { id: "8", status: "" },
+  ];
+  assert.deepEqual(logic.computeListingSummaryCounts(sample), {
+    active: 2,
+    pending: 3,
+    total: 8,
+  });
+});
