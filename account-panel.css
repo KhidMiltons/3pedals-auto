@@ -7,7 +7,7 @@
 .acc-toast-host {
   --ap-bg: #0c0e12;
   --ap-sidebar: #11141a;
-  --ap-header: rgba(12, 14, 18, 0.92);
+  --ap-header: rgba(12, 14, 18, 0.74);
   --ap-surface: #151921;
   --ap-surface-2: #1b202a;
   --ap-surface-hover: #212733;
@@ -52,7 +52,7 @@ html[data-theme="light"] #accActionDlg,
 html[data-theme="light"] .acc-toast-host {
   --ap-bg: #f4efe4;
   --ap-sidebar: #ebe4d3;
-  --ap-header: rgba(248, 244, 235, 0.94);
+  --ap-header: rgba(248, 244, 235, 0.82);
   --ap-surface: #ffffff;
   --ap-surface-2: #f9f6ee;
   --ap-surface-hover: #f2ecde;
@@ -90,6 +90,7 @@ html[data-theme="light"] .acc-toast-host {
 #accDlg.account-dashboard-dialog[open] {
   position: fixed !important;
   inset: 0 !important;
+  isolation: isolate;
   margin: 0 !important;
   width: 100vw !important;
   max-width: 100vw !important;
@@ -99,7 +100,7 @@ html[data-theme="light"] .acc-toast-host {
   overflow: hidden !important;
   border: 0 !important;
   border-radius: 0 !important;
-  background: var(--ap-bg);
+  background: transparent !important;
   color: var(--ap-ink);
   box-shadow: none !important;
   font-family: var(--ap-font-sans);
@@ -111,8 +112,41 @@ html[data-theme="light"] .acc-toast-host {
   z-index: 9995;
 }
 
+#accDlg.account-dashboard-dialog[open]::before {
+  content: "";
+  position: fixed;
+  inset: -10px;
+  z-index: -2;
+  pointer-events: none;
+  background: url("/public/assets/hero-backdrop-mobile.webp") center center / cover no-repeat;
+  filter: blur(4px);
+  transform: scale(1.025);
+}
+
+#accDlg.account-dashboard-dialog[open]::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: rgba(8, 9, 11, 0.44);
+}
+
+html[data-theme="light"] #accDlg.account-dashboard-dialog[open]::before {
+  filter: blur(3px);
+  transform: scale(1.02);
+}
+
+html[data-theme="light"] #accDlg.account-dashboard-dialog[open]::after {
+  background: rgba(246, 241, 230, 0.80);
+}
+
 #accDlg::backdrop {
-  background: var(--ap-bg);
+  background: rgba(8, 9, 11, 0.88);
+}
+
+html[data-theme="light"] #accDlg::backdrop {
+  background: rgba(244, 239, 228, 0.92);
 }
 
 #accDlg *,
@@ -458,13 +492,20 @@ html[data-theme="light"] .acc-toast-host {
 
 /* ===== 3. Main Content Column & Sticky Top Bar (Matches .admin-topbar) ===== */
 #accDlg .account-dashboard-main {
+  position: relative;
+  isolation: isolate;
   min-width: 0;
   min-height: 0;
   display: flex;
   flex-direction: column;
   height: 100%;
   overflow: hidden;
-  background: var(--ap-bg);
+  background: transparent !important;
+}
+
+#accDlg .account-dashboard-main::before {
+  content: none !important;
+  display: none !important;
 }
 
 #accDlg .account-dialog-head {
@@ -719,7 +760,7 @@ html[data-theme="light"] .acc-toast-host {
   transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, opacity 0.16s ease;
 }
 
-#accDlg :is(button, a, .btn, .ap-btn):is(:hover, :active),
+#accDlg :is(button:not(.ap-stat), a, .btn, .ap-btn):is(:hover, :active),
 #accActionDlg :is(button, a, .btn, .ap-btn):is(:hover, :active),
 #sellerEditListingDialog :is(button, a, .btn, .ap-btn):is(:hover, :active) {
   transform: none !important;
@@ -2372,10 +2413,65 @@ html[data-theme="light"] .acc-toast-host {
   #accDlg *::after {
     transition: none !important;
     animation: none !important;
+    transform: none !important;
   }
 }
 
-/* ===== 15. Smoked Frosted-Glass & Corner-Frame Upgrade (Dark & Light Parity) ===== */
+/* ===== 15. Home-Screen Transparent Glass & Upper-Corner-Only Borders (Dark & Light Parity) ===== */
+@media (max-width: 760px) {
+  #accDlg.account-dashboard-dialog[open]::before {
+    filter: none;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Translucent Sidebar & Sticky Header over Blurred Coupe Backdrop */
+#accDlg #accountMenu.account-sidebar {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(12, 14, 18, 0.16) 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  outline: none !important;
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+}
+
+#accDlg:focus,
+#accDlg:focus-visible,
+#accDlg #accountMenu.account-sidebar:focus,
+#accDlg #accountMenu.account-sidebar:focus-visible,
+#accDlg .account-dashboard-main:focus,
+#accDlg .account-dashboard-main:focus-visible {
+  outline: none !important;
+}
+
+html[data-theme="light"] #accDlg #accountMenu.account-sidebar {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(248, 244, 235, 0.24) 100%);
+  border-right-color: rgba(112, 90, 44, 0.14);
+}
+
+@media (max-width: 960px) {
+  #accDlg #accountMenu.account-sidebar {
+    background: rgba(12, 14, 18, 0.56);
+    backdrop-filter: blur(24px) saturate(145%);
+    -webkit-backdrop-filter: blur(24px) saturate(145%);
+  }
+  html[data-theme="light"] #accDlg #accountMenu.account-sidebar {
+    background: rgba(248, 244, 235, 0.72);
+  }
+}
+
+#accDlg .account-dialog-head {
+  background: rgba(10, 12, 16, 0.46) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+html[data-theme="light"] #accDlg .account-dialog-head {
+  background: rgba(248, 244, 235, 0.78) !important;
+  border-bottom-color: rgba(112, 90, 44, 0.16) !important;
+}
+
+/* Champagne-Gold Primary CTA */
 #accDlg .ap-btn.ap-btn-gold-cta {
   background: #E5B96F !important;
   color: #121215 !important;
@@ -2404,18 +2500,63 @@ html[data-theme="light"] #accDlg .ap-btn.ap-btn-gold-cta:hover {
   background: #dbb45c !important;
 }
 
-/* 3-Column Dark Frosted Filter Bar */
+/* Frosted Inputs & Selects inside Account Workspace */
+#accDlg input:not([type="checkbox"]):not([type="radio"]),
+#accDlg select,
+#accDlg textarea {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+#accDlg select option {
+  background: #151921;
+  color: #f3efe6;
+}
+
+html[data-theme="light"] #accDlg input:not([type="checkbox"]):not([type="radio"]),
+html[data-theme="light"] #accDlg select,
+html[data-theme="light"] #accDlg textarea {
+  background: rgba(255, 255, 255, 0.62) !important;
+  border: 1px solid rgba(112, 90, 44, 0.22) !important;
+  color: #181612 !important;
+}
+
+html[data-theme="light"] #accDlg select option {
+  background: #ffffff;
+  color: #181612;
+}
+
+#accDlg .ap-btn-ghost,
+#accDlg .btn.ghost {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+#accDlg .ap-btn-ghost:hover,
+#accDlg .btn.ghost:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(229, 185, 111, 0.42);
+}
+
+html[data-theme="light"] #accDlg .ap-btn-ghost,
+html[data-theme="light"] #accDlg .btn.ghost {
+  background: rgba(255, 255, 255, 0.68);
+  border-color: rgba(112, 90, 44, 0.24);
+}
+
+html[data-theme="light"] #accDlg .ap-btn-ghost:hover,
+html[data-theme="light"] #accDlg .btn.ghost:hover {
+  background: rgba(255, 255, 255, 0.90);
+  border-color: rgba(140, 100, 13, 0.45);
+}
+
+/* 3-Column Transparent Filter Bar (Listings & Controls) */
 #accDlg .ap-tools-bar.ap-tools-bar--listings {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   padding: 14px;
   margin: 0 0 22px;
-  border-radius: 16px;
-  background: rgba(18, 18, 21, 0.56);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 #accDlg .ap-tools-bar.ap-tools-bar--listings input[type="search"],
@@ -2426,15 +2567,7 @@ html[data-theme="light"] #accDlg .ap-btn.ap-btn-gold-cta:hover {
   min-height: 42px !important;
   padding: 9px 14px !important;
   border-radius: 12px !important;
-  background: rgba(255, 255, 255, 0.03) !important;
-  border: 1px solid rgba(255, 255, 255, 0.10) !important;
-  color: #e5e7eb !important;
   font-size: 14px !important;
-}
-
-#accDlg .ap-tools-bar.ap-tools-bar--listings select option {
-  background: #151921;
-  color: #f3efe6;
 }
 
 #accDlg .ap-tools-bar.ap-tools-bar--listings .tools-count {
@@ -2444,179 +2577,536 @@ html[data-theme="light"] #accDlg .ap-btn.ap-btn-gold-cta:hover {
   font-size: 12px;
 }
 
-html[data-theme="light"] #accDlg .ap-tools-bar.ap-tools-bar--listings {
-  background: rgba(253, 250, 243, 0.72);
-  border-color: rgba(112, 90, 44, 0.16);
-}
-
-html[data-theme="light"] #accDlg .ap-tools-bar.ap-tools-bar--listings input[type="search"],
-html[data-theme="light"] #accDlg .ap-tools-bar.ap-tools-bar--listings select {
-  background: rgba(255, 255, 255, 0.78) !important;
-  border-color: rgba(112, 90, 44, 0.22) !important;
-  color: #181612 !important;
-}
-
-html[data-theme="light"] #accDlg .ap-tools-bar.ap-tools-bar--listings select option {
-  background: #ffffff;
-  color: #181612;
-}
-
-/* Smoked Frosted-Glass Corner-Frame Cards & Surfaces */
-#accDlg .ap-card,
-#accDlg .ap-stat,
-#accDlg .account-admin-tools--overview,
-#accDlg .account-saved-vehicle,
-#accDlg .svc.account-booking-row,
-#accDlg .svc.promotion-history-item {
+/* Unified Home-Screen Card & Sidebar Box Reset: Zero Black Fill, Zero 4-Sided/Bottom Borders */
+#accDlg :is(
+  .seller-nav-identity,
+  .seller-mode-switch,
+  #accountMenu button[data-page].active,
+  #accountMenu button[data-page][aria-current="page"],
+  #accountMenu button.account-nav-admin,
+  .ap-card,
+  .ap-stat,
+  .account-admin-tools,
+  .account-admin-tools--overview,
+  .account-tools,
+  .settings-section,
+  .seller-listing.ap-listing-card,
+  .account-saved-vehicle,
+  .svc.account-booking-row,
+  .svc.promotion-history-item,
+  .promotion-package,
+  .profile-card,
+  .dealer-account-editor,
+  .account-subscription-note,
+  .account-legal-preferences,
+  .ap-tools-bar,
+  .ap-listings-summary-pill,
+  .ap-segmented-bar,
+  .account-settings-tabs,
+  .ap-notice,
+  .ap-empty,
+  .account-overview-empty,
+  .account-fast-loading,
+  .danger-zone,
+  .corner-frame
+) {
   position: relative;
   border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.24s ease, opacity 0.22s ease;
+}
+
+#accDlg :is(
+  .ap-card,
+  .account-admin-tools,
+  .account-admin-tools--overview,
+  .seller-listing.ap-listing-card,
+  .account-saved-vehicle,
+  .svc.account-booking-row,
+  .svc.promotion-history-item,
+  .account-tools,
+  .settings-section
+) {
+  border-radius: 20px;
+}
+
+#accDlg :is(
+  .ap-stat,
+  .promotion-package,
+  .profile-card,
+  .dealer-account-editor,
+  .account-subscription-note,
+  .account-legal-preferences,
+  .ap-tools-bar,
+  .ap-empty,
+  .account-overview-empty,
+  .account-fast-loading,
+  .danger-zone
+) {
   border-radius: 16px;
-  background: rgba(18, 18, 21, 0.75);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+}
+
+#accDlg :is(
+  .seller-nav-identity,
+  .seller-mode-switch,
+  .ap-listings-summary-pill,
+  .ap-segmented-bar,
+  .account-settings-tabs,
+  .ap-notice
+) {
+  border-radius: 12px;
+}
+
+#accDlg .seller-nav-identity,
+#accDlg .seller-mode-switch {
+  background-color: rgba(255, 255, 255, 0.025) !important;
+}
+
+html[data-theme="light"] #accDlg .seller-nav-identity,
+html[data-theme="light"] #accDlg .seller-mode-switch {
+  background-color: rgba(255, 255, 255, 0.36) !important;
+}
+
+#accDlg .account-sidebar-brand,
+#accDlg .account-sidebar-footer {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme="light"] #accDlg .account-sidebar-brand,
+html[data-theme="light"] #accDlg .account-sidebar-footer {
+  border-color: rgba(112, 90, 44, 0.14);
+}
+
+#accDlg .account-sidebar-footer button.ap-btn-ghost {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+
+#accDlg .account-sidebar-footer button.ap-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.065);
+  border-color: rgba(229, 185, 111, 0.38);
+}
+
+html[data-theme="light"] #accDlg .account-sidebar-footer button.ap-btn-ghost {
+  background: rgba(255, 255, 255, 0.44);
+  border-color: rgba(112, 90, 44, 0.15);
+}
+
+html[data-theme="light"] #accDlg .account-sidebar-footer button.ap-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.74);
+  border-color: rgba(140, 100, 13, 0.40);
+}
+
+#accDlg #accountMenu button[data-page].active,
+#accDlg #accountMenu button[data-page][aria-current="page"],
+#accDlg #accountMenu button.account-nav-admin {
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.04) !important;
+}
+
+html[data-theme="light"] #accDlg #accountMenu button[data-page].active,
+html[data-theme="light"] #accDlg #accountMenu button[data-page][aria-current="page"],
+html[data-theme="light"] #accDlg #accountMenu button.account-nav-admin {
+  background-color: rgba(255, 255, 255, 0.44) !important;
+}
+
+#accDlg .seller-mode-switch button.selected,
+#accDlg .seller-mode-switch button[aria-current="page"] {
+  background: rgba(255, 255, 255, 0.06);
+  color: #E5B96F;
+  border: 0;
+}
+
+html[data-theme="light"] #accDlg .seller-mode-switch button.selected,
+html[data-theme="light"] #accDlg .seller-mode-switch button[aria-current="page"] {
+  background: rgba(255, 255, 255, 0.64);
+  color: #8c640d;
+}
+
+#accDlg #accountMenu button[data-page]:hover:not(.active),
+#accDlg #accountMenu button[data-seller-signup]:hover {
+  background: rgba(255, 255, 255, 0.045);
+}
+
+html[data-theme="light"] #accDlg #accountMenu button[data-page]:hover:not(.active),
+html[data-theme="light"] #accDlg #accountMenu button[data-seller-signup]:hover {
+  background: rgba(255, 255, 255, 0.42);
+}
+
+#accDlg #accountMenu button.account-nav-admin:hover {
+  background-color: rgba(229, 185, 111, 0.14) !important;
+  color: #f4dca6 !important;
+}
+
+html[data-theme="light"] #accDlg #accountMenu button.account-nav-admin:hover {
+  background-color: rgba(158, 116, 21, 0.16) !important;
+  color: #6b4b07 !important;
+}
+
+/* Subtle Semantic Whisper Tints */
+#accDlg .account-admin-tools,
+#accDlg .account-admin-tools--overview {
+  background-color: rgba(229, 185, 111, 0.035) !important;
+  padding: 20px 22px;
+}
+
+html[data-theme="light"] #accDlg .account-admin-tools,
+html[data-theme="light"] #accDlg .account-admin-tools--overview {
+  background-color: rgba(158, 116, 21, 0.055) !important;
+}
+
+#accDlg .danger-zone {
+  background-color: rgba(240, 123, 110, 0.04) !important;
+}
+
+#accDlg .ap-notice.warn {
+  background-color: rgba(233, 169, 73, 0.06) !important;
+}
+
+#accDlg .account-admin-tools--overview .account-admin-button {
+  background: #E5B96F !important;
+  color: #121215 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  padding: 10px 20px !important;
+  min-height: 40px;
+  font-weight: 600 !important;
+  box-shadow: 0 8px 22px rgba(229, 185, 111, 0.20);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+#accDlg .account-admin-tools--overview .account-admin-button:hover {
+  background: #edd095 !important;
+  box-shadow: 0 10px 26px rgba(229, 185, 111, 0.32);
+}
+
+html[data-theme="light"] #accDlg .account-admin-tools--overview .account-admin-button {
+  background: #cfa446 !important;
+  color: #16130d !important;
+  box-shadow: 0 6px 16px rgba(140, 100, 13, 0.20);
+}
+
+html[data-theme="light"] #accDlg .account-admin-tools--overview .account-admin-button:hover {
+  background: #dbb45c !important;
 }
 
 #accDlg .ap-stat {
-  transition: transform 0.2s var(--ap-ease), background-color 0.2s ease;
+  padding: 18px 20px;
+  min-height: 104px;
 }
 
-#accDlg button.ap-stat:hover {
-  transform: translateY(-2px);
-  background: rgba(24, 24, 29, 0.84);
+#accDlg .ap-stat b {
+  font-size: clamp(24px, 2.3vw, 30px);
+  color: #E5B96F;
 }
 
-html[data-theme="light"] #accDlg .ap-card,
-html[data-theme="light"] #accDlg .ap-stat,
-html[data-theme="light"] #accDlg .account-admin-tools--overview,
-html[data-theme="light"] #accDlg .account-saved-vehicle,
-html[data-theme="light"] #accDlg .svc.account-booking-row,
-html[data-theme="light"] #accDlg .svc.promotion-history-item {
-  background: rgba(253, 250, 243, 0.78);
+html[data-theme="light"] #accDlg .ap-stat b {
+  color: #8c640d;
 }
 
-html[data-theme="light"] #accDlg button.ap-stat:hover {
-  background: rgba(255, 255, 255, 0.92);
-}
-
-#accDlg .ap-card::before,
-#accDlg .ap-stat::before,
-#accDlg .account-admin-tools--overview::before,
-#accDlg .account-saved-vehicle::before,
-#accDlg .svc.account-booking-row::before,
-#accDlg .svc.promotion-history-item::before,
-#accDlg .corner-frame::before {
+/* Exact Home-Screen Upper-Corner-Only Hairline Borders (0% 0% and 100% 0% — NO bottom corners) */
+#accDlg :is(
+  .seller-nav-identity,
+  .seller-mode-switch,
+  #accountMenu button[data-page].active,
+  #accountMenu button[data-page][aria-current="page"],
+  #accountMenu button.account-nav-admin,
+  .ap-card,
+  .ap-stat,
+  .account-admin-tools,
+  .account-admin-tools--overview,
+  .account-tools,
+  .settings-section,
+  .seller-listing.ap-listing-card,
+  .account-saved-vehicle,
+  .svc.account-booking-row,
+  .svc.promotion-history-item,
+  .promotion-package,
+  .profile-card,
+  .dealer-account-editor,
+  .account-subscription-note,
+  .account-legal-preferences,
+  .ap-tools-bar,
+  .ap-listings-summary-pill,
+  .ap-segmented-bar,
+  .account-settings-tabs,
+  .ap-notice,
+  .ap-empty,
+  .account-overview-empty,
+  .account-fast-loading,
+  .danger-zone,
+  .corner-frame
+)::before {
   content: "";
+  display: block;
   position: absolute;
   inset: 0;
   padding: 1px;
   border-radius: inherit;
+  border: 0;
   pointer-events: none;
-  z-index: 3;
+  z-index: 4;
+  background-color: transparent;
   background-image:
-    radial-gradient(42px 34px at 0% 0%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.09) 44%, transparent 72%),
-    radial-gradient(42px 34px at 100% 0%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.09) 44%, transparent 72%),
-    radial-gradient(42px 34px at 0% 100%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.09) 44%, transparent 72%),
-    radial-gradient(42px 34px at 100% 100%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.09) 44%, transparent 72%);
+    radial-gradient(64px 48px at 0% 0%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.18) 40%, rgba(255, 255, 255, 0.05) 72%, transparent 100%),
+    radial-gradient(64px 48px at 100% 0%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.18) 40%, rgba(255, 255, 255, 0.05) 72%, transparent 100%);
+  background-repeat: no-repeat;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
-  transition: opacity 0.2s ease, background-image 0.2s ease;
+  transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-image 0.24s ease;
 }
 
-#accDlg .ap-stat::before {
+/* Proportional Upper-Corner Radius for Compact & Sidebar Boxes */
+#accDlg :is(
+  .seller-nav-identity,
+  .seller-mode-switch,
+  #accountMenu button[data-page].active,
+  #accountMenu button[data-page][aria-current="page"],
+  #accountMenu button.account-nav-admin,
+  .ap-stat,
+  .promotion-package,
+  .ap-listings-summary-pill,
+  .ap-segmented-bar,
+  .account-settings-tabs
+)::before {
   background-image:
-    radial-gradient(34px 28px at 0% 0%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.09) 42%, transparent 70%),
-    radial-gradient(34px 28px at 100% 0%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.09) 42%, transparent 70%),
-    radial-gradient(34px 28px at 0% 100%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.09) 42%, transparent 70%),
-    radial-gradient(34px 28px at 100% 100%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.09) 42%, transparent 70%);
+    radial-gradient(36px 28px at 0% 0%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.16) 40%, rgba(255, 255, 255, 0.04) 72%, transparent 100%),
+    radial-gradient(36px 28px at 100% 0%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.16) 40%, rgba(255, 255, 255, 0.04) 72%, transparent 100%);
 }
 
-#accDlg button.ap-stat:hover::before {
+/* Gold Upper Corners for Active Sidebar Items & Admin Banner */
+#accDlg :is(
+  #accountMenu button[data-page].active,
+  #accountMenu button[data-page][aria-current="page"],
+  #accountMenu button.account-nav-admin
+)::before {
   background-image:
-    radial-gradient(36px 30px at 0% 0%, rgba(229, 185, 111, 0.48) 0%, rgba(229, 185, 111, 0.20) 44%, transparent 72%),
-    radial-gradient(36px 30px at 100% 0%, rgba(229, 185, 111, 0.48) 0%, rgba(229, 185, 111, 0.20) 44%, transparent 72%),
-    radial-gradient(36px 30px at 0% 100%, rgba(229, 185, 111, 0.48) 0%, rgba(229, 185, 111, 0.20) 44%, transparent 72%),
-    radial-gradient(36px 30px at 100% 100%, rgba(229, 185, 111, 0.48) 0%, rgba(229, 185, 111, 0.20) 44%, transparent 72%);
+    radial-gradient(38px 28px at 0% 0%, rgba(229, 185, 111, 0.46) 0%, rgba(229, 185, 111, 0.22) 44%, rgba(229, 185, 111, 0.06) 72%, transparent 100%),
+    radial-gradient(38px 28px at 100% 0%, rgba(229, 185, 111, 0.46) 0%, rgba(229, 185, 111, 0.22) 44%, rgba(229, 185, 111, 0.06) 72%, transparent 100%);
 }
 
-html[data-theme="light"] #accDlg .ap-card::before,
-html[data-theme="light"] #accDlg .account-admin-tools--overview::before,
-html[data-theme="light"] #accDlg .account-saved-vehicle::before,
-html[data-theme="light"] #accDlg .svc.account-booking-row::before,
-html[data-theme="light"] #accDlg .svc.promotion-history-item::before,
-html[data-theme="light"] #accDlg .corner-frame::before {
+#accDlg :is(.account-admin-tools, .account-admin-tools--overview)::before {
   background-image:
-    radial-gradient(42px 34px at 0% 0%, rgba(158, 116, 21, 0.42) 0%, rgba(158, 116, 21, 0.16) 44%, transparent 72%),
-    radial-gradient(42px 34px at 100% 0%, rgba(158, 116, 21, 0.42) 0%, rgba(158, 116, 21, 0.16) 44%, transparent 72%),
-    radial-gradient(42px 34px at 0% 100%, rgba(158, 116, 21, 0.42) 0%, rgba(158, 116, 21, 0.16) 44%, transparent 72%),
-    radial-gradient(42px 34px at 100% 100%, rgba(158, 116, 21, 0.42) 0%, rgba(158, 116, 21, 0.16) 44%, transparent 72%);
+    radial-gradient(64px 48px at 0% 0%, rgba(229, 185, 111, 0.42) 0%, rgba(229, 185, 111, 0.20) 40%, rgba(229, 185, 111, 0.06) 72%, transparent 100%),
+    radial-gradient(64px 48px at 100% 0%, rgba(229, 185, 111, 0.42) 0%, rgba(229, 185, 111, 0.20) 40%, rgba(229, 185, 111, 0.06) 72%, transparent 100%);
 }
 
-html[data-theme="light"] #accDlg .ap-stat::before {
+#accDlg .danger-zone::before {
   background-image:
-    radial-gradient(34px 28px at 0% 0%, rgba(158, 116, 21, 0.42) 0%, rgba(158, 116, 21, 0.16) 42%, transparent 70%),
-    radial-gradient(34px 28px at 100% 0%, rgba(158, 116, 21, 0.42) 0%, rgba(158, 116, 21, 0.16) 42%, transparent 70%),
-    radial-gradient(34px 28px at 0% 100%, rgba(158, 116, 21, 0.42) 0%, rgba(158, 116, 21, 0.16) 42%, transparent 70%),
-    radial-gradient(34px 28px at 100% 100%, rgba(158, 116, 21, 0.42) 0%, rgba(158, 116, 21, 0.16) 42%, transparent 70%);
+    radial-gradient(64px 48px at 0% 0%, rgba(240, 123, 110, 0.42) 0%, rgba(240, 123, 110, 0.18) 44%, transparent 74%),
+    radial-gradient(64px 48px at 100% 0%, rgba(240, 123, 110, 0.42) 0%, rgba(240, 123, 110, 0.18) 44%, transparent 74%);
 }
 
-html[data-theme="light"] #accDlg button.ap-stat:hover::before {
+/* Light Parchment Upper-Corner-Only Borders */
+html[data-theme="light"] #accDlg :is(
+  .ap-card,
+  .account-tools,
+  .settings-section,
+  .seller-listing.ap-listing-card,
+  .account-saved-vehicle,
+  .svc.account-booking-row,
+  .svc.promotion-history-item,
+  .profile-card,
+  .dealer-account-editor,
+  .account-subscription-note,
+  .account-legal-preferences,
+  .ap-tools-bar,
+  .ap-notice,
+  .ap-empty,
+  .account-overview-empty,
+  .account-fast-loading,
+  .corner-frame
+)::before {
   background-image:
-    radial-gradient(36px 30px at 0% 0%, rgba(140, 100, 13, 0.68) 0%, rgba(140, 100, 13, 0.28) 44%, transparent 72%),
-    radial-gradient(36px 30px at 100% 0%, rgba(140, 100, 13, 0.68) 0%, rgba(140, 100, 13, 0.28) 44%, transparent 72%),
-    radial-gradient(36px 30px at 0% 100%, rgba(140, 100, 13, 0.68) 0%, rgba(140, 100, 13, 0.28) 44%, transparent 72%),
-    radial-gradient(36px 30px at 100% 100%, rgba(140, 100, 13, 0.68) 0%, rgba(140, 100, 13, 0.28) 44%, transparent 72%);
+    radial-gradient(64px 48px at 0% 0%, rgba(138, 114, 62, 0.40) 0%, rgba(138, 114, 62, 0.26) 40%, rgba(138, 114, 62, 0.08) 72%, transparent 100%),
+    radial-gradient(64px 48px at 100% 0%, rgba(138, 114, 62, 0.40) 0%, rgba(138, 114, 62, 0.26) 40%, rgba(138, 114, 62, 0.08) 72%, transparent 100%);
 }
 
-/* Account Overview Inner Metric Cells & Task Shortcuts Frosted Parity */
+html[data-theme="light"] #accDlg :is(
+  .seller-nav-identity,
+  .seller-mode-switch,
+  .ap-stat,
+  .promotion-package,
+  .ap-listings-summary-pill,
+  .ap-segmented-bar,
+  .account-settings-tabs
+)::before {
+  background-image:
+    radial-gradient(36px 28px at 0% 0%, rgba(138, 114, 62, 0.40) 0%, rgba(138, 114, 62, 0.24) 40%, rgba(138, 114, 62, 0.06) 72%, transparent 100%),
+    radial-gradient(36px 28px at 100% 0%, rgba(138, 114, 62, 0.40) 0%, rgba(138, 114, 62, 0.24) 40%, rgba(138, 114, 62, 0.06) 72%, transparent 100%);
+}
+
+html[data-theme="light"] #accDlg :is(
+  #accountMenu button[data-page].active,
+  #accountMenu button[data-page][aria-current="page"],
+  #accountMenu button.account-nav-admin
+)::before {
+  background-image:
+    radial-gradient(38px 28px at 0% 0%, rgba(158, 116, 21, 0.62) 0%, rgba(158, 116, 21, 0.30) 44%, rgba(158, 116, 21, 0.08) 72%, transparent 100%),
+    radial-gradient(38px 28px at 100% 0%, rgba(158, 116, 21, 0.62) 0%, rgba(158, 116, 21, 0.30) 44%, rgba(158, 116, 21, 0.08) 72%, transparent 100%);
+}
+
+html[data-theme="light"] #accDlg :is(.account-admin-tools, .account-admin-tools--overview)::before {
+  background-image:
+    radial-gradient(64px 48px at 0% 0%, rgba(158, 116, 21, 0.56) 0%, rgba(158, 116, 21, 0.28) 40%, rgba(158, 116, 21, 0.08) 72%, transparent 100%),
+    radial-gradient(64px 48px at 100% 0%, rgba(158, 116, 21, 0.56) 0%, rgba(158, 116, 21, 0.28) 40%, rgba(158, 116, 21, 0.08) 72%, transparent 100%);
+}
+
+/* Home-Screen Smoked-Glass Card Hover (TranslateY + Whisper Tint + Gold Upper Corners) */
+@media (hover: hover) and (pointer: fine) {
+  #accDlg :is(
+    .ap-card,
+    .ap-stat,
+    button.ap-stat,
+    .account-admin-tools,
+    .account-admin-tools--overview,
+    .seller-listing.ap-listing-card,
+    .account-saved-vehicle,
+    .svc.account-booking-row,
+    .svc.promotion-history-item,
+    .promotion-package,
+    .ap-listings-summary-pill
+  ):is(:hover, :focus-visible) {
+    transform: translateY(-2px) !important;
+    background-color: rgba(255, 255, 255, 0.03) !important;
+  }
+
+  #accDlg :is(
+    .ap-card,
+    .ap-stat,
+    button.ap-stat,
+    .account-admin-tools,
+    .account-admin-tools--overview,
+    .seller-listing.ap-listing-card,
+    .account-saved-vehicle,
+    .svc.account-booking-row,
+    .svc.promotion-history-item,
+    .promotion-package,
+    .ap-listings-summary-pill
+  ):is(:hover, :focus-visible)::before {
+    background-image:
+      radial-gradient(64px 48px at 0% 0%, rgba(229, 185, 111, 0.42) 0%, rgba(229, 185, 111, 0.22) 40%, rgba(229, 185, 111, 0.06) 72%, transparent 100%),
+      radial-gradient(64px 48px at 100% 0%, rgba(229, 185, 111, 0.42) 0%, rgba(229, 185, 111, 0.22) 40%, rgba(229, 185, 111, 0.06) 72%, transparent 100%);
+  }
+
+  #accDlg :is(.ap-stat, button.ap-stat, .promotion-package, .ap-listings-summary-pill):is(:hover, :focus-visible)::before {
+    background-image:
+      radial-gradient(38px 30px at 0% 0%, rgba(229, 185, 111, 0.46) 0%, rgba(229, 185, 111, 0.24) 40%, rgba(229, 185, 111, 0.06) 72%, transparent 100%),
+      radial-gradient(38px 30px at 100% 0%, rgba(229, 185, 111, 0.46) 0%, rgba(229, 185, 111, 0.24) 40%, rgba(229, 185, 111, 0.06) 72%, transparent 100%);
+  }
+
+  html[data-theme="light"] #accDlg :is(
+    .ap-card,
+    .ap-stat,
+    button.ap-stat,
+    .account-admin-tools,
+    .account-admin-tools--overview,
+    .seller-listing.ap-listing-card,
+    .account-saved-vehicle,
+    .svc.account-booking-row,
+    .svc.promotion-history-item,
+    .promotion-package,
+    .ap-listings-summary-pill
+  ):is(:hover, :focus-visible) {
+    background-color: rgba(255, 252, 246, 0.56) !important;
+  }
+
+  html[data-theme="light"] #accDlg :is(
+    .ap-card,
+    .ap-stat,
+    button.ap-stat,
+    .account-admin-tools,
+    .account-admin-tools--overview,
+    .seller-listing.ap-listing-card,
+    .account-saved-vehicle,
+    .svc.account-booking-row,
+    .svc.promotion-history-item,
+    .promotion-package,
+    .ap-listings-summary-pill
+  ):is(:hover, :focus-visible)::before {
+    background-image:
+      radial-gradient(64px 48px at 0% 0%, rgba(158, 116, 21, 0.62) 0%, rgba(158, 116, 21, 0.34) 40%, rgba(158, 116, 21, 0.10) 72%, transparent 100%),
+      radial-gradient(64px 48px at 100% 0%, rgba(158, 116, 21, 0.62) 0%, rgba(158, 116, 21, 0.34) 40%, rgba(158, 116, 21, 0.10) 72%, transparent 100%);
+  }
+
+  html[data-theme="light"] #accDlg :is(.ap-stat, button.ap-stat, .promotion-package, .ap-listings-summary-pill):is(:hover, :focus-visible)::before {
+    background-image:
+      radial-gradient(38px 30px at 0% 0%, rgba(158, 116, 21, 0.64) 0%, rgba(158, 116, 21, 0.34) 40%, rgba(158, 116, 21, 0.10) 72%, transparent 100%),
+      radial-gradient(38px 30px at 100% 0%, rgba(158, 116, 21, 0.64) 0%, rgba(158, 116, 21, 0.34) 40%, rgba(158, 116, 21, 0.10) 72%, transparent 100%);
+  }
+}
+
+/* Account Overview Progress Bar, Clean Metric Columns & Task Shortcuts */
+#accDlg .ap-progress-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 0 0 18px;
+}
+
+#accDlg .ap-progress-track i {
+  border-radius: 999px;
+  background: #E5B96F;
+}
+
+html[data-theme="light"] #accDlg .ap-progress-track {
+  background: rgba(112, 90, 44, 0.14);
+}
+
+html[data-theme="light"] #accDlg .ap-progress-track i {
+  background: #cfa446;
+}
+
 #accDlg .ap-metric-row-3 {
-  gap: 10px;
+  gap: 14px;
 }
 
 #accDlg .ap-metric-row-3 > div {
   border: 0;
-  border-radius: 12px;
-  padding: 10px 12px;
-  background: rgba(255, 255, 255, 0.015);
-  transition: background-color 0.18s ease;
+  border-radius: 10px;
+  padding: 4px 0;
+  background: transparent;
 }
 
-#accDlg .ap-metric-row-3 > div:hover {
-  background: rgba(255, 255, 255, 0.045);
+#accDlg .ap-metric-row-3 strong {
+  color: #E5B96F;
 }
 
-html[data-theme="light"] #accDlg .ap-metric-row-3 > div {
-  background: rgba(158, 116, 21, 0.04);
-}
-
-html[data-theme="light"] #accDlg .ap-metric-row-3 > div:hover {
-  background: rgba(158, 116, 21, 0.09);
+html[data-theme="light"] #accDlg .ap-metric-row-3 strong {
+  color: #8c640d;
 }
 
 #accDlg .ap-task-row {
   border: 0 !important;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.03);
-  transition: background-color 0.18s ease;
+  background: rgba(255, 255, 255, 0.025);
+  transition: background-color 0.2s ease;
 }
 
 #accDlg .ap-task-row:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.055);
 }
 
 html[data-theme="light"] #accDlg .ap-task-row {
-  background: rgba(158, 116, 21, 0.055);
+  background: rgba(255, 255, 255, 0.40);
 }
 
 html[data-theme="light"] #accDlg .ap-task-row:hover {
-  background: rgba(158, 116, 21, 0.105);
+  background: rgba(255, 255, 255, 0.64);
 }
 
 #accDlg .ap-task-count {
   background: rgba(229, 185, 111, 0.14);
   color: #E5B96F;
-  border: 1px solid rgba(229, 185, 111, 0.28);
+  border: 1px solid rgba(229, 185, 111, 0.26);
 }
 
 html[data-theme="light"] #accDlg .ap-task-count {
@@ -2627,8 +3117,10 @@ html[data-theme="light"] #accDlg .ap-task-count {
 
 #accDlg .ap-task-row .ap-btn-ghost {
   border-radius: 10px !important;
-  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
   background: rgba(255, 255, 255, 0.04) !important;
+  min-height: 34px !important;
+  padding: 6px 14px !important;
 }
 
 #accDlg .ap-task-row .ap-btn-ghost:hover {
@@ -2657,48 +3149,11 @@ html[data-theme="light"] #accDlg .ap-task-row .ap-btn-ghost:hover {
 }
 
 #accDlg .seller-listing.ap-listing-card.corner-frame {
-  position: relative;
   display: flex;
   flex-direction: column;
   gap: 14px;
   padding: 16px;
   margin-bottom: 0;
-  border: 0 !important;
-  border-radius: 16px;
-  background: rgba(18, 18, 21, 0.75);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  transition: transform 0.2s var(--ap-ease), background-color 0.2s ease;
-}
-
-#accDlg .seller-listing.ap-listing-card.corner-frame:hover {
-  transform: translateY(-4px) !important;
-  background: rgba(24, 24, 29, 0.84);
-}
-
-#accDlg .seller-listing.ap-listing-card.corner-frame:hover::before {
-  background-image:
-    radial-gradient(54px 54px at 0% 0%, rgba(229, 185, 111, 0.62) 0%, rgba(229, 185, 111, 0.25) 48%, transparent 80%),
-    radial-gradient(54px 54px at 100% 0%, rgba(229, 185, 111, 0.62) 0%, rgba(229, 185, 111, 0.25) 48%, transparent 80%),
-    radial-gradient(54px 54px at 0% 100%, rgba(229, 185, 111, 0.62) 0%, rgba(229, 185, 111, 0.25) 48%, transparent 80%),
-    radial-gradient(54px 54px at 100% 100%, rgba(229, 185, 111, 0.62) 0%, rgba(229, 185, 111, 0.25) 48%, transparent 80%);
-}
-
-html[data-theme="light"] #accDlg .seller-listing.ap-listing-card.corner-frame {
-  background: rgba(253, 250, 243, 0.82);
-  box-shadow: 0 8px 24px rgba(36, 28, 14, 0.06);
-}
-
-html[data-theme="light"] #accDlg .seller-listing.ap-listing-card.corner-frame:hover {
-  background: rgba(255, 255, 255, 0.94);
-}
-
-html[data-theme="light"] #accDlg .seller-listing.ap-listing-card.corner-frame:hover::before {
-  background-image:
-    radial-gradient(54px 54px at 0% 0%, rgba(140, 100, 13, 0.72) 0%, rgba(140, 100, 13, 0.30) 48%, transparent 80%),
-    radial-gradient(54px 54px at 100% 0%, rgba(140, 100, 13, 0.72) 0%, rgba(140, 100, 13, 0.30) 48%, transparent 80%),
-    radial-gradient(54px 54px at 0% 100%, rgba(140, 100, 13, 0.72) 0%, rgba(140, 100, 13, 0.30) 48%, transparent 80%),
-    radial-gradient(54px 54px at 100% 100%, rgba(140, 100, 13, 0.72) 0%, rgba(140, 100, 13, 0.30) 48%, transparent 80%);
 }
 
 #accDlg .seller-listing.ap-listing-card.corner-frame .ap-listing-thumb {
@@ -2793,7 +3248,7 @@ html[data-theme="light"] #accDlg .ap-status.approved {
   gap: 4px;
   margin-top: auto;
   padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 html[data-theme="light"] #accDlg .seller-listing.ap-listing-card.corner-frame .seller-listing-actions {
@@ -2859,7 +3314,7 @@ html[data-theme="light"] #accDlg .ap-btn.ap-listing-action:hover {
   }
 }
 
-/* Compact Champagne-Gold Listings Summary Row (Smoked Frosted-Glass + Corner-Only Border) */
+/* Compact Champagne-Gold Listings Summary Row (Home-Screen Glass + Upper-Corner-Only Border) */
 #accDlg .ap-listings-summary-row {
   display: flex;
   flex-wrap: wrap;
@@ -2869,37 +3324,11 @@ html[data-theme="light"] #accDlg .ap-btn.ap-listing-action:hover {
 }
 
 #accDlg .ap-listings-summary-pill {
-  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 9px;
   padding: 9px 15px;
-  border-radius: 12px;
-  border: 0 !important;
-  background: rgba(18, 18, 21, 0.75) !important;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
   overflow: visible;
-}
-
-#accDlg .ap-listings-summary-pill::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 12px;
-  padding: 1px;
-  pointer-events: none;
-  z-index: 2;
-  background:
-    radial-gradient(28px 20px at 0% 0%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.14) 48%, transparent 100%),
-    radial-gradient(28px 20px at 100% 0%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.14) 48%, transparent 100%),
-    radial-gradient(28px 20px at 0% 100%, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.12) 48%, transparent 100%),
-    radial-gradient(28px 20px at 100% 100%, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.12) 48%, transparent 100%);
-  background-repeat: no-repeat;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
 }
 
 #accDlg .ap-listings-summary-dot {
@@ -2924,19 +3353,6 @@ html[data-theme="light"] #accDlg .ap-btn.ap-listing-action:hover {
   color: #E5B96F;
 }
 
-html[data-theme="light"] #accDlg .ap-listings-summary-pill {
-  background: rgba(253, 250, 243, 0.82) !important;
-  border: 0 !important;
-}
-
-html[data-theme="light"] #accDlg .ap-listings-summary-pill::before {
-  background:
-    radial-gradient(28px 20px at 0% 0%, rgba(138, 114, 62, 0.40) 0%, rgba(138, 114, 62, 0.22) 48%, transparent 100%),
-    radial-gradient(28px 20px at 100% 0%, rgba(138, 114, 62, 0.40) 0%, rgba(138, 114, 62, 0.22) 48%, transparent 100%),
-    radial-gradient(28px 20px at 0% 100%, rgba(138, 114, 62, 0.34) 0%, rgba(138, 114, 62, 0.18) 48%, transparent 100%),
-    radial-gradient(28px 20px at 100% 100%, rgba(138, 114, 62, 0.34) 0%, rgba(138, 114, 62, 0.18) 48%, transparent 100%);
-}
-
 html[data-theme="light"] #accDlg .ap-listings-summary-dot {
   background: #cfa446;
 }
@@ -2947,4 +3363,23 @@ html[data-theme="light"] #accDlg .ap-listings-summary-label {
 
 html[data-theme="light"] #accDlg .ap-listings-summary-pill strong {
   color: #8c640d;
+}
+
+/* Floating Modals, Drawers, Global Search Results & Toasts Retain Deep Translucent Blur */
+#accDlg .account-global-results,
+#sellerEditListingDialog,
+#accActionDlg.acc-action-dialog,
+.acc-toast {
+  background: rgba(14, 16, 22, 0.90) !important;
+  backdrop-filter: blur(22px) saturate(130%);
+  -webkit-backdrop-filter: blur(22px) saturate(130%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+html[data-theme="light"] #accDlg .account-global-results,
+html[data-theme="light"] #sellerEditListingDialog,
+html[data-theme="light"] #accActionDlg.acc-action-dialog,
+html[data-theme="light"] .acc-toast {
+  background: rgba(253, 250, 243, 0.94) !important;
+  border-color: rgba(112, 90, 44, 0.24);
 }

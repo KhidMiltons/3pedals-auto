@@ -507,7 +507,7 @@
             stripGarageCheckMarker(x.description)
           )}</textarea></div>
           <div class="full" style="margin-top:6px">
-            <label for="dlGarageChecked" style="display:flex;align-items:center;gap:9px;padding:10px 12px;border:1px solid var(--ad-line);border-radius:10px;background:var(--ad-surface-2);cursor:pointer;text-transform:none;letter-spacing:0;font-size:13px;font-weight:600;color:var(--ad-ink)">
+            <label for="dlGarageChecked" style="display:flex;align-items:center;gap:9px;padding:10px 12px;border:1px solid var(--ad-line);border-radius:10px;background:transparent;cursor:pointer;text-transform:none;letter-spacing:0;font-size:13px;font-weight:600;color:var(--ad-ink)">
               <input id="dlGarageChecked" type="checkbox" ${isGarageChecked(x) ? "checked" : ""} style="width:16px;height:16px;margin:0;accent-color:#44b96e;flex:0 0 auto">
               <span>Verified 3 Pedals Garage Pre-Purchase Inspection (displays &ldquo;Checked&rdquo; badge)</span>
             </label>

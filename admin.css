@@ -81,12 +81,20 @@ html[data-theme="light"] {
   box-sizing: border-box;
 }
 
-html,
-body {
+html {
   margin: 0;
   padding: 0;
   min-height: 100%;
-  background: var(--ad-bg);
+  background: transparent !important;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
   color: var(--ad-ink);
   font-family: var(--ad-font-sans);
   font-size: 14px;
@@ -94,6 +102,44 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-variant-numeric: tabular-nums;
+}
+
+body::before {
+  content: "";
+  display: block;
+  position: fixed;
+  inset: -10px;
+  z-index: -2;
+  pointer-events: none;
+  background: url("/public/assets/hero-backdrop-mobile.webp") center center / cover no-repeat;
+  filter: blur(4px);
+  transform: scale(1.025);
+}
+
+body::after {
+  content: "";
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: rgba(8, 9, 11, 0.44);
+}
+
+html[data-theme="light"] body::before {
+  filter: blur(3px);
+  transform: scale(1.02);
+}
+
+html[data-theme="light"] body::after {
+  background: rgba(246, 241, 230, 0.80);
+}
+
+@media (max-width: 760px) {
+  body::before {
+    filter: none;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -149,9 +195,7 @@ main.admin-viewport > section[tabindex="-1"]:focus-visible {
   display: grid;
   place-items: center;
   padding: 24px;
-  background:
-    radial-gradient(ellipse at 18% 0%, var(--ad-gold-soft), transparent 46%),
-    var(--ad-bg);
+  background: transparent !important;
 }
 
 .admin-login-card {
@@ -405,7 +449,7 @@ main.admin-viewport > section[tabindex="-1"]:focus-visible {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  background: var(--ad-bg);
+  background: transparent !important;
 }
 
 .admin-topbar {
@@ -2143,7 +2187,52 @@ dialog.admin-dialog::backdrop {
   }
 }
 
-/* ===== 11. Smoked Frosted-Glass & Corner-Frame Upgrade (Dark & Light Parity) ===== */
+/* ===== 11. Home-Screen Transparent Glass & Upper-Corner-Only Borders (Dark & Light Parity) ===== */
+
+/* Translucent Sidebar & Sticky Topbar over Blurred Coupe Backdrop */
+.admin-sidebar {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(12, 14, 18, 0.16) 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  outline: none !important;
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+}
+
+.admin-sidebar:focus,
+.admin-sidebar:focus-visible,
+.admin-main:focus,
+.admin-main:focus-visible {
+  outline: none !important;
+}
+
+html[data-theme="light"] .admin-sidebar {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(248, 244, 235, 0.24) 100%);
+  border-right-color: rgba(112, 90, 44, 0.14);
+}
+
+@media (max-width: 960px) {
+  .admin-sidebar {
+    background: rgba(12, 14, 18, 0.56);
+    backdrop-filter: blur(24px) saturate(145%);
+    -webkit-backdrop-filter: blur(24px) saturate(145%);
+  }
+  html[data-theme="light"] .admin-sidebar {
+    background: rgba(248, 244, 235, 0.72);
+  }
+}
+
+.admin-topbar {
+  background: rgba(10, 12, 16, 0.46);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+html[data-theme="light"] .admin-topbar {
+  background: rgba(248, 244, 235, 0.78);
+  border-bottom-color: rgba(112, 90, 44, 0.16);
+}
+
 .admin-add-vehicle-btn {
   display: inline-flex;
   align-items: center;
@@ -2178,18 +2267,63 @@ html[data-theme="light"] .admin-add-vehicle-btn:hover {
   background: #dbb45c;
 }
 
-/* Frosted Filter Bar */
+/* Frosted Inputs & Ghost Buttons over Transparent Backdrop */
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+select option {
+  background: #151921;
+  color: #f3efe6;
+}
+
+html[data-theme="light"] input:not([type="checkbox"]):not([type="radio"]),
+html[data-theme="light"] select,
+html[data-theme="light"] textarea {
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(112, 90, 44, 0.24);
+  color: #181612;
+}
+
+html[data-theme="light"] select option {
+  background: #ffffff;
+  color: #181612;
+}
+
+button.ghost,
+a.ghost {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+button.ghost:hover,
+a.ghost:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(229, 185, 111, 0.42);
+}
+
+html[data-theme="light"] button.ghost,
+html[data-theme="light"] a.ghost {
+  background: rgba(255, 255, 255, 0.68);
+  border-color: rgba(112, 90, 44, 0.24);
+}
+
+html[data-theme="light"] button.ghost:hover,
+html[data-theme="light"] a.ghost:hover {
+  background: rgba(255, 255, 255, 0.90);
+  border-color: rgba(140, 100, 13, 0.45);
+}
+
+/* Listings Filter Grid */
 #listingsPanel .admin-listing-tools {
   display: grid;
   grid-template-columns: minmax(200px, 1.35fr) repeat(3, minmax(0, 1fr)) auto;
   gap: 10px;
   align-items: center;
   padding: 14px;
-  border-radius: 16px;
-  background: rgba(18, 18, 21, 0.56);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 #listingsPanel .admin-listing-tools input[type="search"],
@@ -2199,15 +2333,7 @@ html[data-theme="light"] .admin-add-vehicle-btn:hover {
   width: 100%;
   min-height: 40px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  color: #e5e7eb;
   font-size: 13.5px;
-}
-
-#listingsPanel .admin-listing-tools select option {
-  background: #151921;
-  color: #f3efe6;
 }
 
 #listingsPanel .admin-listing-tools .tools-count {
@@ -2216,133 +2342,396 @@ html[data-theme="light"] .admin-add-vehicle-btn:hover {
   justify-self: end;
 }
 
-html[data-theme="light"] #listingsPanel .admin-listing-tools {
-  background: rgba(253, 250, 243, 0.72);
-  border-color: rgba(112, 90, 44, 0.16);
-}
-
-html[data-theme="light"] #listingsPanel .admin-listing-tools input[type="search"],
-html[data-theme="light"] #listingsPanel .admin-listing-tools select {
-  background: rgba(255, 255, 255, 0.78);
-  border-color: rgba(112, 90, 44, 0.22);
-  color: #181612;
-}
-
-html[data-theme="light"] #listingsPanel .admin-listing-tools select option {
-  background: #ffffff;
-  color: #181612;
-}
-
-/* Smoked Frosted-Glass Corner-Frame across Admin Cards */
-.overview-card,
-.stat,
-.editor,
-.contact-form,
-.request-inbox-item,
-.article-item,
-.project-item {
+/* Unified Home-Screen Card & Sidebar Box Reset: Zero Black Fill, Zero 4-Sided/Bottom Borders */
+:is(
+  .admin-login-card,
+  .admin-identity-box,
+  .admin-nav-btn.active,
+  .overview-card,
+  .stat,
+  .editor,
+  .contact-form,
+  .listing,
+  .request-inbox-item,
+  .article-item,
+  .project-item,
+  .admin-empty-state,
+  .empty,
+  .notice,
+  .segmented-bar,
+  .admin-listing-tools,
+  .booking-workspace-tools,
+  .listings-summary-pill,
+  .admin-table-wrap,
+  .article-photo-choice,
+  .chauffeur-driver-metrics > div,
+  .chauffeur-schedule-metrics > div,
+  .funnel-step,
+  .corner-frame
+) {
   position: relative;
   border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.24s ease, opacity 0.22s ease;
+}
+
+:is(
+  .admin-login-card,
+  .overview-card,
+  .editor,
+  .contact-form,
+  .listing,
+  .request-inbox-item,
+  .admin-table-wrap
+) {
+  border-radius: 20px;
+}
+
+:is(
+  .stat,
+  .article-item,
+  .project-item,
+  .admin-empty-state,
+  .empty,
+  .admin-listing-tools,
+  .booking-workspace-tools,
+  .funnel-step,
+  .chauffeur-driver-metrics > div,
+  .chauffeur-schedule-metrics > div
+) {
   border-radius: 16px;
-  background: rgba(18, 18, 21, 0.75);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
 }
 
-.overview-stats .stat {
-  transition: transform 0.2s var(--ad-ease), background-color 0.2s ease;
+:is(
+  .admin-identity-box,
+  .admin-nav-btn.active,
+  .segmented-bar,
+  .listings-summary-pill,
+  .notice,
+  .article-photo-choice
+) {
+  border-radius: 12px;
 }
 
-.overview-stats .stat:hover {
-  transform: translateY(-2px);
-  background: rgba(24, 24, 29, 0.84);
+.admin-identity-box {
+  background-color: rgba(255, 255, 255, 0.025) !important;
 }
 
-html[data-theme="light"] .overview-card,
-html[data-theme="light"] .stat,
-html[data-theme="light"] .editor,
-html[data-theme="light"] .contact-form,
-html[data-theme="light"] .request-inbox-item,
-html[data-theme="light"] .article-item,
-html[data-theme="light"] .project-item {
-  background: rgba(253, 250, 243, 0.78);
+html[data-theme="light"] .admin-identity-box {
+  background-color: rgba(255, 255, 255, 0.36) !important;
 }
 
-html[data-theme="light"] .overview-stats .stat:hover {
-  background: rgba(255, 255, 255, 0.92);
+.admin-sidebar-brand,
+.admin-sidebar-footer {
+  border-color: rgba(255, 255, 255, 0.08);
 }
 
-.overview-card::before,
-.stat::before,
-.editor::before,
-.contact-form::before,
-.request-inbox-item::before,
-.article-item::before,
-.project-item::before,
-.corner-frame::before {
+html[data-theme="light"] .admin-sidebar-brand,
+html[data-theme="light"] .admin-sidebar-footer {
+  border-color: rgba(112, 90, 44, 0.14);
+}
+
+.admin-sidebar-footer button.ghost {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+
+.admin-sidebar-footer button.ghost:hover {
+  background: rgba(255, 255, 255, 0.065);
+  border-color: rgba(229, 185, 111, 0.38);
+}
+
+html[data-theme="light"] .admin-sidebar-footer button.ghost {
+  background: rgba(255, 255, 255, 0.44);
+  border-color: rgba(112, 90, 44, 0.15);
+}
+
+html[data-theme="light"] .admin-sidebar-footer button.ghost:hover {
+  background: rgba(255, 255, 255, 0.74);
+  border-color: rgba(140, 100, 13, 0.40);
+}
+
+.admin-nav-btn:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.045);
+}
+
+html[data-theme="light"] .admin-nav-btn:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.admin-nav-btn.active {
+  background-color: rgba(255, 255, 255, 0.04) !important;
+}
+
+html[data-theme="light"] .admin-nav-btn.active {
+  background-color: rgba(255, 255, 255, 0.44) !important;
+}
+
+/* Whisper Semantic Tints for Notices */
+.notice.ok {
+  background-color: rgba(70, 196, 127, 0.06) !important;
+}
+
+.notice.err {
+  background-color: rgba(240, 123, 110, 0.06) !important;
+}
+
+/* Exact Home-Screen Upper-Corner-Only Hairline Borders (0% 0% and 100% 0% — NO bottom corners) */
+:is(
+  .admin-login-card,
+  .admin-identity-box,
+  .admin-nav-btn.active,
+  .overview-card,
+  .stat,
+  .editor,
+  .contact-form,
+  .listing,
+  .request-inbox-item,
+  .article-item,
+  .project-item,
+  .admin-empty-state,
+  .empty,
+  .notice,
+  .segmented-bar,
+  .admin-listing-tools,
+  .booking-workspace-tools,
+  .listings-summary-pill,
+  .admin-table-wrap,
+  .article-photo-choice,
+  .chauffeur-driver-metrics > div,
+  .chauffeur-schedule-metrics > div,
+  .funnel-step,
+  .corner-frame
+)::before {
   content: "";
+  display: block;
   position: absolute;
   inset: 0;
   padding: 1px;
   border-radius: inherit;
+  border: 0;
   pointer-events: none;
-  z-index: 3;
+  z-index: 4;
+  background-color: transparent;
   background-image:
-    radial-gradient(42px 34px at 0% 0%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.09) 44%, transparent 72%),
-    radial-gradient(42px 34px at 100% 0%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.09) 44%, transparent 72%),
-    radial-gradient(42px 34px at 0% 100%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.09) 44%, transparent 72%),
-    radial-gradient(42px 34px at 100% 100%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.09) 44%, transparent 72%);
+    radial-gradient(64px 48px at 0% 0%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.18) 40%, rgba(255, 255, 255, 0.05) 72%, transparent 100%),
+    radial-gradient(64px 48px at 100% 0%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.18) 40%, rgba(255, 255, 255, 0.05) 72%, transparent 100%);
+  background-repeat: no-repeat;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
-  transition: opacity 0.2s ease, background-image 0.2s ease;
+  transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-image 0.24s ease;
 }
 
-.stat::before {
+/* Proportional Upper-Corner Radius for Compact & Sidebar Boxes */
+:is(
+  .admin-identity-box,
+  .admin-nav-btn.active,
+  .stat,
+  .segmented-bar,
+  .listings-summary-pill,
+  .article-photo-choice,
+  .chauffeur-driver-metrics > div,
+  .chauffeur-schedule-metrics > div,
+  .funnel-step
+)::before {
   background-image:
-    radial-gradient(34px 28px at 0% 0%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.09) 42%, transparent 70%),
-    radial-gradient(34px 28px at 100% 0%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.09) 42%, transparent 70%),
-    radial-gradient(34px 28px at 0% 100%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.09) 42%, transparent 70%),
-    radial-gradient(34px 28px at 100% 100%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.09) 42%, transparent 70%);
+    radial-gradient(36px 28px at 0% 0%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.16) 40%, rgba(255, 255, 255, 0.04) 72%, transparent 100%),
+    radial-gradient(36px 28px at 100% 0%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.16) 40%, rgba(255, 255, 255, 0.04) 72%, transparent 100%);
 }
 
-.overview-stats .stat:hover::before {
+.admin-nav-btn.active::before {
   background-image:
-    radial-gradient(36px 30px at 0% 0%, rgba(229, 185, 111, 0.48) 0%, rgba(229, 185, 111, 0.20) 44%, transparent 72%),
-    radial-gradient(36px 30px at 100% 0%, rgba(229, 185, 111, 0.48) 0%, rgba(229, 185, 111, 0.20) 44%, transparent 72%),
-    radial-gradient(36px 30px at 0% 100%, rgba(229, 185, 111, 0.48) 0%, rgba(229, 185, 111, 0.20) 44%, transparent 72%),
-    radial-gradient(36px 30px at 100% 100%, rgba(229, 185, 111, 0.48) 0%, rgba(229, 185, 111, 0.20) 44%, transparent 72%);
+    radial-gradient(38px 28px at 0% 0%, rgba(229, 185, 111, 0.46) 0%, rgba(229, 185, 111, 0.22) 44%, rgba(229, 185, 111, 0.06) 72%, transparent 100%),
+    radial-gradient(38px 28px at 100% 0%, rgba(229, 185, 111, 0.46) 0%, rgba(229, 185, 111, 0.22) 44%, rgba(229, 185, 111, 0.06) 72%, transparent 100%);
 }
 
-html[data-theme="light"] .overview-card::before,
-html[data-theme="light"] .editor::before,
-html[data-theme="light"] .contact-form::before,
-html[data-theme="light"] .request-inbox-item::before,
-html[data-theme="light"] .article-item::before,
-html[data-theme="light"] .project-item::before,
-html[data-theme="light"] .corner-frame::before {
+.notice.ok::before {
   background-image:
-    radial-gradient(42px 34px at 0% 0%, rgba(158, 116, 21, 0.42) 0%, rgba(158, 116, 21, 0.16) 44%, transparent 72%),
-    radial-gradient(42px 34px at 100% 0%, rgba(158, 116, 21, 0.42) 0%, rgba(158, 116, 21, 0.16) 44%, transparent 72%),
-    radial-gradient(42px 34px at 0% 100%, rgba(158, 116, 21, 0.42) 0%, rgba(158, 116, 21, 0.16) 44%, transparent 72%),
-    radial-gradient(42px 34px at 100% 100%, rgba(158, 116, 21, 0.42) 0%, rgba(158, 116, 21, 0.16) 44%, transparent 72%);
+    radial-gradient(64px 48px at 0% 0%, rgba(70, 196, 127, 0.46) 0%, rgba(70, 196, 127, 0.20) 44%, transparent 74%),
+    radial-gradient(64px 48px at 100% 0%, rgba(70, 196, 127, 0.46) 0%, rgba(70, 196, 127, 0.20) 44%, transparent 74%);
 }
 
-html[data-theme="light"] .stat::before {
+.notice.err::before {
   background-image:
-    radial-gradient(34px 28px at 0% 0%, rgba(158, 116, 21, 0.42) 0%, rgba(158, 116, 21, 0.16) 42%, transparent 70%),
-    radial-gradient(34px 28px at 100% 0%, rgba(158, 116, 21, 0.42) 0%, rgba(158, 116, 21, 0.16) 42%, transparent 70%),
-    radial-gradient(34px 28px at 0% 100%, rgba(158, 116, 21, 0.42) 0%, rgba(158, 116, 21, 0.16) 42%, transparent 70%),
-    radial-gradient(34px 28px at 100% 100%, rgba(158, 116, 21, 0.42) 0%, rgba(158, 116, 21, 0.16) 42%, transparent 70%);
+    radial-gradient(64px 48px at 0% 0%, rgba(240, 123, 110, 0.48) 0%, rgba(240, 123, 110, 0.22) 44%, transparent 74%),
+    radial-gradient(64px 48px at 100% 0%, rgba(240, 123, 110, 0.48) 0%, rgba(240, 123, 110, 0.22) 44%, transparent 74%);
 }
 
-html[data-theme="light"] .overview-stats .stat:hover::before {
+/* Light Parchment Upper-Corner-Only Borders */
+html[data-theme="light"] :is(
+  .admin-login-card,
+  .overview-card,
+  .editor,
+  .contact-form,
+  .listing,
+  .request-inbox-item,
+  .article-item,
+  .project-item,
+  .admin-empty-state,
+  .empty,
+  .notice,
+  .admin-listing-tools,
+  .booking-workspace-tools,
+  .admin-table-wrap,
+  .corner-frame
+)::before {
   background-image:
-    radial-gradient(36px 30px at 0% 0%, rgba(140, 100, 13, 0.68) 0%, rgba(140, 100, 13, 0.28) 44%, transparent 72%),
-    radial-gradient(36px 30px at 100% 0%, rgba(140, 100, 13, 0.68) 0%, rgba(140, 100, 13, 0.28) 44%, transparent 72%),
-    radial-gradient(36px 30px at 0% 100%, rgba(140, 100, 13, 0.68) 0%, rgba(140, 100, 13, 0.28) 44%, transparent 72%),
-    radial-gradient(36px 30px at 100% 100%, rgba(140, 100, 13, 0.68) 0%, rgba(140, 100, 13, 0.28) 44%, transparent 72%);
+    radial-gradient(64px 48px at 0% 0%, rgba(138, 114, 62, 0.40) 0%, rgba(138, 114, 62, 0.26) 40%, rgba(138, 114, 62, 0.08) 72%, transparent 100%),
+    radial-gradient(64px 48px at 100% 0%, rgba(138, 114, 62, 0.40) 0%, rgba(138, 114, 62, 0.26) 40%, rgba(138, 114, 62, 0.08) 72%, transparent 100%);
+}
+
+html[data-theme="light"] :is(
+  .admin-identity-box,
+  .stat,
+  .segmented-bar,
+  .listings-summary-pill,
+  .article-photo-choice,
+  .chauffeur-driver-metrics > div,
+  .chauffeur-schedule-metrics > div,
+  .funnel-step
+)::before {
+  background-image:
+    radial-gradient(36px 28px at 0% 0%, rgba(138, 114, 62, 0.40) 0%, rgba(138, 114, 62, 0.24) 40%, rgba(138, 114, 62, 0.06) 72%, transparent 100%),
+    radial-gradient(36px 28px at 100% 0%, rgba(138, 114, 62, 0.40) 0%, rgba(138, 114, 62, 0.24) 40%, rgba(138, 114, 62, 0.06) 72%, transparent 100%);
+}
+
+html[data-theme="light"] .admin-nav-btn.active::before {
+  background-image:
+    radial-gradient(38px 28px at 0% 0%, rgba(158, 116, 21, 0.62) 0%, rgba(158, 116, 21, 0.30) 44%, rgba(158, 116, 21, 0.08) 72%, transparent 100%),
+    radial-gradient(38px 28px at 100% 0%, rgba(158, 116, 21, 0.62) 0%, rgba(158, 116, 21, 0.30) 44%, rgba(158, 116, 21, 0.08) 72%, transparent 100%);
+}
+
+/* Home-Screen Smoked-Glass Card Hover (TranslateY + Whisper Tint + Gold Upper Corners) */
+@media (hover: hover) and (pointer: fine) {
+  :is(
+    .stat,
+    .overview-card,
+    .listing,
+    .request-inbox-item,
+    .article-item,
+    .project-item,
+    .listings-summary-pill,
+    .funnel-step,
+    .chauffeur-driver-metrics > div,
+    .chauffeur-schedule-metrics > div,
+    .article-photo-choice
+  ):is(:hover, :focus-visible) {
+    transform: translateY(-2px);
+    background-color: rgba(255, 255, 255, 0.03) !important;
+  }
+
+  :is(
+    .overview-card,
+    .listing,
+    .request-inbox-item,
+    .article-item,
+    .project-item
+  ):is(:hover, :focus-visible)::before {
+    background-image:
+      radial-gradient(64px 48px at 0% 0%, rgba(229, 185, 111, 0.42) 0%, rgba(229, 185, 111, 0.22) 40%, rgba(229, 185, 111, 0.06) 72%, transparent 100%),
+      radial-gradient(64px 48px at 100% 0%, rgba(229, 185, 111, 0.42) 0%, rgba(229, 185, 111, 0.22) 40%, rgba(229, 185, 111, 0.06) 72%, transparent 100%);
+  }
+
+  :is(
+    .stat,
+    .listings-summary-pill,
+    .funnel-step,
+    .chauffeur-driver-metrics > div,
+    .chauffeur-schedule-metrics > div,
+    .article-photo-choice
+  ):is(:hover, :focus-visible)::before {
+    background-image:
+      radial-gradient(38px 30px at 0% 0%, rgba(229, 185, 111, 0.46) 0%, rgba(229, 185, 111, 0.24) 40%, rgba(229, 185, 111, 0.06) 72%, transparent 100%),
+      radial-gradient(38px 30px at 100% 0%, rgba(229, 185, 111, 0.46) 0%, rgba(229, 185, 111, 0.24) 40%, rgba(229, 185, 111, 0.06) 72%, transparent 100%);
+  }
+
+  html[data-theme="light"] :is(
+    .stat,
+    .overview-card,
+    .listing,
+    .request-inbox-item,
+    .article-item,
+    .project-item,
+    .listings-summary-pill,
+    .funnel-step,
+    .chauffeur-driver-metrics > div,
+    .chauffeur-schedule-metrics > div,
+    .article-photo-choice
+  ):is(:hover, :focus-visible) {
+    background-color: rgba(255, 252, 246, 0.56) !important;
+  }
+
+  html[data-theme="light"] :is(
+    .overview-card,
+    .listing,
+    .request-inbox-item,
+    .article-item,
+    .project-item
+  ):is(:hover, :focus-visible)::before {
+    background-image:
+      radial-gradient(64px 48px at 0% 0%, rgba(158, 116, 21, 0.62) 0%, rgba(158, 116, 21, 0.34) 40%, rgba(158, 116, 21, 0.10) 72%, transparent 100%),
+      radial-gradient(64px 48px at 100% 0%, rgba(158, 116, 21, 0.62) 0%, rgba(158, 116, 21, 0.34) 40%, rgba(158, 116, 21, 0.10) 72%, transparent 100%);
+  }
+
+  html[data-theme="light"] :is(
+    .stat,
+    .listings-summary-pill,
+    .funnel-step,
+    .chauffeur-driver-metrics > div,
+    .chauffeur-schedule-metrics > div,
+    .article-photo-choice
+  ):is(:hover, :focus-visible)::before {
+    background-image:
+      radial-gradient(38px 30px at 0% 0%, rgba(158, 116, 21, 0.64) 0%, rgba(158, 116, 21, 0.34) 40%, rgba(158, 116, 21, 0.10) 72%, transparent 100%),
+      radial-gradient(38px 30px at 100% 0%, rgba(158, 116, 21, 0.64) 0%, rgba(158, 116, 21, 0.34) 40%, rgba(158, 116, 21, 0.10) 72%, transparent 100%);
+  }
+}
+
+/* Nested Details, Fields & Data Table Headers Stay Lightweight & Legible */
+.listing .details {
+  background: rgba(255, 255, 255, 0.02);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme="light"] .listing .details {
+  background: rgba(158, 116, 21, 0.03);
+  border-top-color: rgba(112, 90, 44, 0.14);
+}
+
+.field {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme="light"] .field {
+  background: rgba(255, 255, 255, 0.48);
+  border-color: rgba(112, 90, 44, 0.16);
+}
+
+.admin-data-table th {
+  background: rgba(14, 16, 22, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+html[data-theme="light"] .admin-data-table th {
+  background: rgba(248, 244, 235, 0.86);
+}
+
+.admin-data-table tbody tr:hover td {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+html[data-theme="light"] .admin-data-table tbody tr:hover td {
+  background: rgba(158, 116, 21, 0.06);
 }
 
 /* Smart Alerts & Task Centre Frosted Polish */
@@ -2354,39 +2743,39 @@ html[data-theme="light"] .overview-stats .stat:hover::before {
   border: 0;
   border-radius: 12px;
   padding: 12px 14px;
-  background: rgba(255, 255, 255, 0.015);
+  background: rgba(255, 255, 255, 0.025);
   transition: background-color 0.18s ease;
 }
 
 #adminSmartAlerts > div:not(.empty):hover {
-  background: rgba(255, 255, 255, 0.045);
+  background: rgba(255, 255, 255, 0.055);
 }
 
 html[data-theme="light"] #adminSmartAlerts > div:not(.empty) {
-  background: rgba(158, 116, 21, 0.04);
+  background: rgba(255, 255, 255, 0.36);
 }
 
 html[data-theme="light"] #adminSmartAlerts > div:not(.empty):hover {
-  background: rgba(158, 116, 21, 0.09);
+  background: rgba(255, 255, 255, 0.58);
 }
 
 .admin-task-center .admin-task-row {
   border: 0 !important;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(255, 255, 255, 0.025);
   transition: background-color 0.18s ease;
 }
 
 .admin-task-center .admin-task-row:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.055);
 }
 
 html[data-theme="light"] .admin-task-center .admin-task-row {
-  background: rgba(158, 116, 21, 0.055);
+  background: rgba(255, 255, 255, 0.40);
 }
 
 html[data-theme="light"] .admin-task-center .admin-task-row:hover {
-  background: rgba(158, 116, 21, 0.105);
+  background: rgba(255, 255, 255, 0.64);
 }
 
 .admin-task-center .admin-task-count {
@@ -2440,47 +2829,10 @@ html[data-theme="light"] .admin-task-center .admin-task-row .ghost:hover {
 }
 
 #listings .listing.corner-frame {
-  position: relative;
   display: flex;
   flex-direction: column;
   margin-bottom: 0;
-  border: 0 !important;
-  border-radius: 16px;
-  background: rgba(18, 18, 21, 0.75);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
   overflow: visible;
-  transition: transform 0.2s var(--ad-ease), background-color 0.2s ease;
-}
-
-#listings .listing.corner-frame:hover {
-  transform: translateY(-4px);
-  background: rgba(24, 24, 29, 0.84);
-}
-
-#listings .listing.corner-frame:hover::before {
-  background-image:
-    radial-gradient(54px 54px at 0% 0%, rgba(229, 185, 111, 0.62) 0%, rgba(229, 185, 111, 0.25) 48%, transparent 80%),
-    radial-gradient(54px 54px at 100% 0%, rgba(229, 185, 111, 0.62) 0%, rgba(229, 185, 111, 0.25) 48%, transparent 80%),
-    radial-gradient(54px 54px at 0% 100%, rgba(229, 185, 111, 0.62) 0%, rgba(229, 185, 111, 0.25) 48%, transparent 80%),
-    radial-gradient(54px 54px at 100% 100%, rgba(229, 185, 111, 0.62) 0%, rgba(229, 185, 111, 0.25) 48%, transparent 80%);
-}
-
-html[data-theme="light"] #listings .listing.corner-frame {
-  background: rgba(253, 250, 243, 0.82);
-  box-shadow: 0 8px 24px rgba(36, 28, 14, 0.06);
-}
-
-html[data-theme="light"] #listings .listing.corner-frame:hover {
-  background: rgba(255, 255, 255, 0.94);
-}
-
-html[data-theme="light"] #listings .listing.corner-frame:hover::before {
-  background-image:
-    radial-gradient(54px 54px at 0% 0%, rgba(140, 100, 13, 0.72) 0%, rgba(140, 100, 13, 0.30) 48%, transparent 80%),
-    radial-gradient(54px 54px at 100% 0%, rgba(140, 100, 13, 0.72) 0%, rgba(140, 100, 13, 0.30) 48%, transparent 80%),
-    radial-gradient(54px 54px at 0% 100%, rgba(140, 100, 13, 0.72) 0%, rgba(140, 100, 13, 0.30) 48%, transparent 80%),
-    radial-gradient(54px 54px at 100% 100%, rgba(140, 100, 13, 0.72) 0%, rgba(140, 100, 13, 0.30) 48%, transparent 80%);
 }
 
 #listings .listing.open {
@@ -2539,8 +2891,7 @@ html[data-theme="light"] #listings .listing-thumb-wrap {
   height: 28px;
   margin: 0;
   border-radius: 8px;
-  background: rgba(12, 14, 18, 0.74);
-  backdrop-filter: blur(8px);
+  background: transparent;
   cursor: pointer;
 }
 
@@ -2630,7 +2981,7 @@ html[data-theme="light"] #listings .status.approved {
   gap: 6px;
   margin-top: auto;
   padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 html[data-theme="light"] #listings .listing.corner-frame .actions {
@@ -2680,7 +3031,7 @@ html[data-theme="light"] #listings .listing-action-btn:hover {
 }
 
 #listings .listing.corner-frame .details {
-  border-radius: 0 0 16px 16px;
+  border-radius: 0 0 20px 20px;
 }
 
 @media (max-width: 1120px) {
@@ -2709,7 +3060,7 @@ html[data-theme="light"] #listings .listing-action-btn:hover {
   }
 }
 
-/* Compact Champagne-Gold Listings Summary Row (Smoked Frosted-Glass + Corner-Only Border) */
+/* Compact Champagne-Gold Listings Summary Row (Home-Screen Glass + Upper-Corner-Only Border) */
 .listings-summary-row {
   display: flex;
   flex-wrap: wrap;
@@ -2719,37 +3070,11 @@ html[data-theme="light"] #listings .listing-action-btn:hover {
 }
 
 .listings-summary-pill {
-  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 9px;
   padding: 9px 15px;
-  border-radius: 12px;
-  border: 0 !important;
-  background: rgba(18, 18, 21, 0.75) !important;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
   overflow: visible;
-}
-
-.listings-summary-pill::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 12px;
-  padding: 1px;
-  pointer-events: none;
-  z-index: 2;
-  background:
-    radial-gradient(28px 20px at 0% 0%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.14) 48%, transparent 100%),
-    radial-gradient(28px 20px at 100% 0%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.14) 48%, transparent 100%),
-    radial-gradient(28px 20px at 0% 100%, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.12) 48%, transparent 100%),
-    radial-gradient(28px 20px at 100% 100%, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.12) 48%, transparent 100%);
-  background-repeat: no-repeat;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
 }
 
 .listings-summary-dot {
@@ -2774,19 +3099,6 @@ html[data-theme="light"] #listings .listing-action-btn:hover {
   color: #E5B96F;
 }
 
-html[data-theme="light"] .listings-summary-pill {
-  background: rgba(253, 250, 243, 0.82) !important;
-  border: 0 !important;
-}
-
-html[data-theme="light"] .listings-summary-pill::before {
-  background:
-    radial-gradient(28px 20px at 0% 0%, rgba(138, 114, 62, 0.40) 0%, rgba(138, 114, 62, 0.22) 48%, transparent 100%),
-    radial-gradient(28px 20px at 100% 0%, rgba(138, 114, 62, 0.40) 0%, rgba(138, 114, 62, 0.22) 48%, transparent 100%),
-    radial-gradient(28px 20px at 0% 100%, rgba(138, 114, 62, 0.34) 0%, rgba(138, 114, 62, 0.18) 48%, transparent 100%),
-    radial-gradient(28px 20px at 100% 100%, rgba(138, 114, 62, 0.34) 0%, rgba(138, 114, 62, 0.18) 48%, transparent 100%);
-}
-
 html[data-theme="light"] .listings-summary-dot {
   background: #cfa446;
 }
@@ -2797,4 +3109,25 @@ html[data-theme="light"] .listings-summary-label {
 
 html[data-theme="light"] .listings-summary-pill strong {
   color: #8c640d;
+}
+
+/* Floating Modals, Drawers, Bulk Action Bar, Global Results & Toasts Retain Deep Translucent Blur */
+.bulk-action-bar,
+.admin-global-results,
+.admin-drawer,
+dialog.admin-dialog,
+.admin-toast {
+  background: rgba(14, 16, 22, 0.90);
+  backdrop-filter: blur(22px) saturate(130%);
+  -webkit-backdrop-filter: blur(22px) saturate(130%);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+html[data-theme="light"] .bulk-action-bar,
+html[data-theme="light"] .admin-global-results,
+html[data-theme="light"] .admin-drawer,
+html[data-theme="light"] dialog.admin-dialog,
+html[data-theme="light"] .admin-toast {
+  background: rgba(253, 250, 243, 0.94);
+  border-color: rgba(112, 90, 44, 0.24);
 }

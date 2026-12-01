@@ -1066,24 +1066,32 @@ html[data-ux="1"] #accDlg #accountMenu.account-sidebar {
   display: flex !important;
   flex-direction: column !important;
   gap: 2px !important;
-  background: #11141a !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(12, 14, 18, 0.16) 100%) !important;
   color: #f3efe6 !important;
   border: 0 !important;
-  border-right: 1px solid rgba(255, 255, 255, 0.085) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
   border-radius: 0 !important;
+  outline: none !important;
   box-shadow: none !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
+  backdrop-filter: blur(22px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(145%) !important;
   visibility: visible !important;
   opacity: 1 !important;
   pointer-events: auto !important;
   z-index: 40 !important;
 }
 
+html[data-ux="1"] #accDlg #accountMenu.account-sidebar:focus,
+html[data-ux="1"] #accDlg #accountMenu.account-sidebar:focus-visible,
+html[data-ux="1"] #accDlg .account-dashboard-main:focus,
+html[data-ux="1"] #accDlg .account-dashboard-main:focus-visible {
+  outline: none !important;
+}
+
 html[data-ux="1"][data-theme="light"] #accDlg #accountMenu.account-sidebar {
-  background: #ebe4d3 !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(248, 244, 235, 0.24) 100%) !important;
   color: #181612 !important;
-  border-right-color: rgba(112, 90, 44, 0.16) !important;
+  border-right-color: rgba(112, 90, 44, 0.14) !important;
 }
 
 @media (max-width: 960px) {
@@ -1137,13 +1145,14 @@ html[data-ux="1"][data-theme="light"] #accDlg #accountMenu.account-sidebar {
     z-index: 10020 !important;
     overflow-x: hidden !important;
     overflow-y: auto !important;
-    background: #11141a !important;
+    background: rgba(12, 14, 18, 0.56) !important;
     color: #f3efe6 !important;
     border: 0 !important;
-    border-right: 1px solid rgba(255, 255, 255, 0.085) !important;
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48) !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.10) !important;
+    outline: none !important;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42) !important;
+    backdrop-filter: blur(24px) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(145%) !important;
     transform: translateX(-105%) !important;
     visibility: hidden !important;
     pointer-events: none !important;
@@ -1157,7 +1166,7 @@ html[data-ux="1"][data-theme="light"] #accDlg #accountMenu.account-sidebar {
   }
 
   html[data-theme="light"] #accDlg #accountMenu.account-sidebar {
-    background: #ebe4d3 !important;
+    background: rgba(248, 244, 235, 0.72) !important;
     border-right-color: rgba(112, 90, 44, 0.16) !important;
     color: #181612 !important;
   }
