@@ -1842,44 +1842,13 @@ app.post("/api/chat", async (req, res) => {
             max_completion_tokens: 900,
           };
         } else {
-          // URLs without extractable page text are not evidence. Avoid a second
-          // large Groq request here: it can compound TPM exhaustion (429) and
-          // cannot safely support legal conclusions without source text.
+          // URLs without extractable page text are not evidence. Avoid another
+          // large Groq request that can compound token-per-minute exhaustion.
           console.warn("Groq recovery skipped: no substantial official source excerpt was extracted.", {
             sourceCount: groundingSources.length,
             excerptSourceCount: evidenceSources.length,
           });
           recoveryBody = null;
-        }
-        if (recoveryBody) {
-            model,
-            messages: [
-              {
-                role: "system",
-                content:
-                  "You are a careful Kenyan vehicle-import research assistant. Use browser search to inspect official Kenyan sources. " +
-                  "Answer only from retrieved source text. Never infer legal rules, age calculations, RHD exceptions, tax bases, " +
-                  "or inspection triggers. Distinguish KRA wording from KEBS wording and state unresolved conflicts plainly. " +
-                  "Give each of the four requested sections, with official document title, date or 'undated', and source URL. " +
-                  "Keep the answer under 700 words. Do not label a source draft, archived, superseded, or current unless its text establishes that status."
-              },
-              {
-                role: "user",
-                content:
-                  "Retry this research request. Inspect official source pages and return the complete four-part answer. " +
-                  "If source text is unavailable for a point, say it remains unresolved rather than guessing.\n\n" +
-                  lastUserMsg,
-              },
-            ],
-            tools: [{ type: "browser_search" }],
-            tool_choice: "auto",
-            parallel_tool_calls: false,
-            search_settings: requestBody.search_settings,
-            temperature: 0.1,
-            reasoning_effort: "low",
-            reasoning_format: "hidden",
-            max_completion_tokens: 1300,
-          };
         }
         const recovery = recoveryBody ? await sendGroqRequest(recoveryBody) : null;
         if (recovery?.response.ok) {
