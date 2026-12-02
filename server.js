@@ -780,7 +780,15 @@ function findKenyaImportAnswerIssues(text) {
         /\bFAQ\b/i.test(sentence) &&
         /\b(?:IDF|import declaration fee|RDL|railway development levy)\b/i.test(sentence) &&
         /\b(?:lists|states|shows|gives)\b/i.test(sentence);
-      if (match && isAffirmativeClaim(sentence, match.index) && !isAttributedFaqComparison) {
+      // A row explicitly saying that the individual base is not specified is
+      // not an affirmative base claim. Keep this exception narrow: if the same
+      // row also names CIF/customs value, it remains subject to the detector.
+      const isExplicitlyUnspecifiedTaxBase =
+        code === "inferred_individual_tax_bases" &&
+        /\b(?:VAT|value[- ]added tax|IDF|import declaration fee|RDL|railway development levy)\b/i.test(sentence) &&
+        /\bnot (?:individually )?(?:specified|stated|provided)\b|\bunspecified\b/i.test(sentence) &&
+        !/\b(?:customs value|CIF)\b/i.test(sentence);
+      if (match && isAffirmativeClaim(sentence, match.index) && !isAttributedFaqComparison && !isExplicitlyUnspecifiedTaxBase) {
         issues.add(code);
         issueEvidence[code] = sentence.slice(0, 260);
         break;
