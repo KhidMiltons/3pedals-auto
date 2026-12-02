@@ -706,14 +706,14 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
       "| RDL | **2%** | Not individually specified on that page |\n\n" +
       "The customs-value heading is applied here only to the import-duty and excise rows; no VAT, IDF or RDL base is inferred. *Source:* **Procedures for Motor Vehicle – KRA** (undated live page) – <" + kraProcedureUrl + ">" +
       faqConflict + "\n";
-    const section3Pattern = /(?:^|\\n)\\s*\\*{0,2}3\\.[\\s\\S]*?(?=\\n\\s*\\*{0,2}4\\.)/i;
+    const section3Pattern = /(?:^|\n)\s*\*{0,2}3\.[\s\S]*?(?=\n\s*\*{0,2}4\.)/i;
     if (section3Pattern.test(value)) {
       value = value.replace(section3Pattern, (section) => {
-        const prefix = section.startsWith("\\n") ? "\\n" : "";
+        const prefix = section.startsWith("\n") ? "\n" : "";
         return prefix + taxSection;
       });
     } else {
-      value = value.trimEnd() + "\\n\\n" + taxSection;
+      value = value.trimEnd() + "\n\n" + taxSection;
     }
   }\n\n  // Do not let the 2026 MyGov age notice stand in for the separate July 2025
   // KEBS destination-inspection notice.
