@@ -525,21 +525,19 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
   const ensureKraSectionSource = (sectionNumber, nextSectionNumber) => {
     const pattern = new RegExp("(\\n\\s*\\*{0,2}" + sectionNumber + "\\.[\\s\\S]*?)(?=\\n\\s*\\*{0,2}" + nextSectionNumber + "\\.)", "i");
     value = value.replace(pattern, (section) => {
-      if (!/kra\\.go\\.ke\\/individual\\/importing\\/learn-about-importation\\/procedures-for-motor-vehicle/i.test(section)) {
-        return section.trimEnd() + "\\n\\n*Source:* **Procedures for Motor Vehicle – KRA** (undated live page) – <" + kraProcedureUrl + ">\\n";
+      if (!/kra\.go\.ke\/individual\/importing\/learn-about-importation\/procedures-for-motor-vehicle/i.test(section)) {
+        return section.trimEnd() + "\n\n*Source:* **Procedures for Motor Vehicle – KRA** (undated live page) – <" + kraProcedureUrl + ">\n";
       }
       return section;
     });
   };
   ensureKraSectionSource(3, 4);
-  if (/^\\s*\\*{0,2}4\\./m.test(value)) {
-    value = value.replace(/(^\\s*\\*{0,2}4\\.[\\s\\S]*$)/m, (section) => {
-      if (!/kra\\.go\\.ke\\/individual\\/importing\\/learn-about-importation\\/procedures-for-motor-vehicle/i.test(section)) {
-        return section.trimEnd() + "\\n\\n*Source:* **Procedures for Motor Vehicle – KRA** (undated live page) – <" + kraProcedureUrl + ">\\n";
-      }
-      return section;
-    });
-  }
+  value = value.replace(/(^\s*\*{0,2}4\.[\s\S]*$)/m, (section) => {
+    if (!/kra\.go\.ke\/individual\/importing\/learn-about-importation\/procedures-for-motor-vehicle/i.test(section)) {
+      return section.trimEnd() + "\n\n*Source:* **Procedures for Motor Vehicle – KRA** (undated live page) – <" + kraProcedureUrl + ">\n";
+    }
+    return section;
+  });
 
   // Each answer section must carry its own source. Add the KRA citation
   // directly to section 2 when the limited RHD wording is present.
