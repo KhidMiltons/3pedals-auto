@@ -715,7 +715,9 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
     } else {
       value = value.trimEnd() + "\n\n" + taxSection;
     }
-  }\n\n  // Do not let the 2026 MyGov age notice stand in for the separate July 2025
+  }
+
+  // Do not let the 2026 MyGov age notice stand in for the separate July 2025
   // KEBS destination-inspection notice.
   const kebsDestinationSource = returnedSources.find((source) =>
     /kebs\.org\/wp-content\/uploads\/2025\/07\/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES\.pdf/i.test(String(source.uri || "")) ||
