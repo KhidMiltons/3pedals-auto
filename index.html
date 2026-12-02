@@ -26,10 +26,13 @@
 <meta property="og:title" content="3 Pedals Auto KE | Buy &amp; Sell Cars in Kenya">
 <meta property="og:description" content="Discover cars for sale in Kenya on 3 Pedals Auto KE. Browse vehicle listings from private sellers and car yards, compare details, and connect with sellers.">
 <meta property="og:url" content="https://3pedalsauto.co.ke/">
-<meta name="twitter:card" content="summary">
+<meta property="og:locale" content="en_KE">
+<meta property="og:image" content="https://3pedalsauto.co.ke/src/assets/images/og_social_cover_1796211862177.jpg">
+<meta property="og:image:alt" content="3 Pedals Auto KE — Luxury &amp; Verified Vehicles in Kenya">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="3 Pedals Auto KE | Buy &amp; Sell Cars in Kenya">
 <meta name="twitter:description" content="Discover cars for sale in Kenya on 3 Pedals Auto KE. Browse vehicle listings from private sellers and car yards, compare details, and connect with sellers.">
-<meta name="twitter:image" content="https://3pedalsauto.co.ke/favicon.svg">
+<meta name="twitter:image" content="https://3pedalsauto.co.ke/src/assets/images/og_social_cover_1796211862177.jpg">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700&display=swap" rel="stylesheet"></noscript>
 <style id="index-base-layout">
@@ -599,10 +602,12 @@ dialog:has(.journal-modal){width:min(1440px,calc(100vw - 48px));max-width:1440px
 <script>try{if(sessionStorage.getItem("3pedals:account-open")==="1")document.documentElement.classList.add("account-restoring")}catch(_){}</script>
 <!-- Optional Meta Pixel is loaded by consent.js only after explicit acceptance. -->
 
-<link rel="stylesheet" href="/dashboard-glass.css?v=20261128-ux1">
+<link rel="stylesheet" href="/dashboard-glass.css?v=20261128-ux1" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="/index-theme.css?v=20261201-ux4">
-<link rel="stylesheet" href="/account-panel.css?v=20261201-ux5">
-<link rel="stylesheet" href="/site-ux.css?v=20261201-ux4">
+<link rel="stylesheet" href="/account-panel.css?v=20261201-ux5" media="print" onload="this.media='all'">
+<script>try{if(sessionStorage.getItem("3pedals:account-open")==="1"){document.querySelectorAll('link[href*="account-panel.css"],link[href*="dashboard-glass.css"]').forEach(l=>l.media="all")}}catch(_){}</script>
+<noscript><link rel="stylesheet" href="/dashboard-glass.css?v=20261128-ux1"><link rel="stylesheet" href="/account-panel.css?v=20261201-ux5"></noscript>
+<link rel="stylesheet" href="/site-ux.css?v=20261202-perf1">
 <link rel="stylesheet" href="/header-modern.css?v=20261201-ux2">
 </head>
 <body>
@@ -864,7 +869,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 /* Shared auth state is stored only on window to avoid lexical TDZ collisions. */
 window.authMode = window.authMode || "register";
 </script>
-<script src="account-panel.js?v=20261129-ux1"></script>
+<script defer src="account-panel.js?v=20261129-ux1"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
@@ -1056,7 +1061,7 @@ async function loadSession(){
     // Share the seller-settings request between sign-in initialization and dashboard prefetch.
     // This avoids asking Supabase for the same settings row twice during account startup.
     const sellerPrefsRequest=sb.from("seller_settings").select("*").eq("seller_id",me.id).maybeSingle();
-    prefetchAccountData(me.id,sellerPrefsRequest);
+    if(typeof prefetchAccountData==="function")prefetchAccountData(me.id,sellerPrefsRequest);
     const [profileResult,prefsResult]=await Promise.all([
       sb.from("profiles").select("*").eq("id",me.id).maybeSingle(),
       sellerPrefsRequest
@@ -1065,7 +1070,7 @@ async function loadSession(){
     if(!prefsResult.error&&prefsResult.data)sellerPreferences=prefsResult.data;
     // Keep profile-type synchronization from holding up the signed-in UI.
     syncAccountType().catch(error=>console.warn("Account type sync failed:",error));
-  }else clearAccountPrefetch();
+  }else if(typeof clearAccountPrefetch==="function")clearAccountPrefetch();
   refreshAccountUI();
   if(me){
     const consentChoice=window.ThreePedalsConsent?.getChoice?.()||"rejected";persistPrivacyConsent(consentChoice).catch(error=>console.warn("Privacy preference sync failed:",error));
@@ -1230,9 +1235,9 @@ window.ThreePedalsAccountHost={
   rerenderInventory:()=>typeof render==="function"?render():undefined
 };
 </script>
-<script src="/account-listings-crud.js?v=20261130-ux1"></script>
-<script src="/account-promotions.js?v=20261128-ux1"></script>
-<script src="/account-workspace.js?v=20261130-ux1"></script>
+<script defer src="/account-listings-crud.js?v=20261130-ux1"></script>
+<script defer src="/account-promotions.js?v=20261128-ux1"></script>
+<script defer src="/account-workspace.js?v=20261130-ux1"></script>
 <script>
 async function getProjectsAdmin(){
   const {data,error}=await sb.from("projects").select("*").order("created_at",{ascending:false});
@@ -1724,17 +1729,18 @@ $("sBtn").onclick=async()=>{
 };
 
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));
-if(!sb){$("demoBar").hidden=false;makes();render()}
-else{cars=[];$("grid").innerHTML='<div class="inventory-loading-grid" role="status" aria-label="Loading vehicle inventory">'+Array.from({length:8},()=>'<div class="inventory-loading-card"><span></span><i></i><i></i></div>').join("")+'</div>';sb.auth.onAuthStateChange((event,session)=>setTimeout(async()=>{await loadSession();if(event==="PASSWORD_RECOVERY")openAuth("recovery");else if(event==="SIGNED_IN"&&session?.user){$("authDlg").close()}},0));loadListings();loadSession()}
-// Honor incoming auth links only for signed-out visitors. Auth fragments otherwise
-// survive reloads and repeatedly reopen the login/register panel for signed-in users.
-const requestedAuthRoute=location.hash==="#login"?"login":location.hash==="#register"?"register":null;
-if(requestedAuthRoute){
+const runDeferredSessionInit=()=>{
+  if(!sb)return;
+  sb.auth.onAuthStateChange((event,session)=>setTimeout(async()=>{await loadSession();if(event==="PASSWORD_RECOVERY")openAuth("recovery");else if(event==="SIGNED_IN"&&session?.user){$("authDlg").close()}},0));
+  const requestedAuthRoute=location.hash==="#login"?"login":location.hash==="#register"?"register":null;
   loadSession().then(()=>{
+    if(!requestedAuthRoute)return;
     if(me){history.replaceState(null,"",location.pathname+location.search);return}
     openAuth(requestedAuthRoute);
-  }).catch(error=>console.warn("Could not restore the account session before opening the auth route:",error));
-}
+  }).catch(error=>console.warn("Could not restore the account session:",error));
+};
+if(!sb){$("demoBar").hidden=false;makes();render()}
+else{cars=[];$("grid").innerHTML='<div class="inventory-loading-grid" role="status" aria-label="Loading vehicle inventory">'+Array.from({length:8},()=>'<div class="inventory-loading-card"><span></span><i></i><i></i></div>').join("")+'</div>';loadListings();if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",runDeferredSessionInit,{once:true});else runDeferredSessionInit()}
 // Defer projects and journal requests until a visitor opens those sections.
 loadSiteSettings();
 

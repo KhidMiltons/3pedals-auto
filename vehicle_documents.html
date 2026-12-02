@@ -291,9 +291,34 @@ function renderPreviewFromValues(docKey,values){
   document.getElementById("preview").hidden=false;
   lastGeneratedDoc={docKey,values};
 }
-function downloadDocumentPdf(docKey,v){
-  const Ctor=window.jspdf?.jsPDF;
-  if(!Ctor){setDocStatus("PDF engine is still loading — please retry in a second.","error");return false}
+let vehicleDocJsPdfPromise=null;
+function ensureVehicleDocJsPdf(){
+  if(window.jspdf?.jsPDF)return Promise.resolve(window.jspdf.jsPDF);
+  if(vehicleDocJsPdfPromise)return vehicleDocJsPdfPromise;
+  const loadScript=src=>new Promise((resolve,reject)=>{
+    const s=document.createElement("script");
+    s.src=src;
+    s.async=true;
+    s.onload=()=>window.jspdf?.jsPDF?resolve(window.jspdf.jsPDF):reject(new Error("jsPDF constructor missing"));
+    s.onerror=()=>reject(new Error(`Failed to load ${src}`));
+    document.head.appendChild(s);
+  });
+  vehicleDocJsPdfPromise=loadScript("/vendor/jspdf.umd.min.js")
+    .catch(()=>loadScript("https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"))
+    .catch(err=>{vehicleDocJsPdfPromise=null;throw err});
+  return vehicleDocJsPdfPromise;
+}
+async function downloadDocumentPdf(docKey,v){
+  let Ctor=window.jspdf?.jsPDF;
+  if(!Ctor){
+    try{
+      setDocStatus("Loading PDF engine…","");
+      Ctor=await ensureVehicleDocJsPdf();
+    }catch(_){
+      setDocStatus("Could not load the PDF engine right now — please use Print or retry.","error");
+      return false;
+    }
+  }
   const doc=new Ctor({unit:"mm",format:"a4"});
   const margin=18,maxWidth=174;
   let y=18;
@@ -375,17 +400,20 @@ document.querySelectorAll(".docform").forEach(form=>{
   };
 });
 document.querySelectorAll("[data-download-pdf]").forEach(btn=>{
-  btn.addEventListener("click",()=>{
+  btn.addEventListener("click",async()=>{
     const docKey=btn.dataset.downloadPdf;
     const form=document.getElementById(docKey);
     if(!form)return;
     const {valid,values}=validateDocumentForm(form);
     if(!valid)return;
     renderPreviewFromValues(docKey,values);
-    if(downloadDocumentPdf(docKey,values)){
-      clearActiveDocumentForm(form,{keepPreview:true});
-      setDocStatus("PDF downloaded and active form fields cleared.","ok");
-    }
+    btn.disabled=true;
+    try{
+      if(await downloadDocumentPdf(docKey,values)){
+        clearActiveDocumentForm(form,{keepPreview:true});
+        setDocStatus("PDF downloaded and active form fields cleared.","ok");
+      }
+    }finally{btn.disabled=false}
   });
 });
 document.querySelectorAll("[data-clear-form]").forEach(btn=>{
@@ -396,11 +424,15 @@ document.querySelectorAll("[data-clear-form]").forEach(btn=>{
     setDocStatus("All fields in this template have been cleared.","");
   });
 });
-document.getElementById("previewDownloadPdfBtn")?.addEventListener("click",()=>{
+document.getElementById("previewDownloadPdfBtn")?.addEventListener("click",async()=>{
   if(!lastGeneratedDoc){setDocStatus("Fill and generate a document first to download its PDF.","error");return}
-  if(downloadDocumentPdf(lastGeneratedDoc.docKey,lastGeneratedDoc.values)){
-    setDocStatus("PDF downloaded.","ok");
-  }
+  const btn=document.getElementById("previewDownloadPdfBtn");
+  if(btn)btn.disabled=true;
+  try{
+    if(await downloadDocumentPdf(lastGeneratedDoc.docKey,lastGeneratedDoc.values)){
+      setDocStatus("PDF downloaded.","ok");
+    }
+  }finally{if(btn)btn.disabled=false}
 });
 </script>
 <style id="site-wide-mobile-full-screen-scroll">

@@ -24,9 +24,12 @@
 <meta property="og:title" content="3 Pedals Garage | Car Servicing & Repairs in Kenya">
 <meta property="og:description" content="Car servicing, repairs and vehicle inspections from 3 Pedals Garage. Contact the team to arrange an appointment.">
 <meta property="og:url" content="https://3pedalsauto.co.ke/garage.html">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://3pedalsauto.co.ke/src/assets/images/og_social_cover_1796211862177.jpg">
+<meta property="og:image:alt" content="3 Pedals Garage — Servicing, Repairs &amp; Inspections in Kenya">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="3 Pedals Garage | Car Servicing & Repairs in Kenya">
 <meta name="twitter:description" content="Book car servicing, repairs and vehicle inspections with 3 Pedals Garage.">
+<meta name="twitter:image" content="https://3pedalsauto.co.ke/src/assets/images/og_social_cover_1796211862177.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -35,7 +38,7 @@
   "url": "https://3pedalsauto.co.ke/garage.html",
   "description": "Car servicing, repairs, wheel alignment and balancing, computer diagnostics, and pre-purchase vehicle inspections.",
   "telephone": "+254791961807",
-  "email": "miltonangwenyi@gmail.com",
+  "email": "3pedalsautoke@gmail.com",
   "areaServed": {
     "@type": "Country",
     "name": "Kenya"
@@ -259,7 +262,7 @@ footer .wrap{text-align:center}
     <div class="svc garage-contact-row">
       <span class="garage-contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
       <div class="garage-contact-copy"><b>Email</b><span class="meta">Appointments and enquiries</span></div>
-      <a id="garageEmailContact" href="mailto:miltonangwenyi@gmail.com">miltonangwenyi@gmail.com</a>
+      <a id="garageEmailContact" href="mailto:3pedalsautoke@gmail.com">3pedalsautoke@gmail.com</a>
     </div>
     <div class="svc garage-contact-row">
       <span class="garage-contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
@@ -293,7 +296,7 @@ footer .wrap{text-align:center}
       </form>
       <div class="note" id="bOk" hidden></div>
       <div id="mineBox" hidden><h3 style="margin-top:20px">Your bookings</h3><div id="mine"></div></div>
-      <p class="meta" style="margin-top:14px"><span id="garageHoursBooking">Open Mon–Sat, 8am–6pm. Closed Sundays.</span><br>Prefer email? Write to <a id="garageEmailBooking" href="mailto:miltonangwenyi@gmail.com" style="color:var(--blue);font-weight:600">miltonangwenyi@gmail.com</a>.</p>
+      <p class="meta" style="margin-top:14px"><span id="garageHoursBooking">Open Mon–Sat, 8am–6pm. Closed Sundays.</span><br>Prefer email? Write to <a id="garageEmailBooking" href="mailto:3pedalsautoke@gmail.com" style="color:var(--blue);font-weight:600">3pedalsautoke@gmail.com</a>.</p>
     </div>
   </div>
 </section>
@@ -371,7 +374,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const CFG=window.SB_CONFIG||{};
 const sb=(CFG.url&&!/^PASTE/.test(CFG.url)&&window.supabase)?window.supabase.createClient(CFG.url,CFG.key):null;
 let me=null,profile=null;
-let garageSettings={garage_email:"miltonangwenyi@gmail.com",garage_whatsapp:"254791961807",garage_phone:"+254791961807",garage_address:"P.O. Box 462-00516",garage_hours:"Mon–Sat, 8am–6pm"};
+let garageSettings={garage_email:"3pedalsautoke@gmail.com",garage_whatsapp:"254791961807",garage_phone:"+254791961807",garage_address:"P.O. Box 462-00516",garage_hours:"Mon–Sat, 8am–6pm"};
 function localDateString(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)}
 function prettyGaragePhone(value){const raw=String(value||"").trim(),digits=raw.replace(/\D/g,"");if(digits.length===12&&digits.startsWith("254"))return "+254 "+digits.slice(3,6)+" "+digits.slice(6,9)+" "+digits.slice(9);if(digits.length===10&&digits.startsWith("0"))return "+254 "+digits.slice(1,4)+" "+digits.slice(4,7)+" "+digits.slice(7);return raw}
 const GARAGE_SETTINGS_CACHE_KEY="3pedals:garage-settings:v1";

@@ -10887,3 +10887,36 @@ html[data-ux="1"][data-theme="light"] dialog#dlg .seller-card {
     opacity: 0 !important;
   }
 }
+
+/* ===== 24. Mobile Scroll & GPU Compositing Optimization ===== */
+@media (max-width: 768px) {
+  html[data-ux="1"] .card,
+  html[data-ux="1"] .car,
+  html[data-ux="1"] .dealer-card,
+  html[data-ux="1"] .yard-card,
+  html[data-ux="1"] .fleet-card,
+  html[data-ux="1"] .svc-card,
+  html[data-ux="1"] .ux-map-place-card,
+  html[data-ux="1"] .photo .year,
+  html[data-ux="1"] .ux-saved-filter,
+  html[data-ux="1"] .ux-compare-filter {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  html[data-ux="1"] .card,
+  html[data-ux="1"] .car,
+  html[data-ux="1"] .dealer-card,
+  html[data-ux="1"] .yard-card,
+  html[data-ux="1"] .fleet-card,
+  html[data-ux="1"] .svc-card {
+    background: rgba(16, 17, 21, 0.90) !important;
+  }
+  html[data-ux="1"][data-theme="light"] .card,
+  html[data-ux="1"][data-theme="light"] .car,
+  html[data-ux="1"][data-theme="light"] .dealer-card,
+  html[data-ux="1"][data-theme="light"] .yard-card,
+  html[data-ux="1"][data-theme="light"] .fleet-card,
+  html[data-ux="1"][data-theme="light"] .svc-card {
+    background: rgba(255, 255, 255, 0.94) !important;
+  }
+}

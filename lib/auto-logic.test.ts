@@ -470,3 +470,20 @@ test("computeListingSummaryCounts totals approved active and pending vehicle app
     total: 8,
   });
 });
+
+test("resolveBackendApiBase routes static production domains to Render API and keeps local relative", () => {
+  assert.equal(
+    logic.resolveBackendApiBase("3pedalsauto.co.ke"),
+    "https://threepedals-auto.onrender.com"
+  );
+  assert.equal(
+    logic.resolveBackendApiBase("www.3pedalsauto.co.ke"),
+    "https://threepedals-auto.onrender.com"
+  );
+  assert.equal(
+    logic.resolveBackendApiBase("3pedals.github.io"),
+    "https://threepedals-auto.onrender.com"
+  );
+  assert.equal(logic.resolveBackendApiBase("localhost"), "");
+  assert.equal(logic.resolveBackendApiBase("threepedals-auto.onrender.com"), "");
+});

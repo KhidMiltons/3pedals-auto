@@ -381,12 +381,42 @@
     dlg.showModal();
   }
 
-  function downloadPrintSheetPdf() {
+  let jsPdfLoaderPromise = null;
+  function ensureJsPdf() {
+    if (window.jspdf?.jsPDF) return Promise.resolve(window.jspdf.jsPDF);
+    if (jsPdfLoaderPromise) return jsPdfLoaderPromise;
+    const loadScript = (src) =>
+      new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = src;
+        s.async = true;
+        s.onload = () =>
+          window.jspdf?.jsPDF
+            ? resolve(window.jspdf.jsPDF)
+            : reject(new Error("jsPDF constructor missing"));
+        s.onerror = () => reject(new Error(`Failed to load ${src}`));
+        document.head.appendChild(s);
+      });
+    jsPdfLoaderPromise = loadScript("/vendor/jspdf.umd.min.js")
+      .catch(() => loadScript("https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"))
+      .catch((err) => {
+        jsPdfLoaderPromise = null;
+        throw err;
+      });
+    return jsPdfLoaderPromise;
+  }
+
+  async function downloadPrintSheetPdf() {
     if (!currentPrintPayload) return;
-    const jsPDF = window.jspdf?.jsPDF;
+    let jsPDF = window.jspdf?.jsPDF;
     if (!jsPDF) {
-      toast("PDF generator is still loading — please use Print sheet or retry in a moment.", "err");
-      return;
+      try {
+        toast("Loading PDF generator…", "info");
+        jsPDF = await ensureJsPdf();
+      } catch (_) {
+        toast("PDF generator is unavailable offline — please use Print sheet.", "err");
+        return;
+      }
     }
     const { title, subtitle, fields } = currentPrintPayload;
     const doc = new jsPDF({ unit: "pt", format: "a4" });
