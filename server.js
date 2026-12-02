@@ -1804,9 +1804,12 @@ app.post("/api/chat", async (req, res) => {
         sourceSnippetLengths: groundingSources.slice(0, 5).map((source) => source.snippet.length),
       });
 
-      if (evidenceSources.length >= 3 && evidenceLength >= 500) {
-        try {
-          const recoveryBody = {
+      try {
+        let recoveryBody;
+        if (evidenceSources.length >= 2 && evidenceLength >= 200) {
+          // Prefer a synthesis-only retry when the browser supplied usable
+          // excerpts. This avoids another search and keeps claims source-bound.
+          recoveryBody = {
             model,
             messages: [
               { role: "system", content: systemInstruction },
@@ -1827,30 +1830,58 @@ app.post("/api/chat", async (req, res) => {
             temperature: 0.1,
             reasoning_effort: "low",
             reasoning_format: "hidden",
-            max_completion_tokens: 800,
+            max_completion_tokens: 1400,
           };
-          const recovery = await sendGroqRequest(recoveryBody);
-          if (recovery.response.ok) {
-            const recoveryChoice = recovery.data?.choices?.[0];
-            const recoveredText = String(recoveryChoice?.message?.content || "").trim();
-            console.info("Groq empty-answer recovery result:", {
-              finishReason: recoveryChoice?.finish_reason || "not provided",
-              hasContent: Boolean(recoveredText),
-              completionTokens: recovery.data?.usage?.completion_tokens ?? null,
-            });
-            if (recoveredText) reply = recoveredText;
-          } else {
-            console.warn("Groq empty-answer recovery request failed:", {
-              status: recovery.response.status,
-              errorType: recovery.data?.error?.type || null,
-              errorCode: recovery.data?.error?.code || null,
-            });
-          }
-        } catch (recoveryError) {
-          console.warn("Groq empty-answer recovery threw an error:", {
-            message: String(recoveryError?.message || recoveryError).slice(0, 240),
+        } else {
+          // If browser_search returned URLs but no usable excerpts, retry the
+          // original research once with browser_search enabled. URLs alone are
+          // never treated as evidence for legal or tax conclusions.
+          recoveryBody = {
+            model,
+            messages: [
+              { role: "system", content: systemInstruction },
+              {
+                role: "user",
+                content:
+                  "Retry this research request and provide the complete four-part answer. " +
+                  "Use browser search to inspect the official sources, not just their titles or URLs. " +
+                  "If a point cannot be verified from retrieved source text, state that it remains unresolved.\n\n" +
+                  lastUserMsg,
+              },
+            ],
+            tools: [{ type: "browser_search" }],
+            tool_choice: "auto",
+            parallel_tool_calls: false,
+            search_settings: requestBody.search_settings,
+            temperature: 0.1,
+            reasoning_effort: "low",
+            reasoning_format: "hidden",
+            max_completion_tokens: 1800,
+          };
+        }
+        const recovery = await sendGroqRequest(recoveryBody);
+        if (recovery.response.ok) {
+          const recoveryChoice = recovery.data?.choices?.[0];
+          const recoveredText = String(recoveryChoice?.message?.content || "").trim();
+          console.info("Groq empty-answer recovery result:", {
+            recoveryMode: evidenceSources.length >= 2 && evidenceLength >= 200 ? "excerpt_synthesis" : "browser_search_retry",
+            finishReason: recoveryChoice?.finish_reason || "not provided",
+            hasContent: Boolean(recoveredText),
+            hasToolCalls: Array.isArray(recoveryChoice?.message?.tool_calls) && recoveryChoice.message.tool_calls.length > 0,
+            completionTokens: recovery.data?.usage?.completion_tokens ?? null,
+          });
+          if (recoveredText) reply = recoveredText;
+        } else {
+          console.warn("Groq empty-answer recovery request failed:", {
+            status: recovery.response.status,
+            errorType: recovery.data?.error?.type || null,
+            errorCode: recovery.data?.error?.code || null,
           });
         }
+      } catch (recoveryError) {
+        console.warn("Groq empty-answer recovery threw an error:", {
+          message: String(recoveryError?.message || recoveryError).slice(0, 240),
+        });
       }
     }
 
