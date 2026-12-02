@@ -2807,7 +2807,7 @@
       renderMessages();
 
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 45000);
+      const timeoutId = setTimeout(() => controller.abort(), 90000);
       const wakeNoticeId = setTimeout(() => {
         const typingEl = document.querySelector("#uxChatMessages .ux-chat-typing");
         if (typingEl) {
