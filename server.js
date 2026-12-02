@@ -1800,7 +1800,7 @@ app.post("/api/chat", async (req, res) => {
         sourceCount: groundingSources.length,
         excerptSourceCount: evidenceSources.length,
         evidenceCharacters: evidenceLength,
-        recoveryEligible: evidenceSources.length >= 3 && evidenceLength >= 500,
+        recoveryEligible: evidenceSources.length >= 2 && evidenceLength >= 200,
         sourceSnippetLengths: groundingSources.slice(0, 5).map((source) => source.snippet.length),
       });
 
@@ -1839,13 +1839,20 @@ app.post("/api/chat", async (req, res) => {
           recoveryBody = {
             model,
             messages: [
-              { role: "system", content: systemInstruction },
+              {
+                role: "system",
+                content:
+                  "You are a careful Kenyan vehicle-import research assistant. Use browser search to inspect official Kenyan sources. " +
+                  "Answer only from retrieved source text. Never infer legal rules, age calculations, RHD exceptions, tax bases, " +
+                  "or inspection triggers. Distinguish KRA wording from KEBS wording and state unresolved conflicts plainly. " +
+                  "Give each of the four requested sections, with official document title, date or 'undated', and source URL. " +
+                  "Keep the answer under 700 words. Do not label a source draft, archived, superseded, or current unless its text establishes that status."
+              },
               {
                 role: "user",
                 content:
-                  "Retry this research request and provide the complete four-part answer. " +
-                  "Use browser search to inspect the official sources, not just their titles or URLs. " +
-                  "If a point cannot be verified from retrieved source text, state that it remains unresolved.\n\n" +
+                  "Retry this research request. Inspect official source pages and return the complete four-part answer. " +
+                  "If source text is unavailable for a point, say it remains unresolved rather than guessing.\n\n" +
                   lastUserMsg,
               },
             ],
@@ -1856,7 +1863,7 @@ app.post("/api/chat", async (req, res) => {
             temperature: 0.1,
             reasoning_effort: "low",
             reasoning_format: "hidden",
-            max_completion_tokens: 1800,
+            max_completion_tokens: 1300,
           };
         }
         const recovery = await sendGroqRequest(recoveryBody);
