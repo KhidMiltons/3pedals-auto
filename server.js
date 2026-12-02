@@ -770,7 +770,16 @@ function findKenyaImportAnswerIssues(text) {
     for (const sentence of sentences) {
       pattern.lastIndex = 0;
       const match = pattern.exec(sentence);
-      if (match && isAffirmativeClaim(sentence, match.index)) {
+      // A sentence that explicitly reports what the retrieved KRA FAQ
+      // lists is a source-attributed historical/current-page conflict, not
+      // an assertion that those FAQ bases govern 2026 imports. Keep auditing
+      // all other VAT/IDF/RDL base claims normally.
+      const isAttributedFaqComparison =
+        code === "inferred_individual_tax_bases" &&
+        /\bFAQ\b/i.test(sentence) &&
+        /\b(?:IDF|import declaration fee|RDL|railway development levy)\b/i.test(sentence) &&
+        /\b(?:lists|states|shows|gives)\b/i.test(sentence);
+      if (match && isAffirmativeClaim(sentence, match.index) && !isAttributedFaqComparison) {
         issues.add(code);
         issueEvidence[code] = sentence.slice(0, 260);
         break;
