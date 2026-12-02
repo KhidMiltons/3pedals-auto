@@ -239,6 +239,8 @@ function enforceKenyaRhdSection(text) {
 
 function sanitizeKenyaTaxAndFaqClaims(text) {
   let value = String(text || "");
+  // Remove accidental trailing emphasis markers from numbered section headings.
+  value = value.replace(/^(\s*\*{0,2}\d+\.[^\n]*?)\*{2,}\s*$/gm, "$1");
   const logTaxCleanupStage = (stage) => {
     const rows = value.split("\n").filter((line) =>
       /\b(?:value[- ]?added tax|\bvat\b|import declaration fee|\bidf\b|railway development levy|\brdl\b)/i.test(line)
