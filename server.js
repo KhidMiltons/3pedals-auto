@@ -423,6 +423,11 @@ function sanitizeKenyaTaxAndFaqClaims(text) {
      "The notice describes this validation process; it does not establish whether other destination-inspection triggers apply.");
    value = value.replace(/[^.!?\n]*\bconfirmed trigger for destination inspection is\b[^.!?\n]*[.!?]?/gi,
      "The notice describes a document-validation process for vehicles not accompanied by a CoR; it does not establish whether other destination-inspection triggers apply.");
+   // Do not present the notice's validation sequence as the exclusive trigger.
+   value = value.replace(
+     /[^.!?\n]*\b(?:the )?exact condition identified for destination inspection\b[^.!?\n]*[.!?]?/gi,
+     "The notice describes validation for vehicles not accompanied by a Certificate of Roadworthiness (CoR), and states that vehicles with validated import documents will be subjected to destination inspection. It does not establish whether other destination-inspection triggers apply."
+   );
    value = value.replace(/Validation is required when the importer is not accompanied by a CoR[^.!?\n]*[.!?]?/gi, "The notice requires validation for vehicles not accompanied by a Certificate of Roadworthiness (CoR).");
   value = value.replace(/(?:\*{1,2})?No other KRA[- ]controlled FAQ page was found[^.!?\n]*[.!?]?/gi, "The sources retrieved for this answer do not establish whether another KRA FAQ lists different rates; the cited KRA procedure page lists the rates shown above.");
   value = value.replace(/(?:\*{1,2})?No other KRA (?:FAQ|FAQs|controlled FAQ)[^.!?\n]*(?:found|located|identified)[^.!?\n]*[.!?]?/gi, "The sources retrieved for this answer do not establish whether another KRA FAQ lists different rates.");
@@ -598,6 +603,12 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
   const kebsPdf = "https://www.kebs.org/wp-content/uploads/2025/07/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES.pdf";
   value = value.replace(
     /<https:\/\/www\.kebs\.org\/wp-content\/uploads\/2025\/07\/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES\.pdf\.?\s*(?=The KEBS notice describes)/gi,
+    "<" + kebsPdf + ">\n\n"
+  );
+  // Repair a truncated KEBS PDF link when ".pdf" is omitted before the
+  // next explanatory sentence is appended to the filename.
+  value = value.replace(
+    /(?:<)?https:\/\/www\.kebs\.org\/wp-content\/uploads\/2025\/07\/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES(?=\.The KEBS notice describes)/gi,
     "<" + kebsPdf + ">\n\n"
   );
 
