@@ -1823,7 +1823,13 @@ app.post("/api/chat", async (req, res) => {
           recoveryBody = {
             model,
             messages: [
-              { role: "system", content: systemInstruction },
+              {
+                role: "system",
+                content:
+                  "You are a cautious Kenyan vehicle-import research assistant. Use only the supplied official-source excerpts. " +
+                  "Do not infer age calculations, legal priority, RHD exceptions, tax bases, or inspection triggers. " +
+                  "Attribute every claim to its source and state when evidence is insufficient."
+              },
               {
                 role: "user",
                 content:
