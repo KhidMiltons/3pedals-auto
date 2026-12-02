@@ -1540,11 +1540,12 @@ app.post("/api/chat", async (req, res) => {
     messages,
     temperature: requestedMode === "fast" ? 0.1 : 0.4,
     // GPT-OSS 120B supports only low/medium/high; low is already its minimum.
-    // Keep ordinary Search lean; allow the four-part Kenya import audit enough room to finish.
+    // Hidden reasoning also consumes the completion budget. Give the four-part
+    // Kenya import audit enough headroom to finish its concise, sub-700-word answer.
     reasoning_effort: "low",
     reasoning_format: "hidden",
     max_completion_tokens: effectiveMode === "search"
-      ? (isKenyaVehicleImportQuestion(lastUserMsg) ? 1000 : 650)
+      ? (isKenyaVehicleImportQuestion(lastUserMsg) ? 1800 : 650)
       : 1400,
   };
 
