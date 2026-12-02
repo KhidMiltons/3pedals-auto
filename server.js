@@ -701,14 +701,20 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
   const kraFaqSource = returnedSources.find((source) =>
     /kra\.go\.ke\/component\/kra_faq\/faq\/168/i.test(String(source.uri || ""))
   );
-  const taxSection = (value.match(/(?:^|\n)\s*\*{0,2}3\.[\s\S]*?(?=\n\s*\*{0,2}4\.)/i) || [""])[0];
-  if (kraFaqSource && !/kra\.go\.ke\/component\/kra_faq\/faq\/168/i.test(taxSection)) {
+  if (kraFaqSource) {
+    // The model has occasionally copied the procedure-page IDF rate into its
+    // description of the FAQ. Replace any generated FAQ commentary wholesale
+    // with the exact rates displayed by the retrieved FAQ itself.
     value = value.replace(
       /((?:\*{0,2})3\.[\s\S]*?)(?=\n\s*\*{0,2}4\.)/i,
-      (section) => section.trimEnd() +
-        "\n\n**KRA FAQ conflict:** The undated FAQ *How much duty can I expect to pay on importation of a second hand motor vehicle* lists IDF at 2% and RDL at 1.5%, unlike the procedure page's 3.5% and 2%. The retrieved KRA pages do not resolve this conflict. *Source:* <https://www.kra.go.ke/component/kra_faq/faq/168>\n"
+      (section) => {
+        const cleaned = section.split("\n").filter((line) => !/\bFAQ\b/i.test(line)).join("\n").trimEnd();
+        return cleaned +
+          "\n\n**KRA FAQ conflict:** The undated FAQ *How much duty can I expect to pay on importation of a second hand motor vehicle* lists **IDF 2% of CIF** and **RDL 1.5% of CIF**. The KRA procedure page lists IDF 3.5% and RDL 2%. These KRA pages therefore conflict on both rates; the retrieved sources do not resolve which rates currently apply. The FAQ also gives tax-base formulas, but this answer does not treat those formulas as confirmed current 2026 rules. *Source:* <https://www.kra.go.ke/component/kra_faq/faq/168>\n";
+      }
     );
   }
+  value = value.replace(/Tax rates\s*\(no bases confirmed\)/i, "Tax rates and supported bases");
 
   // Do not let the 2026 MyGov age notice stand in for the separate July 2025
   // KEBS destination-inspection notice.
@@ -1912,7 +1918,7 @@ app.post("/api/chat", async (req, res) => {
 
     const hasMarkdownSourceLinks = /\[[^\]]+\]\(https?:\/\/[^)]+\)/i.test(finalReply);
     const sourceList = groundingSources.length
-      ? "\n\n**Sources returned by browser search**\n" + groundingSources.slice(0, 5).map((source) => "- [" + source.title.replace(/[\[\]\n]/g, "") + "](" + source.uri + ")").join("\n")
+      ? "\n\n**Sources returned by browser search**\n" + groundingSources.map((source) => "- [" + source.title.replace(/[\[\]\n]/g, "") + "](" + source.uri + ")").join("\n")
       : "";
     const searchReply = effectiveMode === "search" && groundingSources.length === 0 && !hasMarkdownSourceLinks
       ? finalReply + "\n\n**Source verification warning:** Browser search did not return extractable source URLs. Treat legal, tax, date and numerical claims as unverified; do not rely on citation markers alone."
