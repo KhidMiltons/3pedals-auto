@@ -515,24 +515,28 @@ function sanitizeKenyaTaxAndFaqClaims(text) {
 }
 
 function finalizeKenyaImportAnswer(text, groundingSources = []) {
+  let value = String(text || "");
+
   // Normalize common heading, quote and attribution defects in generated answers.
-  value = value.replace(/^(\\s*\\*{0,2}[1-4]\\.[^\\n]*?)\\*{2,}\\s*$/gm, "$1");
-  value = value.replace(/(apply\\.)”(?=\\s|$)/g, "$1");
-  value = value.replace(/All statements are drawn directly from the cited official documents; where guidance differs or is silent, the answer reflects that lack of resolution\\.?/gi,
+  value = value.replace(/^(\s*\*{0,2}[1-4]\.[^\n]*?)\*{2,}\s*$/gm, "$1");
+  value = value.replace(/(apply\.)”(?=\s|$)/g, "$1");
+  value = value.replace(/All statements are drawn directly from the cited official documents; where guidance differs or is silent, the answer reflects that lack of resolution\.?/gi,
     "The cited documents contain the wording and figures summarized above; conflicts and unspecified details are identified separately.");
 
   // If the July 2025 KEBS notice is cited, restore its distinct age wording
   // in section 1 and remove the incorrect cross-reference to section 2.
   const kebsValidationUrl = "https://www.kebs.org/wp-content/uploads/2025/07/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES.pdf";
   if (value.includes(kebsValidationUrl)) {
-    value = value.replace(/\\s*\\(?see\\s*§?\\s*2\\)?/gi, "");
-    if (!/not more than\\s*8\\s*years old from the Year of First Registration/i.test(value)) {
+    value = value.replace(/\s*\(?see\s*§?\s*2\)?/gi, "");
+    if (!/not more than\s*8\s*years old from the Year of First Registration/i.test(value)) {
       const ageNote = "The July 2025 KEBS destination-inspection notice separately describes KS 1515:2000 as requiring vehicles “not more than 8 years old from the Year of First Registration”. This differs textually from KRA’s “less than 8 years” wording; neither source explains or reconciles the difference. *Source:* **Validation of Used Motor Vehicle Importation Documents for Vehicles Subject to Destination Inspection** (KEBS, July 2025; effective 14 July 2025) – <" + kebsValidationUrl + ">";
-      value = value.replace(/(\\n\\s*\\*{0,2}2\\.)/i, "\\n\\n" + ageNote + "\\n$1");
+      value = value.replace(/(\n\s*\*{0,2}2\.)/i, "\n\n" + ageNote + "\n$1");
     }
   }
 
   let value = String(text || "");
+
+
 
   // A 2021 KRA blog title/date was being attributed without a matching
   // retrieved source. Remove that unsupported parenthetical rather than
