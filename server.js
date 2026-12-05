@@ -540,14 +540,15 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
 
 
 
-  // Keep only the first standalone KEBS/KRA age-comparison paragraph.
-  let keptKebsAgeComparison = false;
+  // Remove the standalone comparison when the same KEBS wording is
+  // already present in the preceding age-section evidence bullets.
   value = value.replace(
     /(?:^|\n\n)(The July 2025 KEBS destination-inspection notice separately describes[\s\S]*?)(?=\n\n|$)/gi,
-    (paragraph) => {
-      if (keptKebsAgeComparison) return "";
-      keptKebsAgeComparison = true;
-      return paragraph;
+    (paragraph, _body, offset) => {
+      const precedingText = value.slice(0, offset);
+      return /not more than\s*8(?:\s*\(eight\))?\s*years old from the Year of First Registration/i.test(precedingText)
+        ? ""
+        : paragraph;
     }
   );
 
