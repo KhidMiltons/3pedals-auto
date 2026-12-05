@@ -530,7 +530,7 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
   const kebsValidationUrl = "https://www.kebs.org/wp-content/uploads/2025/07/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES.pdf";
   if (value.includes(kebsValidationUrl)) {
     value = value.replace(/\s*\(?see\s*§?\s*2\)?/gi, "");
-    if (!/not more than\s*8(?:\s*\(eight\))?\s*years old from the Year of First Registration/i.test(value)) {
+    if (!/not more than\s*8(?:\s*\(eight\))?\s*years old[\s*_]*from[\s*_]*the Year of First Registration/i.test(value)) {
       const ageNote = "The July 2025 KEBS destination-inspection notice separately describes KS 1515:2000 as requiring vehicles “not more than 8 years old from the Year of First Registration”. This differs textually from KRA’s “less than 8 years” wording; neither source explains or reconciles the difference. *Source:* **Validation of Used Motor Vehicle Importation Documents for Vehicles Subject to Destination Inspection** (KEBS, July 2025; effective 14 July 2025) – <" + kebsValidationUrl + ">";
       value = value.replace(/(\n\s*\*{0,2}2\.)/i, "\n\n" + ageNote + "\n$1");
     }
@@ -546,7 +546,7 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
     /(?:^|\n\n)(The July 2025 KEBS destination-inspection notice separately describes[\s\S]*?)(?=\n\n|$)/gi,
     (paragraph, _body, offset) => {
       const precedingText = value.slice(0, offset);
-      return /not more than\s*8(?:\s*\(eight\))?\s*years old from the Year of First Registration/i.test(precedingText)
+      return /not more than\s*8(?:\s*\(eight\))?\s*years old(?:[\s*_]*from[\s*_]*the Year of First Registration)?/i.test(precedingText)
         ? ""
         : paragraph;
     }
