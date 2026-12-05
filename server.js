@@ -534,7 +534,7 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
     }
   }
 
-  let value = String(text || "");
+
 
 
 
