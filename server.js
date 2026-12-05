@@ -1610,7 +1610,9 @@ app.post("/api/chat", async (req, res) => {
   const requestBody = {
     model,
     messages,
-    temperature: requestedMode === "fast" ? 0.1 : 0.4,
+    // Groq's Browser Search examples use temperature 1 for GPT-OSS;
+    // keep non-Search modes on their existing settings.
+    temperature: effectiveMode === "search" ? 1 : (requestedMode === "fast" ? 0.1 : 0.4),
     // GPT-OSS 120B supports only low/medium/high; low is already its minimum.
     // Hidden reasoning also consumes the completion budget. Give the four-part
     // Kenya import audit enough headroom to finish its concise, sub-700-word answer.
@@ -1627,10 +1629,9 @@ app.post("/api/chat", async (req, res) => {
     // Avoid parallel browser actions; the prompt also limits the search to one
     // initial query and at most one follow-up. Groq controls the internal browsing loop.
     requestBody.parallel_tool_calls = false;
-    // Let the model decide when to invoke browser_search. Forcing a tool call
-    // can make GPT-OSS emit an invalid tool payload and trigger Groq's
-    // "failed_generation" parsing error before a response is produced.
-    requestBody.tool_choice = "auto";
+    // Search mode must actually retrieve current sources. Groq's built-in
+    // Browser Search quick start uses tool_choice="required" with GPT-OSS.
+    requestBody.tool_choice = "required";
     // Restrict Kenya import-law research to primary Kenyan government/legal domains.
     // This reduces irrelevant page retrieval while preserving the KRA/KEBS evidence
     // needed by the deterministic answer safeguards below.
