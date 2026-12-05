@@ -563,6 +563,9 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
   value = value.replace(/same URL as above/gi, "<" + kraProcedureUrl + ">");
   value = value.replace(/same URL as above\./gi, "<" + kraProcedureUrl + ">.");
   value = value.replace(/https:\/\/kebs\.go\.ke\/download\/public-notice-to-importers-of-used-secondhand-motor-vehicle\/?/gi, "https://www.kebs.org/wp-content/uploads/2025/07/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES.pdf");
+  // Prefer the direct July 2025 validation-notice PDF over the generic KEBS notices index.
+  value = value.replace(/https?:\\/\\/(?:www\\.)?kebs\\.go\\.ke\\/public-notices\\/?/gi, "https://www.kebs.org/wp-content/uploads/2025/07/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES.pdf");
+  value = value.replace(/Draft\\/conflicting guidance:/gi, "Separate KEBS wording:");
   value = value.replace(
     /(?:same URL as above|same page as above|same URL|same page)(?=[).,;\s]|$)/gi,
     "<" + kraProcedureUrl + ">"
