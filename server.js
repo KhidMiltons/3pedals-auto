@@ -525,17 +525,21 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
   value = value.replace(/All statements are drawn directly from the cited official documents; where guidance differs or is silent, the answer reflects that lack of resolution\.?/gi,
     "The cited documents contain the wording and figures summarized above; conflicts and unspecified details are identified separately.");
 
-  // If the July 2025 KEBS notice is cited, restore its distinct age wording
-  // in section 1 and remove the incorrect cross-reference to section 2.
+  // If the July 2025 KEBS destination-inspection notice is cited anywhere
+  // in the answer, ensure its distinct age wording appears inside section 1.
   const kebsValidationUrl = "https://www.kebs.org/wp-content/uploads/2025/07/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES.pdf";
   if (value.includes(kebsValidationUrl)) {
-    value = value.replace(/\s*\(?see\s*§?\s*2\)?/gi, "");
-    if (!/not more than\s*8(?:\s*\(eight\))?\s*years old[\s*_]*from[\s*_]*the Year of First Registration/i.test(value)) {
-      const ageNote = "The July 2025 KEBS destination-inspection notice separately describes KS 1515:2000 as requiring vehicles “not more than 8 years old from the Year of First Registration”. This differs textually from KRA’s “less than 8 years” wording; neither source explains or reconciles the difference. *Source:* **Validation of Used Motor Vehicle Importation Documents for Vehicles Subject to Destination Inspection** (KEBS, July 2025; effective 14 July 2025) – <" + kebsValidationUrl + ">";
-      value = value.replace(/(\n\s*\*{0,2}2\.)/i, "\n\n" + ageNote + "\n$1");
+    value = value.replace(/\\s*\\(?see\\s*§?\\s*2\\)?/gi, "");
+    const sectionOneMatch = value.match(/(?:^|\\n)\\s*\\*{0,2}1\\.[\\s\\S]*?(?=\\n\\s*\\*{0,2}2\\.)/i);
+    const sectionOne = sectionOneMatch ? sectionOneMatch[0] : "";
+    if (
+      sectionOne &&
+      !/not more than\\s*8(?:\\s*\\(eight\\))?\\s*years old[\\s*_]*from[\\s*_]*the Year of First Registration/i.test(sectionOne)
+    ) {
+      const ageNote = "Separate KEBS wording: The July 2025 KEBS destination-inspection notice cites KS 1515:2000 as requiring vehicles “not more than 8 years old from the Year of First Registration”. This differs textually from KRA’s “less than 8 years” wording. Neither source explains the calculation method or reconciles the difference. *Source:* **Validation of Used Motor Vehicle Importation Documents for Vehicles Subject to Destination Inspection** (KEBS, July 2025; effective 14 July 2025) – <" + kebsValidationUrl + ">";
+      value = value.replace(/(\\n\\s*\\*{0,2}2\\.)/i, "\\n\\n" + ageNote + "\\n$1");
     }
   }
-
 
 
 
