@@ -1683,20 +1683,33 @@ app.post("/api/chat", async (req, res) => {
     let { response: groqResponse, data: payload } = await sendGroqRequest(requestBody);
 
     // Groq can reject malformed model-generated browser-search tool arguments.
-    // Retry that specific parse failure once at a lower temperature, as its
-    // tool-use guidance recommends. Do not retry rate limits or other errors.
-    if (
+    // Retry that specific parse failure up to twice, reducing temperature by 0.2
+    // each time. Do not retry rate limits or unrelated API errors.
+    let toolParseRetries = 0;
+    while (
       !groqResponse.ok &&
       groqResponse.status === 400 &&
-      payload?.error?.failed_generation
+      payload?.error?.failed_generation &&
+      toolParseRetries < 2
     ) {
-      console.warn("Groq rejected a generated tool call; retrying once at lower temperature.", {
+      toolParseRetries += 1;
+      const failedGeneration = payload.error.failed_generation;
+      console.warn("Groq rejected a generated browser-search tool call; retrying.", {
         mode: effectiveMode,
-        hasFailedGenerationDetails: true,
+        retry: toolParseRetries,
+        reason: typeof failedGeneration === "object"
+          ? (failedGeneration.reason || "not provided")
+          : "not provided",
+        attemptedArgumentsLength: typeof failedGeneration?.attempted_arguments === "string"
+          ? failedGeneration.attempted_arguments.length
+          : null,
       });
       const retryBody = {
         ...requestBody,
-        temperature: Math.max(0.1, Number(requestBody.temperature || 0.4) - 0.2),
+        temperature: Math.max(
+          0.2,
+          Number(requestBody.temperature ?? 1) - (0.2 * toolParseRetries)
+        ),
       };
       ({ response: groqResponse, data: payload } = await sendGroqRequest(retryBody));
     }
