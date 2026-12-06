@@ -605,13 +605,13 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
   );
 
   // Normalize punctuation artifacts where a full stop was emitted before a new sentence.
-  value = value.replace(/\\.\\s*(?=The KEBS notice describes document validation)/g, "\\n\\n");
+  value = value.replace(/\.\s*(?=The KEBS notice describes document validation)/g, "\n\n");
 
   // When the July 2025 notice is cited, preserve its concrete QISJ document-validation step.
   const hasKebsValidationSource = value.includes("https://www.kebs.org/wp-content/uploads/2025/07/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES.pdf");
   const validationStep = "The notice says that vehicles not accompanied by a Certificate of Roadworthiness (CoR) must have copies of the logbook, deregistration certificate or export certificate submitted to QISJ for validation.";
-  if (hasKebsValidationSource && !/not accompanied by a Certificate of Roadworthiness \\(CoR\\)[\\s\\S]{0,220}QISJ for validation/i.test(value)) {
-    value = value.replace(/(\\*{0,2}4\\.[^\\n]*[\\s\\S]*?)(The KEBS notice describes document validation)/i, "$1" + validationStep + "\\n\\n$2");
+  if (hasKebsValidationSource && !/not accompanied by a Certificate of Roadworthiness \(CoR\)[\s\S]{0,220}QISJ for validation/i.test(value)) {
+    value = value.replace(/(\*{0,2}4\.[^\n]*[\s\S]*?)(The KEBS notice describes document validation)/i, "$1" + validationStep + "\n\n$2");
   }
 
   // Replace over-strong summary conclusions with the exact scope of the
