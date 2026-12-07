@@ -268,7 +268,7 @@ function sanitizeKenyaTaxAndFaqClaims(text) {
   value = value.replace(/[^.!?\n]*only official figures found[^.!?\n]*[.!?]?/gi,
     "The rates above are those listed in the cited KRA procedure.");
   value = value.replace(/[^.!?\n]*No other official source was found[^.!?\n]*[.!?]?/gi,
-    "The cited KEBS notice describes the validation process; it does not establish whether other destination-inspection triggers apply.");
+    /The KEBS notice describes document validation for vehicles not accompanied by a CoR and states that vehicles with validated import documents will be subjected to destination inspection; it does not establish whether other destination-inspection triggers apply\.?/gi,
   value = value.replace(/[^.!?\n]*No other official (?:KRA|KEBS|government) source[^.!?\n]*(?:found|identified|located)[^.!?\n]*[.!?]?/gi,
     "The cited sources describe the requirements set out above; they do not establish whether other requirements apply.");
 
