@@ -808,30 +808,30 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
 
   // Final source-link and wording repairs for the July 2025 KEBS notice.
   // Keep the direct PDF link in the age comparison as well as the inspection section.
-  const ageSectionForKebsLink = (value.match(/(?:^|\\n)\\s*\\*{0,2}1\\.[\\s\\S]*?(?=\\n\\s*\\*{0,2}2\\.)/i) || [""])[0];
+  const ageSectionForKebsLink = (value.match(/(?:^|\n)\s*\*{0,2}1\.[\s\S]*?(?=\n\s*\*{0,2}2\.)/i) || [""])[0];
   if (/Validation of Used Motor Vehicle Importation Documents for Vehicles Subject to Destination Inspection/i.test(ageSectionForKebsLink)) {
     const repairedAgeSection = ageSectionForKebsLink
-      .replace(/https?:\\/\\/(?:www\\.)?kebs\\.org\\/?/gi, "https://www.kebs.org/wp-content/uploads/2025/07/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES.pdf")
-      .replace(/\\(downloadable PDF\\)/gi, "");
+      .replace(/https?:\/\/(?:www\.)?kebs\.org\/?/gi, "https://www.kebs.org/wp-content/uploads/2025/07/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES.pdf")
+      .replace(/\(downloadable PDF\)/gi, "");
     value = value.replace(ageSectionForKebsLink, repairedAgeSection);
   }
 
   // Match the notice's sequence without turning missing CoR into an automatic
   // destination-inspection rule: first submit the specified documents to QISJ.
   value = value.replace(
-    /(?:the notice )?requires that vehicles not accompanied by a Certificate of Roadworthiness \\(CoR\\) must have their logbook, deregistration certificate or export certificate validated by QISJ/gi,
+    /(?:the notice )?requires that vehicles not accompanied by a Certificate of Roadworthiness \(CoR\) must have their logbook, deregistration certificate or export certificate validated by QISJ/gi,
     "the notice directs importers of vehicles not accompanied by a Certificate of Roadworthiness (CoR) to submit copies of the logbook, deregistration certificate or export certificate to QISJ for validation"
   );
   value = value.replace(
-    /vehicles not accompanied by a Certificate of Roadworthiness \\(CoR\\) must have (?:their )?(?:logbook|copies of the logbook)[^.!?\\n]{0,180}submitted to QISJ for validation/gi,
+    /vehicles not accompanied by a Certificate of Roadworthiness \(CoR\) must have (?:their )?(?:logbook|copies of the logbook)[^.!?\n]{0,180}submitted to QISJ for validation/gi,
     "the notice directs importers of vehicles not accompanied by a Certificate of Roadworthiness (CoR) to submit copies of the logbook, deregistration certificate or export certificate to QISJ for validation"
   );
 
   // Remove stray bold delimiters appended to the section-four heading.
-  value = value.split("\\n").map((line) => {
-    if (/^\\s*\\*{0,2}4\\./i.test(line)) return line.replace(/\\*{2,}\\s*$/, "");
+  value = value.split("\n").map((line) => {
+    if (/^\s*\*{0,2}4\./i.test(line)) return line.replace(/\*{2,}\s*$/, "");
     return line;
-  }).join("\\n");
+  }).join("\n");
 
   // Close an unmatched bold span on its own output line, avoiding broken
   // emphasis in tax bullets and the final inspection caveat.
