@@ -860,6 +860,12 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
   const canonicalKebsNoticeUrl = "https://www.kebs.org/wp-content/uploads/2025/07/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES.pdf";
   value = value.split(oldKebsNoticeUrl).join(canonicalKebsNoticeUrl);
   value = value.split("https://kebs.go.ke/download/validation-notice-jul-2025.pdf").join(canonicalKebsNoticeUrl);
+
+  // Remove contradictory model claims that the cited PDF is unavailable or
+  // that this notice is the only destination-inspection trigger.
+  value = value.replace(/\(?document not publicly retrievable;\s*no full URL available\)?/gi, "");
+  value = value.replace(/\bThis is the only explicit trigger found\.?/gi,
+    "The notice does not establish whether other destination-inspection triggers apply.");
   const duplicateInspectionCaveat = "The KEBS notice describes document validation for vehicles not accompanied by a CoR and states that vehicles with validated import documents will be subjected to destination inspection; it does not establish whether other destination-inspection triggers apply.";
   value = value.split(duplicateInspectionCaveat).join("The notice does not establish whether other destination-inspection triggers apply.");
 
