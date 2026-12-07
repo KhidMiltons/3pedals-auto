@@ -811,7 +811,9 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
   const ageSectionForKebsLink = (value.match(/(?:^|\n)\s*\*{0,2}1\.[\s\S]*?(?=\n\s*\*{0,2}2\.)/i) || [""])[0];
   if (/Validation of Used Motor Vehicle Importation Documents for Vehicles Subject to Destination Inspection/i.test(ageSectionForKebsLink)) {
     const repairedAgeSection = ageSectionForKebsLink
-      .replace(/https?:\/\/(?:www\.)?kebs\.org\/?/gi, "https://www.kebs.org/wp-content/uploads/2025/07/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES.pdf")
+      // Replace the entire KEBS URL token. Replacing only the hostname
+      // prefixes the canonical PDF path and can duplicate the path.
+      .replace(/https?:\/\/(?:www\.)?kebs\.org[^\s)>]*/gi, "https://www.kebs.org/wp-content/uploads/2025/07/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES.pdf")
       .replace(/\(downloadable PDF\)/gi, "");
     value = value.replace(ageSectionForKebsLink, repairedAgeSection);
   }
@@ -860,6 +862,20 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
   value = value.split("https://kebs.go.ke/download/validation-notice-jul-2025.pdf").join(canonicalKebsNoticeUrl);
   const duplicateInspectionCaveat = "The KEBS notice describes document validation for vehicles not accompanied by a CoR and states that vehicles with validated import documents will be subjected to destination inspection; it does not establish whether other destination-inspection triggers apply.";
   value = value.split(duplicateInspectionCaveat).join("The notice does not establish whether other destination-inspection triggers apply.");
+
+  // If section 4 already contains the QISJ step but omits the outcome,
+  // restore the second part of the notice's sequence without implying
+  // that absence of a CoR alone automatically causes destination inspection.
+  const inspectionSectionForOutcome = (value.match(/(?:^|\\n)\\s*\\*{0,2}4\\.[\\s\\S]*$/i) || [""])[0];
+  if (/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES\\.pdf/i.test(inspectionSectionForOutcome) &&
+      /QISJ for validation/i.test(inspectionSectionForOutcome) &&
+      !/vehicles with validated import documents will be subjected to destination inspection/i.test(inspectionSectionForOutcome)) {
+    const sectionWithOutcome = inspectionSectionForOutcome.replace(
+      /(QISJ for validation[.”]?)/i,
+      "$1 Vehicles with validated import documents will be subjected to destination inspection."
+    );
+    value = value.replace(inspectionSectionForOutcome, sectionWithOutcome);
+  }
 
   // Close an unmatched bold span on its own output line, avoiding broken
   // emphasis in tax bullets and the final inspection caveat.
