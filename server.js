@@ -861,7 +861,7 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
   value = value.split(oldKebsNoticeUrl).join(canonicalKebsNoticeUrl);
   value = value.split("https://kebs.go.ke/download/validation-notice-jul-2025.pdf").join(canonicalKebsNoticeUrl);
   // Correct summaries that incorrectly describe absence of a CoR itself as the destination-inspection trigger.
-  value = value.replace(/These sources together define[^.\\n]*absence of a CoR[^.\\n]*destination inspection[^.\\n]*\\./gi,
+  value = value.replace(/These sources together define[^.\n]*absence of a CoR[^.\n]*destination inspection[^.\n]*\\./gi,
     "Together, the sources describe the pre-export roadworthiness check and the KEBS notice’s document-validation sequence: vehicles not accompanied by a CoR must submit one of the specified documents to QISJ for validation; vehicles with validated import documents are then subject to destination inspection. The notice does not establish whether other destination-inspection triggers apply.");
 
   // Remove contradictory model claims that the cited PDF is unavailable or
