@@ -866,7 +866,13 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
   // If section 4 already contains the QISJ step but omits the outcome,
   // restore the second part of the notice's sequence without implying
   // that absence of a CoR alone automatically causes destination inspection.
-  const inspectionSectionForOutcome = (value.match(/(?:^|\n)\s*\*{0,2}4\.[\s\S]*$/i) || [""])[0];
+  const inspectionLinesForOutcome = value.split("\n");
+  const inspectionSectionStart = inspectionLinesForOutcome.findIndex((line) =>
+    line.trim().replaceAll("*", "").startsWith("4.")
+  );
+  const inspectionSectionForOutcome = inspectionSectionStart >= 0
+    ? inspectionLinesForOutcome.slice(inspectionSectionStart).join("\n")
+    : "";
   if (/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES\.pdf/i.test(inspectionSectionForOutcome) &&
       /QISJ for validation/i.test(inspectionSectionForOutcome) &&
       !/vehicles with validated import documents will be subjected to destination inspection/i.test(inspectionSectionForOutcome)) {
