@@ -856,7 +856,7 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
   // Canonicalize the July 2025 KEBS destination-inspection notice URL
   // wherever the notice is cited in the age or inspection sections.
   value = value.replace(
-    /https?:\\/\\/(?:www\\.)?kebs\\.go\\.ke\\/download\\/validation[-_]notice[-_]jul[-_]2025\\.pdf/gi,
+    /https?:\/\/(?:www\.)?kebs\.go\.ke\/download\/validation[-_]notice[-_]jul[-_]2025\.pdf/gi,
     "https://www.kebs.org/wp-content/uploads/2025/07/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES.pdf"
   );
 
