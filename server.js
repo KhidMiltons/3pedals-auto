@@ -1686,9 +1686,9 @@ app.post("/api/chat", async (req, res) => {
 
     let { response: groqResponse, data: payload } = await sendGroqRequest(requestBody);
 
-    // Groq can reject malformed model-generated browser-search tool arguments.
-    // Retry that specific parse failure up to twice, reducing temperature by 0.2
-    // each time. Do not retry rate limits or unrelated API errors.
+    // Groq may reject a malformed browser-search tool call or reject a required
+    // tool call when the model fails to emit one. Retry twice, then relax only
+    // tool_choice to auto so the model can either search or return a normal answer.
     let toolParseRetries = 0;
     while (
       !groqResponse.ok &&
@@ -1707,13 +1707,12 @@ app.post("/api/chat", async (req, res) => {
         attemptedArgumentsLength: typeof failedGeneration?.attempted_arguments === "string"
           ? failedGeneration.attempted_arguments.length
           : null,
+        errorCode: payload?.error?.code || null,
       });
       const retryBody = {
         ...requestBody,
-        temperature: Math.max(
-          0.2,
-          Number(requestBody.temperature ?? 1) - (0.2 * toolParseRetries)
-        ),
+        temperature: Math.max(0.2, Number(requestBody.temperature ?? 1) - (0.2 * toolParseRetries)),
+        tool_choice: "auto",
       };
       ({ response: groqResponse, data: payload } = await sendGroqRequest(retryBody));
     }
@@ -1722,7 +1721,7 @@ app.post("/api/chat", async (req, res) => {
       const apiMessage = payload?.error?.message || payload?.message || `Groq API request failed (${groqResponse.status}).`;
       const error = new Error(
         payload?.error?.failed_generation
-          ? "Groq could not parse the generated Search tool call after one retry. Please retry Search shortly."
+          ? "Groq could not complete the Search tool call after two retries. Please retry Search shortly."
           : apiMessage
       );
       error.status = groqResponse.status;
