@@ -835,23 +835,23 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
 
   // Restore the QISJ document-submission step whenever the July 2025
   // destination-inspection notice is cited in section 4.
-  const finalInspectionSectionMatch = value.match(/(?:^|\\n)\\s*\\*{0,2}4\\.[\\s\\S]*$/i);
+  const finalInspectionSectionMatch = value.match(/(?:^|\n)\s*\*{0,2}4\.[\s\S]*$/i);
   if (finalInspectionSectionMatch) {
     const finalInspectionSection = finalInspectionSectionMatch[0];
-    if (/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES\\.pdf/i.test(finalInspectionSection) && !/QISJ[\\s\\S]{0,160}validation/i.test(finalInspectionSection)) {
+    if (/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES\.pdf/i.test(finalInspectionSection) && !/QISJ[\s\S]{0,160}validation/i.test(finalInspectionSection)) {
       const qisjStep = "The notice directs importers of vehicles not accompanied by a Certificate of Roadworthiness (CoR) to submit copies of the logbook, deregistration certificate or export certificate to QISJ for validation. Vehicles with validated import documents will be subjected to destination inspection.";
-      value = value.replace(finalInspectionSection, finalInspectionSection.replace(/(The KEBS notice describes document validation|\\*\\*Sources:\*\\*)/i, qisjStep + "\\n\\n$1"));
+      value = value.replace(finalInspectionSection, finalInspectionSection.replace(/(The KEBS notice describes document validation|\*\*Sources:\*\*)/i, qisjStep + "\n\n$1"));
     }
   }
 
   // Normalize the section-four heading after model formatting, and keep it
   // out of the generic unmatched-bold repair below.
-  value = value.split("\\n").map((line) => {
-    if (/^\\s*\\*{0,2}4\\./i.test(line)) {
-      return line.replace(/^\\s*\\*{0,2}4\\.\\*{0,2}\\s*/, "4. ").replace(/\\*+\\s*$/, "").trimEnd();
+  value = value.split("\n").map((line) => {
+    if (/^\s*\*{0,2}4\./i.test(line)) {
+      return line.replace(/^\s*\*{0,2}4\.\*{0,2}\s*/, "4. ").replace(/\*+\s*$/, "").trimEnd();
     }
     return line;
-  }).join("\\n");
+  }).join("\n");
 
   // Close an unmatched bold span on its own output line, avoiding broken
   // emphasis in tax bullets and the final inspection caveat.
