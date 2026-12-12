@@ -911,8 +911,9 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
   value = value.replace(/\(?document not publicly retrievable;\s*no full URL available\)?/gi, "");
   value = value.replace(/\bThis is the only explicit trigger found\.?/gi,
     "The notice does not establish whether other destination-inspection triggers apply.");
-  const duplicateInspectionCaveat = "The KEBS notice describes document validation for vehicles not accompanied by a CoR and states that vehicles with validated import documents will be subjected to destination inspection; it does not establish whether other destination-inspection triggers apply.";
-  value = value.split(duplicateInspectionCaveat).join("The notice does not establish whether other destination-inspection triggers apply.");
+  // Keep the validated-documents destination-inspection requirement intact.
+  // The earlier deduplication block already removes repeated full caveat sentences;
+  // do not replace this sentence with the caveat alone.
 
   // Close an unmatched bold span on its own output line, avoiding broken
   // emphasis in tax bullets and the final inspection caveat.
