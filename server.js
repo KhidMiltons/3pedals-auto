@@ -902,14 +902,33 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
     }
   }
 
-  // Normalize the section-four heading after model formatting, and keep it
-  // out of the generic unmatched-bold repair below.
-  value = value.split("\n").map((line) => {
+  // Normalize section four even when the model puts its title on the next line.
+  const headingLines = value.split("\n");
+  const normalizedHeadingLines = [];
+  for (let i = 0; i < headingLines.length; i += 1) {
+    const line = headingLines[i];
     if (/^\s*\*{0,2}4\./i.test(line)) {
-      return line.replace(/^\s*\*{0,2}4\.\*{0,2}\s*/, "4. ").replace(/\*+\s*$/, "").trimEnd();
+      let headingTitle = line
+        .replace(/^\s*\*{0,2}4\.\s*/, "")
+        .replace(/\*+/g, "")
+        .trim();
+      if (!headingTitle && i + 1 < headingLines.length &&
+          /^\s*\*{0,2}Inspection requirements\b/i.test(headingLines[i + 1])) {
+        headingTitle = headingLines[i + 1].replace(/\*/g, "").trim();
+        i += 1;
+      }
+      normalizedHeadingLines.push("4. " + (headingTitle || "Inspection requirements"));
+      continue;
     }
-    return line;
-  }).join("\n");
+    normalizedHeadingLines.push(line);
+  }
+  value = normalizedHeadingLines.join("\n");
+
+  // Keep source attribution in one consolidated list at the end of the answer.
+  value = value.split("\n").filter((line) =>
+    !/^\s*\*{0,2}Sources?\*{0,2}\s*[:–—-]/i.test(line) &&
+    !/^\s*\*Source:\*/i.test(line)
+  ).join("\n");
 
   // Canonicalize the July 2025 KEBS notice URL using literal string replacement.
   const oldKebsNoticeUrl = "https://kebs.go.ke/download/validation-notice-jul-2025.pdf";
@@ -1713,9 +1732,22 @@ app.post("/api/chat", async (req, res) => {
             } catch { return false; }
           })
         : groundingSources;
-      const sourceList = displayedSources.length
-        ? "\n\n**Official sources returned by browser search**\n" +
-          displayedSources
+      const uniqueDisplayedSources = [];
+      const seenDisplayedSourceUrls = new Set();
+      for (const source of displayedSources) {
+        try {
+          const normalizedUrl = new URL(source.uri);
+          normalizedUrl.hash = "";
+          const sourceKey = normalizedUrl.href.replace(/\/$/, "");
+          if (!seenDisplayedSourceUrls.has(sourceKey)) {
+            seenDisplayedSourceUrls.add(sourceKey);
+            uniqueDisplayedSources.push(source);
+          }
+        } catch {}
+      }
+      const sourceList = uniqueDisplayedSources.length
+        ? "\n\n**Official sources**\n" +
+          uniqueDisplayedSources
             .slice(0, 5)
             .map((source) => "- [" + source.title.replace(/[\[\]\n]/g, "") + "](" + source.uri + ")")
             .join("\n")
@@ -2080,8 +2112,23 @@ app.post("/api/chat", async (req, res) => {
     }
 
     const hasMarkdownSourceLinks = /\[[^\]]+\]\(https?:\/\/[^)]+\)/i.test(finalReply);
-    const sourceList = groundingSources.length
-      ? "\n\n**Sources returned by browser search**\n" + groundingSources.map((source) => "- [" + source.title.replace(/[\[\]\n]/g, "") + "](" + source.uri + ")").join("\n")
+    const uniqueGroundingSources = [];
+    const seenGroundingSourceUrls = new Set();
+    for (const source of groundingSources) {
+      try {
+        const normalizedUrl = new URL(source.uri);
+        normalizedUrl.hash = "";
+        const sourceKey = normalizedUrl.href.replace(/\/$/, "");
+        if (!seenGroundingSourceUrls.has(sourceKey)) {
+          seenGroundingSourceUrls.add(sourceKey);
+          uniqueGroundingSources.push(source);
+        }
+      } catch {}
+    }
+    const sourceList = uniqueGroundingSources.length
+      ? "\n\n**Official sources**\n" + uniqueGroundingSources
+          .map((source) => "- [" + source.title.replace(/[\[\]\n]/g, "") + "](" + source.uri + ")")
+          .join("\n")
       : "";
     const searchReply = effectiveMode === "search" && groundingSources.length === 0 && !hasMarkdownSourceLinks
       ? finalReply + "\n\n**Source verification warning:** Browser search did not return extractable source URLs. Treat legal, tax, date and numerical claims as unverified; do not rely on citation markers alone."
