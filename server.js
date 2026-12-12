@@ -799,15 +799,14 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
   }
 
   // Remove model-generated duplicate tax sections that sometimes appear
-  // after section 4. The deterministic section 3 above is the single source
-  // of truth for the rates, bases and FAQ conflict.
-  const taxHeadingPattern = /(?:^|\\n)\\s*\\*{0,2}3(?:[.\\s ]+)(?:Tax rates|Applicable tax rates)[^\\n]*\\n/gi;
+  // after section 4. Keep the first tax section and remove any later duplicate.
+  const taxHeadingPattern = /(?:^|\n)\s*\*{0,2}3(?:[.\s ]+)(?:Tax rates|Applicable tax rates)[^\n]*\n/gi;
   const taxHeadings = [...value.matchAll(taxHeadingPattern)];
   if (taxHeadings.length > 1) {
-    const secondHeadingIndex = taxHeadings[1].index + (taxHeadings[1][0].startsWith("\\n") ? 1 : 0);
-    const trailingSourcesIndex = value.search(/\\n\\s*\\*{0,2}Sources returned by browser search\\*{0,2}/i);
+    const secondHeadingIndex = taxHeadings[1].index + (taxHeadings[1][0].startsWith("\n") ? 1 : 0);
+    const trailingSourcesIndex = value.search(/\n\s*\*{0,2}Sources returned by browser search\*{0,2}/i);
     if (trailingSourcesIndex > secondHeadingIndex) {
-      value = value.slice(0, secondHeadingIndex).trimEnd() + "\\n\\n" + value.slice(trailingSourcesIndex).trimStart();
+      value = value.slice(0, secondHeadingIndex).trimEnd() + "\n\n" + value.slice(trailingSourcesIndex).trimStart();
     } else {
       value = value.slice(0, secondHeadingIndex).trimEnd();
     }
