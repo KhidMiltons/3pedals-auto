@@ -2100,7 +2100,7 @@ app.post("/api/chat", async (req, res) => {
       message = "Groq API key was rejected. Check that GROQ_API_KEY in Render is correct and active.";
     } else if (/rate_limit|rate limit|tokens per day|requests per day|too many requests/i.test(message) || status === 429) {
       console.warn("Groq rate limit response:", { mode: effectiveMode, status });
-      message = "The AI advisor has reached Groq's free usage limit. This request was not processed, and no automatic retry was made. Please wait for the allowance to reset before trying again; no paid upgrade is required to continue using the free tier.";
+      message = "The AI Advisor is temporarily at capacity. Please try again shortly.";
     }
     res.status(status >= 400 && status < 600 ? status : 500).json({ error: message });
   }
