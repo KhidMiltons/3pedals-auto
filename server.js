@@ -738,13 +738,27 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
     /mygov\.go\.ke\/sites\/default\/files\/2026-01\/MyGov%20Novemba%2018%2C%202025\.pdf/i.test(String(source.uri || "")) ||
     (/mygov\.go\.ke/i.test(String(source.uri || "")) && /18.{0,4}November.{0,4}2025|Novemba 18, 2025/i.test(String(source.title || "")))
   );
-  const ageSection = (value.match(/(?:^|\n)\s*\*{0,2}1\.[\s\S]*?(?=\n\s*\*{0,2}2\.)/i) || [""])[0];
-  if (kebs2026Source && !/1\s*(?:st)?\s+January\s+2019|2019\s+and\s+later/i.test(ageSection)) {
-    value = value.replace(
-      /((?:\*{0,2})1\.[\s\S]*?)(?=\n\s*\*{0,2}2\.)/i,
-      (section) => section.trimEnd() +
-        "\n\nThe KEBS notice reproduced in the MyGov issue of 18 November 2025 states that only RHD vehicles with a Year of First Registration from 1 January 2019 onward are allowed effective 1 January 2026; it gives a year-based cutoff but no anniversary/day-count method. *Source:* **Notice to Importers of Used/Second-Hand Motor Vehicles** (MyGov, 18 November 2025) – <https://www.mygov.go.ke/sites/default/files/2026-01/MyGov%20Novemba%2018%2C%202025.pdf>\n"
-    );
+  // A URL/title-only search hit is not evidence of the PDF's contents.
+  // Require the returned source payload itself to contain all three elements
+  // before allowing the 2026 cutoff claim into the answer.
+  const mygovEvidenceText = kebs2026Source ? JSON.stringify(kebs2026Source) : "";
+  const mygovCutoffVerified =
+    /1\s*(?:st)?\s+January\s+2019|2019\s+and\s+later/i.test(mygovEvidenceText) &&
+    /1\s*(?:st)?\s+January\s+2026/i.test(mygovEvidenceText) &&
+    /right[- ]hand drive|\bRHD\b/i.test(mygovEvidenceText);
+  const mygovClaimPattern = /(?:The KEBS notice reproduced in the MyGov issue|The MyGov notice|The notice reproduced in the MyGov issue)[^\n]*(?:2019|2026)[^\n]*(?:\n\s*)?(?:\*Source:\*[^\n]*mygov\.go\.ke[^\n]*|Source:[^\n]*mygov\.go\.ke[^\n]*)?/gi;
+  if (!mygovCutoffVerified) {
+    value = value.replace(mygovClaimPattern, "");
+    value = value.replace(/\n{3,}/g, "\n\n");
+  } else {
+    const ageSection = (value.match(/(?:^|\n)\s*\*{0,2}1\.[\s\S]*?(?=\n\s*\*{0,2}2\.)/i) || [""])[0];
+    if (!/1\s*(?:st)?\s+January\s+2019|2019\s+and\s+later/i.test(ageSection)) {
+      value = value.replace(
+        /((?:\*{0,2})1\.[\s\S]*?)(?=\n\s*\*{0,2}2\.)/i,
+        (section) => section.trimEnd() +
+          "\n\nThe KEBS notice reproduced in the MyGov issue of 18 November 2025 states that only RHD vehicles with a Year of First Registration from 1 January 2019 onward are allowed effective 1 January 2026; it gives a year-based cutoff but no anniversary/day-count method. *Source:* **Notice to Importers of Used/Second-Hand Motor Vehicles** (MyGov, 18 November 2025) – <https://www.mygov.go.ke/sites/default/files/2026-01/MyGov%20Novemba%2018%2C%202025.pdf>\n"
+      );
+    }
   }
 
   // Surface the differing rates in the undated KRA FAQ only when Search
@@ -842,9 +856,23 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
   const finalInspectionSectionMatch = value.match(/(?:^|\n)\s*\*{0,2}4\.[\s\S]*$/i);
   if (finalInspectionSectionMatch) {
     const finalInspectionSection = finalInspectionSectionMatch[0];
-    if (/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES\.pdf/i.test(finalInspectionSection) && !/QISJ[\s\S]{0,160}validation/i.test(finalInspectionSection)) {
-      const qisjStep = "The notice directs importers of vehicles not accompanied by a Certificate of Roadworthiness (CoR) to submit copies of the logbook, deregistration certificate or export certificate to QISJ for validation. Vehicles with validated import documents will be subjected to destination inspection.";
-      value = value.replace(finalInspectionSection, finalInspectionSection.replace(/(The KEBS notice describes document validation|\*\*Sources:\*\*)/i, qisjStep + "\n\n$1"));
+    if (/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES\.pdf/i.test(finalInspectionSection)) {
+      const hasQisjValidation =
+        /QISJ[\s\S]{0,180}validation/i.test(finalInspectionSection) ||
+        /not accompanied by a Certificate of Roadworthiness \(CoR\)[\s\S]{0,220}QISJ/i.test(finalInspectionSection);
+      const hasValidatedDestinationStep =
+        /validated import documents[\s\S]{0,100}destination inspection|destination inspection[\s\S]{0,100}validated import documents/i.test(finalInspectionSection);
+      const missingSteps = [];
+      if (!hasQisjValidation) {
+        missingSteps.push("The notice directs importers of vehicles not accompanied by a Certificate of Roadworthiness (CoR) to submit copies of the logbook, deregistration certificate or export certificate to QISJ for validation.");
+      }
+      if (!hasValidatedDestinationStep) {
+        missingSteps.push("The notice states that vehicles with validated import documents will be subjected to destination inspection.");
+      }
+      if (missingSteps.length) {
+        const restoredSteps = missingSteps.join(" ");
+        value = value.replace(finalInspectionSection, finalInspectionSection.replace(/(\*\*Sources:\*\*|\*Source:\*)/i, restoredSteps + "\n\n$1"));
+      }
     }
   }
 
