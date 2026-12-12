@@ -871,7 +871,19 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
       }
       if (missingSteps.length) {
         const restoredSteps = missingSteps.join(" ");
-        value = value.replace(finalInspectionSection, finalInspectionSection.replace(/(\*\*Sources:\*\*|\*Source:\*)/i, restoredSteps + "\n\n$1"));
+        const destinationStep = "The notice states that vehicles with validated import documents will be subjected to destination inspection.";
+        if (!hasValidatedDestinationStep && /The notice does not establish whether other destination-inspection triggers apply\./i.test(finalInspectionSection)) {
+          value = value.replace(
+            /The notice does not establish whether other destination-inspection triggers apply\./i,
+            destinationStep + " The notice does not establish whether other destination-inspection triggers apply."
+          );
+          const remainingQisjStep = !hasQisjValidation ? missingSteps.find((step) => /QISJ for validation/.test(step)) : "";
+          if (remainingQisjStep) {
+            value = value.replace(destinationStep, remainingQisjStep + " " + destinationStep);
+          }
+        } else {
+          value = value.replace(finalInspectionSection, finalInspectionSection.replace(/(\*\*Sources:\*\*|\*Source:\*)/i, restoredSteps + "\n\n$1"));
+        }
       }
     }
   }
