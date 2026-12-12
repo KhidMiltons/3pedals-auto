@@ -902,22 +902,28 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
     }
   }
 
-  // Normalize section four even when the model puts its title on the next line.
+  // Normalize all numbered headings into a consistent, single-line format.
   const headingLines = value.split("\n");
   const normalizedHeadingLines = [];
   for (let i = 0; i < headingLines.length; i += 1) {
     const line = headingLines[i];
-    if (/^\s*\*{0,2}4\./i.test(line)) {
-      let headingTitle = line
-        .replace(/^\s*\*{0,2}4\.\s*/, "")
-        .replace(/\*+/g, "")
-        .trim();
-      if (!headingTitle && i + 1 < headingLines.length &&
-          /^\s*\*{0,2}Inspection requirements\b/i.test(headingLines[i + 1])) {
-        headingTitle = headingLines[i + 1].replace(/\*/g, "").trim();
+    const emptyNumberedHeading = line.match(/^\s*\*{0,2}([1-4])\.\s*\*{0,2}\s*$/);
+    if (emptyNumberedHeading && i + 1 < headingLines.length) {
+      const nextLine = headingLines[i + 1].replace(/^\s*\*{0,2}|\*{0,2}\s*$/g, "").trim();
+      if (nextLine) {
+        normalizedHeadingLines.push("**" + emptyNumberedHeading[1] + ". " + nextLine + "**");
+        i += 1;
+        continue;
+      }
+    }
+    const sectionFourHeading = line.match(/^\s*\*{0,2}4\.\s*(.*?)\s*\*{0,2}\s*$/i);
+    if (sectionFourHeading) {
+      const headingTitle = sectionFourHeading[1].replace(/\*/g, "").trim() || "Inspection requirements";
+      normalizedHeadingLines.push("**4. " + headingTitle + "**");
+      if (i + 1 < headingLines.length &&
+          /^\s*\*{0,2}Inspection procedures\*{0,2}\s*$/i.test(headingLines[i + 1])) {
         i += 1;
       }
-      normalizedHeadingLines.push("4. " + (headingTitle || "Inspection requirements"));
       continue;
     }
     normalizedHeadingLines.push(line);
