@@ -972,6 +972,11 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
     }
   }
 
+  // Clean malformed emphasis around the QISJ name and trailing citation punctuation.
+  value = value.replace(/\*\*Quality Inspection Services Inc\.\s*Japan \(QISJ\)\*\*/gi,
+    "Quality Inspection Services Inc. Japan (QISJ)");
+  value = value.replace(/(【[^】]*】[.!?])\*\*(?=\s|$)/g, "$1");
+
   // Normalize all numbered headings into a consistent, single-line format.
   const headingLines = value.split("\n");
   const normalizedHeadingLines = [];
