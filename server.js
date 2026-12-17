@@ -516,6 +516,52 @@ function sanitizeKenyaTaxAndFaqClaims(text) {
   return value.replace(/\n{3,}/g, "\n\n").replace(/[ \t]+\n/g, "\n");
 }
 
+function selectKenyaImportDisplaySources(answer, sources) {
+  const text = String(answer || "");
+  const returned = Array.isArray(sources) ? sources : [];
+  const hasKraProcedureClaims =
+    /KRA.{0,80}(?:procedure|less than 8 years|right-hand drive|roadworthiness inspection|tax rates)/i.test(text) ||
+    /procedures-for-motor-vehicle/i.test(text);
+  const hasKraFaqConflict = /KRA FAQ conflict|How much duty can I expect to pay on importation/i.test(text);
+  const hasKebsJuly2025Claims =
+    /QISJ|Certificate of Roadworthiness|\bCoR\b|validated import documents|not more than\s*8\s*years|destination inspection/i.test(text);
+  const hasVerifiedMyGovCutoff =
+    /Year of First Registration from\s*1 January 2019 onward/i.test(text) &&
+    /effective\s*1 January 2026/i.test(text);
+
+  const selected = [];
+  const seen = new Set();
+  for (const source of returned) {
+    const uri = String(source?.uri || "");
+    const title = String(source?.title || "");
+    let category = "";
+    if (/kra\.go\.ke\/individual\/importing\/learn-about-importation\/procedures-for-motor-vehicle/i.test(uri) ||
+        /Procedures for Motor Vehicle/i.test(title)) {
+      category = hasKraProcedureClaims ? "kra-procedure" : "";
+    } else if (/kra\.go\.ke\/component\/kra_faq\/faq\/168/i.test(uri) ||
+               /How much duty can I expect to pay on importation of a second hand motor vehicle/i.test(title)) {
+      category = hasKraFaqConflict ? "kra-faq" : "";
+    } else if (/kebs\.org\/wp-content\/uploads\/2025\/07\/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES\.pdf/i.test(uri) ||
+               /mygov\.go\.ke\/sites\/default\/files\/2025-07\/Notice%20on%20Validation%20of%20Used%20Motor%20Vehicle/i.test(uri) ||
+               /Validation of Used Motor Vehicle Importation Documents for Vehicles Subject to Destination Inspection/i.test(title)) {
+      category = hasKebsJuly2025Claims ? "kebs-july-2025" : "";
+    } else if (/mygov\.go\.ke\/sites\/default\/files\/2026-01\/MyGov%20Novemba%2018%2C%202025\.pdf/i.test(uri)) {
+      category = hasVerifiedMyGovCutoff ? "mygov-2026-cutoff" : "";
+    }
+    if (!category) continue;
+    try {
+      const normalized = new URL(uri);
+      normalized.hash = "";
+      const key = normalized.href.replace(/\/$/, "");
+      if (!seen.has(key)) {
+        seen.add(key);
+        selected.push(source);
+      }
+    } catch {}
+  }
+  return selected;
+}
+
 function finalizeKenyaImportAnswer(text, groundingSources = []) {
   let value = String(text || "");
 
@@ -751,6 +797,7 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
   const mygovClaimPattern = /(?:The KEBS notice reproduced in the MyGov issue|The MyGov notice|The notice reproduced in the MyGov issue)[^\n]*(?:2019|2026)[^\n]*(?:\n\s*)?(?:\*Source:\*[^\n]*mygov\.go\.ke[^\n]*|Source:[^\n]*mygov\.go\.ke[^\n]*)?/gi;
   if (!mygovCutoffVerified) {
     value = value.replace(mygovClaimPattern, "");
+    value = value.replace(/\*?MyGov notice\s*\([^\n)]*\)[^\n]*PDF could not be accessed[^\n]*\.?/gi, "");
     value = value.replace(/\n{3,}/g, "\n\n");
   } else {
     const ageSection = (value.match(/(?:^|\n)\s*\*{0,2}1\.[\s\S]*?(?=\n\s*\*{0,2}2\.)/i) || [""])[0];
@@ -1737,11 +1784,7 @@ app.post("/api/chat", async (req, res) => {
       }
       const hasMarkdownSourceLinks = /\[[^\]]+\]\(https?:\/\/[^)]+\)/i.test(finalReply);
       const displayedSources = effectiveMode === "search" && isKenyaVehicleImportQuestion(lastUserMsg)
-        ? groundingSources.filter((source) => {
-            try {
-              return /(^|\.)kra\.go\.ke$|(^|\.)kebs\.org$|(^|\.)mygov\.go\.ke$|(^|\.)parliament\.go\.ke$/i.test(new URL(source.uri).hostname);
-            } catch { return false; }
-          })
+        ? selectKenyaImportDisplaySources(finalReply, groundingSources)
         : groundingSources;
       const uniqueDisplayedSources = [];
       const seenDisplayedSourceUrls = new Set();
@@ -2123,18 +2166,22 @@ app.post("/api/chat", async (req, res) => {
     }
 
     const hasMarkdownSourceLinks = /\[[^\]]+\]\(https?:\/\/[^)]+\)/i.test(finalReply);
-    const uniqueGroundingSources = [];
-    const seenGroundingSourceUrls = new Set();
-    for (const source of groundingSources) {
-      try {
-        const normalizedUrl = new URL(source.uri);
-        normalizedUrl.hash = "";
-        const sourceKey = normalizedUrl.href.replace(/\/$/, "");
-        if (!seenGroundingSourceUrls.has(sourceKey)) {
-          seenGroundingSourceUrls.add(sourceKey);
-          uniqueGroundingSources.push(source);
-        }
-      } catch {}
+    const uniqueGroundingSources = effectiveMode === "search" && isKenyaVehicleImportQuestion(lastUserMsg)
+      ? selectKenyaImportDisplaySources(finalReply, groundingSources)
+      : [];
+    if (!(effectiveMode === "search" && isKenyaVehicleImportQuestion(lastUserMsg))) {
+      const seenGroundingSourceUrls = new Set();
+      for (const source of groundingSources) {
+        try {
+          const normalizedUrl = new URL(source.uri);
+          normalizedUrl.hash = "";
+          const sourceKey = normalizedUrl.href.replace(/\/$/, "");
+          if (!seenGroundingSourceUrls.has(sourceKey)) {
+            seenGroundingSourceUrls.add(sourceKey);
+            uniqueGroundingSources.push(source);
+          }
+        } catch {}
+      }
     }
     const sourceList = uniqueGroundingSources.length
       ? "\n\n**Official sources**\n" + uniqueGroundingSources
