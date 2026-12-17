@@ -593,8 +593,8 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
   // If the July 2025 KEBS destination-inspection notice is cited anywhere,
   // insert its separate age wording immediately before section 2.
   const kebsValidationUrl = "https://www.kebs.org/wp-content/uploads/2025/07/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES.pdf";
-  const returnedSources = Array.isArray(groundingSources) ? groundingSources : [];
-  const hasReturnedKebsValidationNotice = returnedSources.some((source) => {
+  const kebsAgeReturnedSources = Array.isArray(groundingSources) ? groundingSources : [];
+  const hasReturnedKebsValidationNotice = kebsAgeReturnedSources.some((source) => {
     const uri = String(source?.uri || "").toLowerCase();
     return uri.includes("/wp-content/uploads/2025/07/public-notice-validation-of-used-motor-vehicles.pdf") ||
       uri.includes("/sites/default/files/2025-07/notice%20on%20validation%20of%20used%20motor%20vehicle");
