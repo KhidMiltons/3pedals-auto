@@ -994,14 +994,20 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
   }
   value = normalizedHeadingLines.join("\n");
 
-  // Keep source attribution in one consolidated list at the end of the answer.
-  // Remove a model-generated Sources block at the end; the API appends one deduplicated
-  // official-source list from the URLs actually returned by browser search.
-  value = value.replace(/\n\s*\*{0,2}Sources?\*{0,2}\s*\n[\s\S]*$/i, "");
+  // Keep source attribution in one consolidated API-generated list.
+  // Remove model-generated Sources OR Official sources blocks so they cannot
+  // leak unrelated links into the final response before the filtered list.
+  value = value.replace(/\n\s*\*{0,2}(?:Official\s+)?Sources?\*{0,2}\s*\n[\s\S]*$/i, "");
   value = value.split("\n").filter((line) =>
-    !/^\s*\*{0,2}Sources?\*{0,2}\s*[:–—-]/i.test(line) &&
+    !/^\s*\*{0,2}(?:Official\s+)?Sources?\*{0,2}\s*[:–—-]/i.test(line) &&
     !/^\s*\*Source:\*/i.test(line)
   ).join("\n");
+
+  // Remove recurring trailing fragments and redundant blanket disclaimers.
+  value = value.replace(/\n\s*(?:and\s+)?are cited in each section\.?\s*$/i, "");
+  value = value.replace(/\n\s*The cited sources describe the requirements set out above; they do not establish whether other requirements apply\.?\s*$/i, "");
+  value = value.replace(/apply[.””]?\*?\s*(?=\n|$)/g, "apply.");
+  value = value.replace(/\n{3,}/g, "\n\n");
 
   // Canonicalize the July 2025 KEBS notice URL using literal string replacement.
   const oldKebsNoticeUrl = "https://kebs.go.ke/download/validation-notice-jul-2025.pdf";
