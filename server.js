@@ -994,6 +994,26 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
   }
   value = normalizedHeadingLines.join("\n");
 
+  // If the model emits an incomplete tax summary and then a second,
+  // complete supported-bases table, keep the complete table only. This also
+  // prevents duplicated IDF rows and omitted RDL rows in the earlier summary.
+  const cleanupLines = value.split("\n");
+  const taxHeadingIndexes = [];
+  for (let i = 0; i < cleanupLines.length; i += 1) {
+    if (/^\s*\*{0,2}3[.)]?\s*(?:applicable\s+)?tax(?:es|\s+rates)\b/i.test(cleanupLines[i])) {
+      taxHeadingIndexes.push(i);
+    }
+  }
+  if (taxHeadingIndexes.length > 1) {
+    const firstTaxHeading = taxHeadingIndexes[0];
+    const completeTaxHeading = taxHeadingIndexes[taxHeadingIndexes.length - 1];
+    const completeHeadingText = cleanupLines[completeTaxHeading];
+    if (/supported\s+bases|tax\s+base/i.test(completeHeadingText)) {
+      cleanupLines.splice(firstTaxHeading, completeTaxHeading - firstTaxHeading);
+    }
+  }
+  value = cleanupLines.filter((line) => !/^\s*\*{4,}\s*$/.test(line)).join("\n");
+
   // Keep source attribution in one consolidated API-generated list.
   // Remove model-generated Sources OR Official sources blocks so they cannot
   // leak unrelated links into the final response before the filtered list.
