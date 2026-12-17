@@ -521,7 +521,7 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
 
   // Normalize common heading, quote and attribution defects in generated answers.
   // Correct the recurring typo in the quoted KRA age wording without changing its meaning.
-  value = value.replace(/less than\\s*8\\s*years old\\s+form the year of first registration/gi, "less than 8 years old from the year of first registration");
+  value = value.replace(/less than\s*8\s*years old\s+form the year of first registration/gi, "less than 8 years old from the year of first registration");
   value = value.replace(/^(\s*\*{0,2}[1-4]\.[^\n]*?)\*{2,}\s*$/gm, "$1");
   // Remove stray closing bold markers on descriptive subheading lines.
   value = value.replace(/^([^\n]*(?:age limit|first-registration calculation|inspection trigger|pre[- ]export inspection)[^\n]*?)\*{2,}\s*$/gim, "$1");
@@ -935,7 +935,7 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
   // Keep source attribution in one consolidated list at the end of the answer.
   // Remove a model-generated Sources block at the end; the API appends one deduplicated
   // official-source list from the URLs actually returned by browser search.
-  value = value.replace(/\\n\\s*\\*{0,2}Sources?\\*{0,2}\\s*\\n[\\s\\S]*$/i, "");
+  value = value.replace(/\n\s*\*{0,2}Sources?\*{0,2}\s*\n[\s\S]*$/i, "");
   value = value.split("\n").filter((line) =>
     !/^\s*\*{0,2}Sources?\*{0,2}\s*[:–—-]/i.test(line) &&
     !/^\s*\*Source:\*/i.test(line)
