@@ -562,8 +562,24 @@ function selectKenyaImportDisplaySources(answer, sources) {
   return selected;
 }
 
+function getKenyaImportDisplaySourceTitle(source) {
+  const uri = String(source?.uri || "");
+  if (/kra\\.go\\.ke\\/component\\/kra_faq\\/faq\\/168/i.test(uri)) {
+    return "How much duty can I expect to pay on importation of a second hand motor vehicle? – KRA";
+  }
+  if (/kebs\\.org\\/wp-content\\/uploads\\/2025\\/07\\/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES\\.pdf/i.test(uri) ||
+      /mygov\\.go\\.ke\\/sites\\/default\\/files\\/2025-07\\/Notice%20on%20Validation%20of%20Used%20Motor%20Vehicle/i.test(uri)) {
+    return "Validation of Used Motor Vehicle Importation Documents for Vehicles Subject to Destination Inspection – KEBS";
+  }
+  return String(source?.title || "").replace(/[\\[\\]\\n]/g, "");
+}
+
 function finalizeKenyaImportAnswer(text, groundingSources = []) {
   let value = String(text || "");
+
+  // Do not claim URLs are live unless each URL was explicitly checked.
+  value = value.replace(/All URLs are live as of (?:the )?search date\\.?/gi, "");
+  value = value.replace(/\\n{3,}/g, "\\n\\n");
 
   // Normalize common heading, quote and attribution defects in generated answers.
   // Correct the recurring typo in the quoted KRA age wording without changing its meaning.
