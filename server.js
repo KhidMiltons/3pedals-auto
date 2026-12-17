@@ -1818,7 +1818,7 @@ app.post("/api/chat", async (req, res) => {
         ? "\n\n**Official sources**\n" +
           uniqueDisplayedSources
             .slice(0, 5)
-            .map((source) => "- [" + source.title.replace(/[\[\]\n]/g, "") + "](" + source.uri + ")")
+            .map((source) => "- [" + getKenyaImportDisplaySourceTitle(source) + "](" + source.uri + ")")
             .join("\n")
         : "";
       const responseReply =
@@ -2200,7 +2200,7 @@ app.post("/api/chat", async (req, res) => {
     }
     const sourceList = uniqueGroundingSources.length
       ? "\n\n**Official sources**\n" + uniqueGroundingSources
-          .map((source) => "- [" + source.title.replace(/[\[\]\n]/g, "") + "](" + source.uri + ")")
+          .map((source) => "- [" + getKenyaImportDisplaySourceTitle(source) + "](" + source.uri + ")")
           .join("\n")
       : "";
     const searchReply = effectiveMode === "search" && groundingSources.length === 0 && !hasMarkdownSourceLinks
