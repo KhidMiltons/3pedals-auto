@@ -1090,6 +1090,35 @@ function finalizeKenyaImportAnswer(text, groundingSources = [], userQuestion = "
   return value.replace(/\n{3,}/g, "\n\n").trim();
 }
 
+function validateKenyaImportTaxSection(text, groundingSources = []) {
+  const value = String(text || "");
+  const sectionMatch = value.match(/(?:^|\\n)\\s*\\*{0,2}4\\.[\\s\\S]*?(?=\\n\\s*\\*{0,2}(?:Sources?|Official sources)\\b|$)/i);
+  const section = sectionMatch ? sectionMatch[0] : "";
+  const requiredRows = [
+    /\\|\\s*Import Duty\\s*\\|/i,
+    /\\|\\s*Excise Duty\\s*\\|/i,
+    /\\|\\s*(?:Value-Added Tax(?: \\(VAT\\))?|VAT)\\s*\\|/i,
+    /\\|\\s*(?:Import Declaration Fee(?: \\(IDF\\))?|IDF)\\s*\\|/i,
+    /\\|\\s*(?:Railway Development Levy(?: \\(RDL\\))?|RDL)\\s*\\|/i
+  ];
+  const missingRows = requiredRows.some((pattern) => !pattern.test(section));
+  const faqWasRetrieved = (groundingSources || []).some((source) =>
+    /kra\\.go\\.ke\\/component\\/kra_faq\\/faq\\/168/i.test(String(source?.uri || ""))
+  );
+  const missingFaqConflict = faqWasRetrieved &&
+    !(/KRA FAQ conflict/i.test(section) &&
+      /IDF\\s*\\*{0,2}2%/i.test(section) &&
+      /RDL\\s*\\*{0,2}1\\.5%/i.test(section) &&
+      /IDF\\s*\\*{0,2}3\\.5%/i.test(section) &&
+      /RDL\\s*\\*{0,2}2%/i.test(section));
+  return {
+    valid: Boolean(section) && !missingRows && !missingFaqConflict,
+    missingRows,
+    missingFaqConflict,
+    faqWasRetrieved
+  };
+}
+
 function findKenyaImportAnswerIssues(text) {
   const value = String(text || "").replace(/\r/g, "");
   const issues = new Set();
@@ -2214,7 +2243,12 @@ app.post("/api/chat", async (req, res) => {
     // If a known unsafe conclusion is detected, return a warning and retain the
     // original browser-search links so the user can verify the unresolved points.
     if (effectiveMode === "search" && isKenyaVehicleImportQuestion(lastUserMsg)) {
+      const taxSectionAudit = validateKenyaImportTaxSection(finalReply, groundingSources);
       const detectedIssues = findKenyaImportAnswerIssues(finalReply);
+      if (!taxSectionAudit.valid) {
+        detectedIssues.push("incomplete_tax_table");
+        console.warn("Kenya import tax section withheld by completeness guard:", taxSectionAudit);
+      }
       if (choice?.finish_reason === "length") detectedIssues.push("incomplete_four_part_answer");
       if (detectedIssues.length) {
         console.warn("Kenya import answer guard triggered; unsafe answer withheld:", {
@@ -2229,6 +2263,7 @@ app.post("/api/chat", async (req, res) => {
           inferred_individual_tax_bases: "the individual tax bases",
           unsupported_exhaustive_rhd_claim: "an exhaustive claim about RHD exceptions",
           incomplete_four_part_answer: "an answer cut off before all four sections were completed",
+          incomplete_tax_table: "the tax section is missing one or more of the five required tax rows or a retrieved KRA FAQ rate conflict",
         };
         const flaggedTopics = detectedIssues.map((code) => (issueLabels[code] || code) + " [" + code + "]").join("; ");
         finalReply = "I withheld this Search answer because the safety check found a potentially unsupported statement about: " + flaggedTopics + ". This identifies a wording risk, not a legal finding that the statement is false. The affected point(s) need confirmation from the applicable current KRA/KEBS instrument before being presented as settled. The browser-search source links are retained below; the other parts of the answer were not independently certified by this check.";
