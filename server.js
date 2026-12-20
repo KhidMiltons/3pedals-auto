@@ -864,7 +864,7 @@ function finalizeKenyaImportAnswer(text, groundingSources = [], userQuestion = "
       "| RDL | **2%** | Not individually specified on that page |\n\n" +
       "The customs-value heading is applied only to rows within the KRA table; no individual VAT, IDF or RDL base is inferred. *Source:* **Procedures for Motor Vehicle – KRA** (undated live page) – <" + kraProcedureUrl + ">" +
       faqConflict + "\n";
-    const section4Pattern = /(?:^|\n)\\s*\\*{0,2}4\\.[\\s\\S]*$/i;
+    const section4Pattern = /(?:^|\n)\s*\*{0,2}4\.[\s\S]*$/i;
     if (section4Pattern.test(value)) {
       value = value.replace(section4Pattern, (section) => {
         const prefix = section.startsWith("\n") ? "\n" : "";
