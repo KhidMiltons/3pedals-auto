@@ -589,6 +589,10 @@ function finalizeKenyaImportAnswer(text, groundingSources = [], userQuestion = "
     "Procedures for Motor Vehicle – KRA (undated live page)");
   value = value.replace(/KRA\s*[-–]\s*“?Procedures for Motor Vehicle”?\s*\(2026\)/gi,
     "KRA – Procedures for Motor Vehicle (undated live page)");
+  value = value.replace(/KRA\s*[-–]\s*“?Procedures for Motor Vehicle”?\s*,\s*2026\b/gi,
+    "KRA – Procedures for Motor Vehicle (undated live page)");
+  value = value.replace(/Procedures for Motor Vehicle\s*[-–]\s*KRA\s*,\s*2026\b/gi,
+    "Procedures for Motor Vehicle – KRA (undated live page)");
 
   // Do not claim URLs are live unless each URL was explicitly checked.
   value = value.replace(/All URLs are live as of (?:the )?search date\.?/gi, "");
