@@ -577,8 +577,8 @@ function getKenyaImportDisplaySourceTitle(source) {
 function finalizeKenyaImportAnswer(text, groundingSources = [], userQuestion = "") {
   let value = String(text || "");
   const questionText = String(userQuestion || "").toLowerCase();
-  const engineCcMatch = questionText.match(/\b(\d{3,4})\s*(?:cc|cm3|cm³)\b/i);
-  const engineCc = engineCcMatch ? Number(engineCcMatch[1]) : null;
+  const engineCcMatch = questionText.match(/\b((?:\d{1,2}[,\s\u00a0\u202f])?\d{3,4})\s*(?:cc|cm3|cm³)\b/i);
+  const engineCc = engineCcMatch ? Number(engineCcMatch[1].replace(/[,\s\u00a0\u202f]/g, "")) : null;
   const isPetrolQuestion = /\bpetrol\b|spark[- ]ignition/i.test(questionText);
   const exactExciseRate = isPetrolQuestion && engineCc > 1500 && engineCc <= 3000
     ? "**25%** (petrol passenger vehicles over 1,500cc and not over 3,000cc)"
