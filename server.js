@@ -1908,6 +1908,48 @@ app.post("/api/chat", async (req, res) => {
         finalReply = enforceKenyaRhdSection(finalReply);
         finalReply = sanitizeKenyaTaxAndFaqClaims(finalReply);
         finalReply = finalizeKenyaImportAnswer(finalReply, groundingSources, lastUserMsg);
+
+        // Apply the same fail-closed audit to Gemini Search as to Groq Search.
+        // Previously this fallback returned before the Groq-only audit, allowing
+        // truncated or unstructured import answers to reach the client.
+        const completenessAudit = validateKenyaImportAnswerCompleteness(finalReply);
+        const taxSectionAudit = validateKenyaImportTaxSection(finalReply, groundingSources);
+        const detectedIssues = findKenyaImportAnswerIssues(finalReply);
+        if (!completenessAudit.valid) {
+          detectedIssues.push("incomplete_four_part_answer");
+          console.warn("Gemini Kenya import answer withheld by four-section completeness guard:", completenessAudit);
+        }
+        if (!taxSectionAudit.valid) {
+          detectedIssues.push("incomplete_tax_table");
+          console.warn("Gemini Kenya import tax section withheld by completeness guard:", taxSectionAudit);
+        }
+        const geminiFinishReason = String(
+          geminiResponse?.candidates?.[0]?.finishReason ||
+          geminiResponse?.candidates?.[0]?.finish_reason || ""
+        ).toUpperCase();
+        if (geminiFinishReason === "MAX_TOKENS" || geminiFinishReason === "LENGTH") {
+          detectedIssues.push("incomplete_four_part_answer");
+        }
+        if (detectedIssues.length) {
+          console.warn("Gemini Kenya import answer guard triggered; unsafe answer withheld:", {
+            issueCodes: [...new Set(detectedIssues)],
+            finishReason: geminiFinishReason,
+          });
+          const issueLabels = {
+            unsupported_age_formula: "the eight-year vehicle-age calculation",
+            unsupported_exhaustive_age_claim: "an unsupported exhaustive age-rule claim",
+            ordinary_car_special_purpose_waiver: "a special-purpose waiver being applied to an ordinary passenger car",
+            overstated_destination_inspection_trigger: "the destination-inspection trigger",
+            inferred_individual_tax_bases: "the individual tax bases",
+            unsupported_exhaustive_rhd_claim: "an exhaustive claim about RHD exceptions",
+            incomplete_four_part_answer: "an answer cut off before all four sections were completed",
+            incomplete_tax_table: "the tax section is missing one or more required tax rows or a retrieved KRA FAQ rate conflict",
+          };
+          const flaggedTopics = [...new Set(detectedIssues)]
+            .map((code) => (issueLabels[code] || code) + " [" + code + "]")
+            .join("; ");
+          finalReply = "I withheld this Search answer because the safety check found: " + flaggedTopics + ". This is an answer-completeness or wording warning, not a legal finding. The affected points need confirmation from the applicable current KRA/KEBS instrument before being presented as settled.";
+        }
       }
       const hasMarkdownSourceLinks = /\[[^\]]+\]\(https?:\/\/[^)]+\)/i.test(finalReply);
       const displayedSources = effectiveMode === "search" && isKenyaVehicleImportQuestion(lastUserMsg)
