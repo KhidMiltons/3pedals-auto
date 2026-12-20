@@ -1092,25 +1092,25 @@ function finalizeKenyaImportAnswer(text, groundingSources = [], userQuestion = "
 
 function validateKenyaImportTaxSection(text, groundingSources = []) {
   const value = String(text || "");
-  const sectionMatch = value.match(/(?:^|\\n)\\s*\\*{0,2}4\\.[\\s\\S]*?(?=\\n\\s*\\*{0,2}(?:Sources?|Official sources)\\b|$)/i);
+  const sectionMatch = value.match(/(?:^|\n)\s*\*{0,2}4\.[\s\S]*?(?=\n\s*\*{0,2}(?:Sources?|Official sources)\b|$)/i);
   const section = sectionMatch ? sectionMatch[0] : "";
   const requiredRows = [
-    /\\|\\s*Import Duty\\s*\\|/i,
-    /\\|\\s*Excise Duty\\s*\\|/i,
-    /\\|\\s*(?:Value-Added Tax(?: \\(VAT\\))?|VAT)\\s*\\|/i,
-    /\\|\\s*(?:Import Declaration Fee(?: \\(IDF\\))?|IDF)\\s*\\|/i,
-    /\\|\\s*(?:Railway Development Levy(?: \\(RDL\\))?|RDL)\\s*\\|/i
+    /\|\s*Import Duty\s*\|/i,
+    /\|\s*Excise Duty\s*\|/i,
+    /\|\s*(?:Value-Added Tax(?: \(VAT\))?|VAT)\s*\|/i,
+    /\|\s*(?:Import Declaration Fee(?: \(IDF\))?|IDF)\s*\|/i,
+    /\|\s*(?:Railway Development Levy(?: \(RDL\))?|RDL)\s*\|/i
   ];
   const missingRows = requiredRows.some((pattern) => !pattern.test(section));
   const faqWasRetrieved = (groundingSources || []).some((source) =>
-    /kra\\.go\\.ke\\/component\\/kra_faq\\/faq\\/168/i.test(String(source?.uri || ""))
+    /kra\.go\.ke\/component\/kra_faq\/faq\/168/i.test(String(source?.uri || ""))
   );
   const missingFaqConflict = faqWasRetrieved &&
     !(/KRA FAQ conflict/i.test(section) &&
-      /IDF\\s*\\*{0,2}2%/i.test(section) &&
-      /RDL\\s*\\*{0,2}1\\.5%/i.test(section) &&
-      /IDF\\s*\\*{0,2}3\\.5%/i.test(section) &&
-      /RDL\\s*\\*{0,2}2%/i.test(section));
+      /IDF\s*\*{0,2}2%/i.test(section) &&
+      /RDL\s*\*{0,2}1\.5%/i.test(section) &&
+      /IDF\s*\*{0,2}3\.5%/i.test(section) &&
+      /RDL\s*\*{0,2}2%/i.test(section));
   return {
     valid: Boolean(section) && !missingRows && !missingFaqConflict,
     missingRows,
