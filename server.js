@@ -584,6 +584,12 @@ function finalizeKenyaImportAnswer(text, groundingSources = [], userQuestion = "
     ? "**25%** (petrol passenger vehicles over 1,500cc and not over 3,000cc)"
     : "Not verified for this exact fuel/engine band from the retrieved official source";
 
+  // The KRA procedure is an undated live guidance page; never invent a 2026 publication date.
+  value = value.replace(/Procedures for Motor Vehicle\\s*[-–]\\s*KRA\\s*\\(2026\\)/gi,
+    "Procedures for Motor Vehicle – KRA (undated live page)");
+  value = value.replace(/KRA\\s*[-–]\\s*“?Procedures for Motor Vehicle”?\\s*\\(2026\\)/gi,
+    "KRA – Procedures for Motor Vehicle (undated live page)");
+
   // Do not claim URLs are live unless each URL was explicitly checked.
   value = value.replace(/All URLs are live as of (?:the )?search date\.?/gi, "");
 
@@ -1088,6 +1094,24 @@ function finalizeKenyaImportAnswer(text, groundingSources = [], userQuestion = "
   if (boldDelimiterCount % 2 === 1) value = value.replace(/\*\*\s*$/, "");
 
   return value.replace(/\n{3,}/g, "\n\n").trim();
+}
+
+function validateKenyaImportAnswerCompleteness(text) {
+  const value = String(text || "").replace(/\r/g, "");
+  const headings = [1, 2, 3, 4].map((n) =>
+    new RegExp("(?:^|\\n)\\s*\\*{0,2}" + n + "\\.[^\\n]*", "i").test(value)
+  );
+  const section3Match = value.match(/(?:^|\n)\s*\*{0,2}3\.[\s\S]*?(?=\n\s*\*{0,2}4\.|\n\s*\*{0,2}(?:Official sources|Sources)\b|$)/i);
+  const section3 = section3Match ? section3Match[0] : "";
+  const section3LooksCutOff =
+    !section3 ||
+    /(?:\bImport\s*$|\bImport\s*\n|:\s*$|“[^”]*$|\*\s*$|\|\s*$)/i.test(section3.trim()) ||
+    section3.trim().length < 180;
+  return {
+    valid: headings.every(Boolean) && !section3LooksCutOff,
+    missingSections: headings.map((present, index) => present ? null : index + 1).filter(Boolean),
+    section3LooksCutOff
+  };
 }
 
 function validateKenyaImportTaxSection(text, groundingSources = []) {
@@ -2243,8 +2267,13 @@ app.post("/api/chat", async (req, res) => {
     // If a known unsafe conclusion is detected, return a warning and retain the
     // original browser-search links so the user can verify the unresolved points.
     if (effectiveMode === "search" && isKenyaVehicleImportQuestion(lastUserMsg)) {
+      const completenessAudit = validateKenyaImportAnswerCompleteness(finalReply);
       const taxSectionAudit = validateKenyaImportTaxSection(finalReply, groundingSources);
       const detectedIssues = findKenyaImportAnswerIssues(finalReply);
+      if (!completenessAudit.valid) {
+        detectedIssues.push("incomplete_four_part_answer");
+        console.warn("Kenya import answer withheld by four-section completeness guard:", completenessAudit);
+      }
       if (!taxSectionAudit.valid) {
         detectedIssues.push("incomplete_tax_table");
         console.warn("Kenya import tax section withheld by completeness guard:", taxSectionAudit);
