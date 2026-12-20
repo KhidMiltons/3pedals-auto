@@ -653,7 +653,7 @@ function finalizeKenyaImportAnswer(text, groundingSources = [], userQuestion = "
     "<" + kraProcedureUrl + ">"
   );
   const ensureKraSectionSource = (sectionNumber, nextSectionNumber) => {
-    const pattern = new RegExp("(\\n\\s*\\*{0,2}" + sectionNumber + "\\.[\\s\\S]*?)(?=\\n\\s*\\*{0,2}" + nextSectionNumber + "\\.)", "i");
+    const pattern = new RegExp("(\n\\s*\\*{0,2}" + sectionNumber + "\\.[\\s\\S]*?)(?=\n\\s*\\*{0,2}" + nextSectionNumber + "\\.)", "i");
     value = value.replace(pattern, (section) => {
       if (!/kra\.go\.ke\/individual\/importing\/learn-about-importation\/procedures-for-motor-vehicle/i.test(section)) {
         return section.trimEnd() + "\n\n*Source:* **Procedures for Motor Vehicle – KRA** (undated live page) – <" + kraProcedureUrl + ">\n";
@@ -854,24 +854,24 @@ function finalizeKenyaImportAnswer(text, groundingSources = [], userQuestion = "
       ? "\n\n**KRA FAQ conflict:** The undated KRA FAQ *How much duty can I expect to pay on importation of a second hand motor vehicle* lists IDF **2% of CIF** and RDL **1.5% of CIF**. The KRA procedure page lists IDF **3.5%** and RDL **2%**. These KRA pages conflict on both rates; the retrieved sources do not resolve which rates currently apply. The FAQ's tax-base formulas are not treated here as confirmed current 2026 rules. *Source:* <https://www.kra.go.ke/component/kra_faq/faq/168>"
       : "";
     const taxSection =
-      "**4. Tax rates and supported bases**\\n" +
-      "| Tax | Rate shown on KRA procedure page | Tax base supported by that page |\\n" +
-      "|---|---:|---|\\n" +
-      "| Import duty | **25%** | Customs value (under the page's tax-table heading) |\\n" +
-      "| Excise duty | " + exactExciseRate + " | Customs value only if within the KRA table's stated scope |\\n" +
-      "| VAT | **16%** | Not individually specified on that page |\\n" +
-      "| IDF | **3.5%** | Not individually specified on that page |\\n" +
-      "| RDL | **2%** | Not individually specified on that page |\\n\\n" +
+      "**4. Tax rates and supported bases**\n" +
+      "| Tax | Rate shown on KRA procedure page | Tax base supported by that page |\n" +
+      "|---|---:|---|\n" +
+      "| Import duty | **25%** | Customs value (under the page's tax-table heading) |\n" +
+      "| Excise duty | " + exactExciseRate + " | Customs value only if within the KRA table's stated scope |\n" +
+      "| VAT | **16%** | Not individually specified on that page |\n" +
+      "| IDF | **3.5%** | Not individually specified on that page |\n" +
+      "| RDL | **2%** | Not individually specified on that page |\n\n" +
       "The customs-value heading is applied only to rows within the KRA table; no individual VAT, IDF or RDL base is inferred. *Source:* **Procedures for Motor Vehicle – KRA** (undated live page) – <" + kraProcedureUrl + ">" +
-      faqConflict + "\\n";
-    const section4Pattern = /(?:^|\\n)\\s*\\*{0,2}4\\.[\\s\\S]*$/i;
+      faqConflict + "\n";
+    const section4Pattern = /(?:^|\n)\\s*\\*{0,2}4\\.[\\s\\S]*$/i;
     if (section4Pattern.test(value)) {
       value = value.replace(section4Pattern, (section) => {
-        const prefix = section.startsWith("\\n") ? "\\n" : "";
+        const prefix = section.startsWith("\n") ? "\n" : "";
         return prefix + taxSection;
       });
     } else {
-      value = value.trimEnd() + "\\n\\n" + taxSection;
+      value = value.trimEnd() + "\n\n" + taxSection;
     }
   }
 
