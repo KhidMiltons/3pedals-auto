@@ -574,8 +574,15 @@ function getKenyaImportDisplaySourceTitle(source) {
   return String(source?.title || "").replace(/[\[\]\n]/g, "");
 }
 
-function finalizeKenyaImportAnswer(text, groundingSources = []) {
+function finalizeKenyaImportAnswer(text, groundingSources = [], userQuestion = "") {
   let value = String(text || "");
+  const questionText = String(userQuestion || "").toLowerCase();
+  const engineCcMatch = questionText.match(/\b(\d{3,4})\s*(?:cc|cm3|cm³)\b/i);
+  const engineCc = engineCcMatch ? Number(engineCcMatch[1]) : null;
+  const isPetrolQuestion = /\bpetrol\b|spark[- ]ignition/i.test(questionText);
+  const exactExciseRate = isPetrolQuestion && engineCc > 1500 && engineCc <= 3000
+    ? "**25%** (petrol passenger vehicles over 1,500cc and not over 3,000cc)"
+    : "Not verified for this exact fuel/engine band from the retrieved official source";
 
   // Do not claim URLs are live unless each URL was explicitly checked.
   value = value.replace(/All URLs are live as of (?:the )?search date\.?/gi, "");
@@ -847,30 +854,30 @@ function finalizeKenyaImportAnswer(text, groundingSources = []) {
       ? "\n\n**KRA FAQ conflict:** The undated KRA FAQ *How much duty can I expect to pay on importation of a second hand motor vehicle* lists IDF **2% of CIF** and RDL **1.5% of CIF**. The KRA procedure page lists IDF **3.5%** and RDL **2%**. These KRA pages conflict on both rates; the retrieved sources do not resolve which rates currently apply. The FAQ's tax-base formulas are not treated here as confirmed current 2026 rules. *Source:* <https://www.kra.go.ke/component/kra_faq/faq/168>"
       : "";
     const taxSection =
-      "**3. Tax rates and supported bases**\n" +
-      "| Tax | Rate shown on KRA procedure page | Tax base supported by that page |\n" +
-      "|---|---:|---|\n" +
-      "| Import duty | **25%** | Customs value (under the page's tax-table heading) |\n" +
-       "| Excise duty (user's exact fuel/engine band) | Must be verified from the applicable current official tariff; the procedure page's 20% figure applies only to 1,001–1,500cc petrol and must not be applied to other bands | Base only if expressly stated by the applicable source |\n" +
-      "| VAT | **16%** | Not individually specified on that page |\n" +
-      "| IDF | **3.5%** | Not individually specified on that page |\n" +
-      "| RDL | **2%** | Not individually specified on that page |\n\n" +
-      "The customs-value heading is applied here only to the import-duty and excise rows; no VAT, IDF or RDL base is inferred. *Source:* **Procedures for Motor Vehicle – KRA** (undated live page) – <" + kraProcedureUrl + ">" +
-      faqConflict + "\n";
-    const section3Pattern = /(?:^|\n)\s*\*{0,2}3\.[\s\S]*?(?=\n\s*\*{0,2}4\.)/i;
-    if (section3Pattern.test(value)) {
-      value = value.replace(section3Pattern, (section) => {
-        const prefix = section.startsWith("\n") ? "\n" : "";
+      "**4. Tax rates and supported bases**\\n" +
+      "| Tax | Rate shown on KRA procedure page | Tax base supported by that page |\\n" +
+      "|---|---:|---|\\n" +
+      "| Import duty | **25%** | Customs value (under the page's tax-table heading) |\\n" +
+      "| Excise duty | " + exactExciseRate + " | Customs value only if within the KRA table's stated scope |\\n" +
+      "| VAT | **16%** | Not individually specified on that page |\\n" +
+      "| IDF | **3.5%** | Not individually specified on that page |\\n" +
+      "| RDL | **2%** | Not individually specified on that page |\\n\\n" +
+      "The customs-value heading is applied only to rows within the KRA table; no individual VAT, IDF or RDL base is inferred. *Source:* **Procedures for Motor Vehicle – KRA** (undated live page) – <" + kraProcedureUrl + ">" +
+      faqConflict + "\\n";
+    const section4Pattern = /(?:^|\\n)\\s*\\*{0,2}4\\.[\\s\\S]*$/i;
+    if (section4Pattern.test(value)) {
+      value = value.replace(section4Pattern, (section) => {
+        const prefix = section.startsWith("\\n") ? "\\n" : "";
         return prefix + taxSection;
       });
     } else {
-      value = value.trimEnd() + "\n\n" + taxSection;
+      value = value.trimEnd() + "\\n\\n" + taxSection;
     }
   }
 
   // Remove model-generated duplicate tax sections that sometimes appear
   // after section 4. Keep the first tax section and remove any later duplicate.
-  const taxHeadingPattern = /(?:^|\n)\s*\*{0,2}3(?:[.\s ]+)(?:Tax rates|Applicable tax rates)[^\n]*\n/gi;
+  const taxHeadingPattern = /(?:^|\n)\s*\*{0,2}4(?:[.\s ]+)(?:Tax rates|Applicable tax rates)[^\n]*\n/gi;
   const taxHeadings = [...value.matchAll(taxHeadingPattern)];
   if (taxHeadings.length > 1) {
     const secondHeadingIndex = taxHeadings[1].index + (taxHeadings[1][0].startsWith("\n") ? 1 : 0);
@@ -1832,7 +1839,7 @@ app.post("/api/chat", async (req, res) => {
         finalReply = sanitizeKenyaRhdClaims(finalReply).text;
         finalReply = enforceKenyaRhdSection(finalReply);
         finalReply = sanitizeKenyaTaxAndFaqClaims(finalReply);
-        finalReply = finalizeKenyaImportAnswer(finalReply, groundingSources);
+        finalReply = finalizeKenyaImportAnswer(finalReply, groundingSources, lastUserMsg);
       }
       const hasMarkdownSourceLinks = /\[[^\]]+\]\(https?:\/\/[^)]+\)/i.test(finalReply);
       const displayedSources = effectiveMode === "search" && isKenyaVehicleImportQuestion(lastUserMsg)
@@ -2175,7 +2182,7 @@ app.post("/api/chat", async (req, res) => {
       finalReply = enforceKenyaRhdSection(finalReply);
       stages.afterRhdSection = taxRowDiagnostics(finalReply);
       finalReply = sanitizeKenyaTaxAndFaqClaims(finalReply);
-      finalReply = finalizeKenyaImportAnswer(finalReply, groundingSources);
+      finalReply = finalizeKenyaImportAnswer(finalReply, groundingSources, lastUserMsg);
       stages.afterTaxSanitizer = taxRowDiagnostics(finalReply);
       console.info("Kenya import response sanitizer diagnostics:", {
         requestedMode,
