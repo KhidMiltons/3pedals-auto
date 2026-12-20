@@ -625,11 +625,11 @@ function finalizeKenyaImportAnswer(text, groundingSources = [], userQuestion = "
   // Prevent the model from collapsing the distinct KRA and KEBS age tests
   // into a single "less than 8 years" requirement.
   value = value.replace(
-    /Both (?:current, )?(?:binding )?instruments require[^.\\n]*(?:less than|under)\\s*8[^.\\n]*\\.?/gi,
+    /Both (?:current, )?(?:binding )?instruments require[^.\r\n]*(?:less than|under)\s*8[^.\r\n]*\.?/gi,
     "The wording is not identical: KRA says “less than 8 years old from the year of first registration”, while KEBS says “not more than 8 years old from the Year of First Registration”. Neither cited text specifies the detailed calculation method or reconciles the difference; the treatment of the exact-eight-year boundary should not be inferred."
   );
   value = value.replace(
-    /Both KRA and KEBS (?:require|state)[^.\\n]*less than\\s*8[^.\\n]*\\.?/gi,
+    /Both KRA and KEBS (?:require|state)[^.\r\n]*less than\s*8[^.\r\n]*\.?/gi,
     "KRA says “less than 8 years old from the year of first registration”; KEBS says “not more than 8 years old from the Year of First Registration”. The wording differs, and neither cited text explains the detailed calculation method."
   );
 
