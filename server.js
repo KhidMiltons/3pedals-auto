@@ -585,9 +585,9 @@ function finalizeKenyaImportAnswer(text, groundingSources = [], userQuestion = "
     : "Not verified for this exact fuel/engine band from the retrieved official source";
 
   // The KRA procedure is an undated live guidance page; never invent a 2026 publication date.
-  value = value.replace(/Procedures for Motor Vehicle\\s*[-–]\\s*KRA\\s*\\(2026\\)/gi,
+  value = value.replace(/Procedures for Motor Vehicle\s*[-–]\s*KRA\s*\(2026\)/gi,
     "Procedures for Motor Vehicle – KRA (undated live page)");
-  value = value.replace(/KRA\\s*[-–]\\s*“?Procedures for Motor Vehicle”?\\s*\\(2026\\)/gi,
+  value = value.replace(/KRA\s*[-–]\s*“?Procedures for Motor Vehicle”?\s*\(2026\)/gi,
     "KRA – Procedures for Motor Vehicle (undated live page)");
 
   // Do not claim URLs are live unless each URL was explicitly checked.
