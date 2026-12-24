@@ -1105,11 +1105,21 @@ function finalizeKenyaImportAnswer(text, groundingSources = [], userQuestion = "
   // The earlier deduplication block already removes repeated full caveat sentences;
   // do not replace this sentence with the caveat alone.
 
-  // Collapse repeated identical age-method warnings introduced when the model
-  // states the caveat and the sanitizer replaces an unsupported age estimate.
+  // Collapse repeated identical age-method warnings without touching other text.
   const ageMethodWarning = "The cited sources do not establish a calendar-year or anniversary-based age calculation, so no numerical age estimate is inferred.";
-  value = value.replace(
-    new RegExp("(?:^|\\n)(?:\\s*" + ageMethodWarning.replace(/[.*+?^${}()|[\]\\]/g, "\\  // Close an unmatched bold span on its own output line, avoiding broken
+  const ageWarningLines = value.split("\n");
+  const deduplicatedAgeWarningLines = [];
+  let ageWarningSeen = false;
+  for (const line of ageWarningLines) {
+    if (line.trim() === ageMethodWarning) {
+      if (ageWarningSeen) continue;
+      ageWarningSeen = true;
+    }
+    deduplicatedAgeWarningLines.push(line);
+  }
+  value = deduplicatedAgeWarningLines.join("\n");
+
+  // Close an unmatched bold span on its own output line, avoiding broken
 ") + "\\s*\\n){2,}", "gi"),
     "\\n" + ageMethodWarning + "\\n"
   );
