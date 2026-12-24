@@ -1055,7 +1055,7 @@ function finalizeKenyaImportAnswer(text, groundingSources = [], userQuestion = "
   // Do not let generated prose derive an age or eligibility conclusion from
   // first-registration and import years when the governing sources omit the method.
   value = value.split("\n").filter((line) =>
-    !/nominal age|satisf(?:y|ies|ied) both|regardless of the counting method|\b\d{4}\s*(?:→|->|to)\s*\d{4}[^\n]*\b\d+\s*years?\b/i.test(line)
+    !/nominal age|satisf(?:y|ies|ied) both|regardless of the counting method|\b\d{4}\s*(?:→|->|to)\s*\d{4}[^\n]*\b\d+\s*years?\b|(?:applying|using|given|based on)[^\n]*(?:first[- ]registered|first registration|supplied dates)[^\n]*(?:import(?:ation)?(?: year)?|\b20\d{2}\b)[^\n]*(?:age|aged|gives?)[^\n]*\b\d+\s*years?\b/i.test(line)
   ).join("\n");
 
 
