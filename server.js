@@ -1120,16 +1120,6 @@ function finalizeKenyaImportAnswer(text, groundingSources = [], userQuestion = "
   value = deduplicatedAgeWarningLines.join("\n");
 
   // Close an unmatched bold span on its own output line, avoiding broken
-") + "\\s*\\n){2,}", "gi"),
-    "\\n" + ageMethodWarning + "\\n"
-  );
-  value = value.replace(
-    new RegExp("(" + ageMethodWarning.replace(/[.*+?^${}()|[\]\\]/g, "\\  // Close an unmatched bold span on its own output line, avoiding broken
-") + ")(?:\\s*\\n\\s*\\1)+", "gi"),
-    "$1"
-  );
-
-  // Close an unmatched bold span on its own output line, avoiding broken
   // emphasis in tax bullets and the final inspection caveat.
   value = value.split("\n").map((line) =>
     (/^\s*4\.\s/.test(line)) ? line : (((line.match(/\*\*/g) || []).length % 2 === 1) ? line + "**" : line)
