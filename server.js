@@ -552,8 +552,17 @@ function selectKenyaImportDisplaySources(answer, sources) {
     const uri = String(source?.uri || "");
     const title = String(source?.title || "");
     let category = "";
-    if (/kra\.go\.ke\/individual\/importing\/learn-about-importation\/procedures-for-motor-vehicle/i.test(uri) ||
-        /Procedures for Motor Vehicle/i.test(title)) {
+    // Retain only the canonical KRA procedure page; exclude nested
+    // derivative pages such as "/184-importing-a-vehicle".
+    let isCanonicalKraProcedure = false;
+    try {
+      const parsedSourceUrl = new URL(uri);
+      const normalizedPath = parsedSourceUrl.pathname.replace(/\/+$/, "");
+      isCanonicalKraProcedure =
+        parsedSourceUrl.hostname.replace(/^www\./i, "").toLowerCase() === "kra.go.ke" &&
+        normalizedPath.toLowerCase() === "/individual/importing/learn-about-importation/procedures-for-motor-vehicle";
+    } catch {}
+    if (isCanonicalKraProcedure) {
       category = hasKraProcedureClaims ? "kra-procedure" : "";
     } else if (/kra\.go\.ke\/component\/kra_faq\/faq\/168/i.test(uri) ||
                /How much duty can I expect to pay on importation of a second hand motor vehicle/i.test(title)) {
@@ -1095,6 +1104,20 @@ function finalizeKenyaImportAnswer(text, groundingSources = [], userQuestion = "
   // Keep the validated-documents destination-inspection requirement intact.
   // The earlier deduplication block already removes repeated full caveat sentences;
   // do not replace this sentence with the caveat alone.
+
+  // Collapse repeated identical age-method warnings introduced when the model
+  // states the caveat and the sanitizer replaces an unsupported age estimate.
+  const ageMethodWarning = "The cited sources do not establish a calendar-year or anniversary-based age calculation, so no numerical age estimate is inferred.";
+  value = value.replace(
+    new RegExp("(?:^|\\n)(?:\\s*" + ageMethodWarning.replace(/[.*+?^${}()|[\]\\]/g, "\\  // Close an unmatched bold span on its own output line, avoiding broken
+") + "\\s*\\n){2,}", "gi"),
+    "\\n" + ageMethodWarning + "\\n"
+  );
+  value = value.replace(
+    new RegExp("(" + ageMethodWarning.replace(/[.*+?^${}()|[\]\\]/g, "\\  // Close an unmatched bold span on its own output line, avoiding broken
+") + ")(?:\\s*\\n\\s*\\1)+", "gi"),
+    "$1"
+  );
 
   // Close an unmatched bold span on its own output line, avoiding broken
   // emphasis in tax bullets and the final inspection caveat.
