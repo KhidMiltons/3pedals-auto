@@ -639,7 +639,12 @@ function finalizeKenyaImportAnswer(text, groundingSources = [], userQuestion = "
     const sectionOneIndex = value.search(/(?:^|\n)\s*\*{0,2}1\./i);
     if (sectionOneIndex >= 0 && sectionTwoIndex > sectionOneIndex) {
       const sectionOne = value.slice(sectionOneIndex, sectionTwoIndex);
-      if (!/not more than\s*8(?:\s*\(eight\))?\s*years old[\s*_]*from[\s*_]*the Year of First Registration/i.test(sectionOne)) {
+      // Ignore Markdown emphasis when checking whether the model already quoted
+      // the KEBS age wording; bold markers can split the phrase mid-sentence.
+      const plainSectionOne = sectionOne.replace(/[*_]/g, "").replace(/\s+/g, " ");
+      const alreadyHasKebsAgeWording =
+        /not more than\s*8(?:\s*\(eight\))?\s*years old\s*from\s*the Year of First Registration/i.test(plainSectionOne);
+      if (!alreadyHasKebsAgeWording) {
         const ageNote = "Separate KEBS wording: The July 2025 KEBS destination-inspection notice cites KS 1515:2000 as requiring vehicles “not more than 8 years old from the Year of First Registration”. This differs textually from KRA’s “less than 8 years” wording. Neither source explains the calculation method or reconciles the difference. *Source:* **Validation of Used Motor Vehicle Importation Documents for Vehicles Subject to Destination Inspection** (KEBS, July 2025; effective 14 July 2025) – <" + kebsValidationUrl + ">";
         value = value.slice(0, sectionTwoIndex) + ageNote + "\n\n" + value.slice(sectionTwoIndex);
       }
@@ -648,6 +653,17 @@ function finalizeKenyaImportAnswer(text, groundingSources = [], userQuestion = "
 
 
 
+
+  // Remove unsupported calendar-year and anniversary-based age arithmetic.
+  // The cited KRA and KEBS texts do not prescribe either calculation method.
+  value = value.replace(
+    /[^.\n]*(?:could be viewed as|could be considered|may be viewed as|depending on how)[^.\n]*(?:\d+\s*years? old|calendar[- ]year count|anniversary)[^.\n]*\.?/gi,
+    "The cited sources do not establish a calendar-year or anniversary-based age calculation, so no numerical age estimate is inferred."
+  );
+  value = value.replace(
+    /[^.\n]*(?:calendar[- ]year count|exact registration date)[^.\n]*(?:\d+\s*years? old|\d+\s*or\s*\d+)[^.\n]*\.?/gi,
+    "The cited sources do not establish a calendar-year or anniversary-based age calculation, so no numerical age estimate is inferred."
+  );
 
   // Prevent the model from collapsing the distinct KRA and KEBS age tests
   // into a single "less than 8 years" requirement.
