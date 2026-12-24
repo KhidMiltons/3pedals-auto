@@ -896,11 +896,12 @@ function finalizeKenyaImportAnswer(text, groundingSources = [], userQuestion = "
       "| Tax | Rate shown on KRA procedure page | Tax base supported by that page |\n" +
       "|---|---:|---|\n" +
       "| Import duty | **25%** | Customs value (under the page's tax-table heading) |\n" +
-      "| Excise duty | " + exactExciseRate + " | Customs value only if within the KRA table's stated scope |\n" +
+      "| Excise duty | " + exactExciseRate + " | Customs value (as stated in the KRA table heading) |\n" +
       "| VAT | **16%** | Not individually specified on that page |\n" +
       "| IDF | **3.5%** | Not individually specified on that page |\n" +
       "| RDL | **2%** | Not individually specified on that page |\n\n" +
-      "The customs-value heading is applied only to rows within the KRA table; no individual VAT, IDF or RDL base is inferred. *Source:* **Procedures for Motor Vehicle – KRA** (undated live page) – <" + kraProcedureUrl + ">" +
+      "The customs-value heading is applied only to the Import Duty and Excise Duty rows in that table; no individual VAT, IDF or RDL base is inferred. *Source:* **Procedures for Motor Vehicle – KRA** (undated live page) – <" + kraProcedureUrl + ">" +
+      "\n\n**Landed-cost estimate:** Not calculated. The JPY 2,000,000 purchase price is not automatically the customs value or CIF. A reliable estimate also needs the accepted customs valuation, applicable exchange rate and date, freight and insurance, and confirmation of the rates and tax bases that apply at clearance." +
       faqConflict + "\n";
     const section4Pattern = /(?:^|\n)\s*\*{0,2}4\.[\s\S]*$/i;
     if (section4Pattern.test(value)) {
@@ -943,9 +944,11 @@ function finalizeKenyaImportAnswer(text, groundingSources = [], userQuestion = "
       /(?:lack of a CoR|absence of a CoR|not accompanied by a CoR)\s*(?:→|->|leads? to|means)\s*(?:document validation\s*)?(?:→|->|and then)?\s*(?:subject to )?destination inspection/gi,
       "document validation for vehicles not accompanied by a CoR; the destination-inspection trigger is not fully established by the sources checked"
     );
-  } else if (!/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES\.pdf|kebs\.go\.ke\/download\/public-notice-to-importers-of-used-secondhand-motor-vehicles/i.test(inspectionSection)) {
+  } else if (!/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES\.pdf/i.test(
+    (value.match(/(?:^|\n)\s*\*{0,2}3\.[\s\S]*?(?=\n\s*\*{0,2}4\.)/i) || [""])[0]
+  )) {
     value = value.replace(
-      /((?:\*{0,2})4\.[\s\S]*)/i,
+      /((?:\*{0,2})3\.[\s\S]*?)(?=\n\s*\*{0,2}4\.)/i,
       (section) => section.trimEnd() +
         "\n\n*Source:* **Validation of Used Motor Vehicle Importation Documents for Vehicles Subject to Destination Inspection** (KEBS, July 2025; effective 14 July 2025) – <https://www.kebs.org/wp-content/uploads/2025/07/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES.pdf>\n"
     );
@@ -980,44 +983,7 @@ function finalizeKenyaImportAnswer(text, groundingSources = [], userQuestion = "
     return line;
   }).join("\n");
 
-  // Restore the QISJ document-submission step whenever the July 2025
-  // destination-inspection notice is cited in section 4.
-  const finalInspectionSectionMatch = value.match(/(?:^|\n)\s*\*{0,2}4\.[\s\S]*$/i);
-  if (finalInspectionSectionMatch) {
-    const finalInspectionSection = finalInspectionSectionMatch[0];
-    if (/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES\.pdf/i.test(finalInspectionSection)) {
-      const hasQisjValidation =
-        /QISJ[\s\S]{0,180}validation/i.test(finalInspectionSection) ||
-        /not accompanied by a Certificate of Roadworthiness \(CoR\)[\s\S]{0,220}QISJ/i.test(finalInspectionSection);
-      const hasValidatedDestinationStep =
-        /validated import documents[\s\S]{0,100}destination inspection|destination inspection[\s\S]{0,100}validated import documents/i.test(finalInspectionSection);
-      const missingSteps = [];
-      if (!hasQisjValidation) {
-        missingSteps.push("The notice directs importers of vehicles not accompanied by a Certificate of Roadworthiness (CoR) to submit copies of the logbook, deregistration certificate or export certificate to QISJ for validation.");
-      }
-      if (!hasValidatedDestinationStep) {
-        missingSteps.push("The notice states that vehicles with validated import documents will be subjected to destination inspection.");
-      }
-      if (missingSteps.length) {
-        const restoredSteps = missingSteps.join(" ");
-        const destinationStep = "The notice states that vehicles with validated import documents will be subjected to destination inspection.";
-        if (!hasValidatedDestinationStep && /The notice does not establish whether other destination-inspection triggers apply\./i.test(finalInspectionSection)) {
-          value = value.replace(
-            /The notice does not establish whether other destination-inspection triggers apply\./i,
-            destinationStep + " The notice does not establish whether other destination-inspection triggers apply."
-          );
-          const remainingQisjStep = !hasQisjValidation ? missingSteps.find((step) => /QISJ for validation/.test(step)) : "";
-          if (remainingQisjStep) {
-            value = value.replace(destinationStep, remainingQisjStep + " " + destinationStep);
-          }
-        } else {
-          value = value.replace(finalInspectionSection, finalInspectionSection.replace(/(\*\*Sources:\*\*|\*Source:\*)/i, restoredSteps + "\n\n$1"));
-        }
-      }
-    }
-  }
-
-  // Clean malformed emphasis around the QISJ name and trailing citation punctuation.
+  // Keep QISJ validation and destination-inspection details in section 3 only.\n\n  // Clean malformed emphasis around the QISJ name and trailing citation punctuation.
   value = value.replace(/\*\*Quality Inspection Services Inc\.\s*Japan \(QISJ\)\*\*/gi,
     "Quality Inspection Services Inc. Japan (QISJ)");
   value = value.replace(/(【[^】]*】[.!?])\*\*(?=\s|$)/g, "$1");
