@@ -665,10 +665,14 @@ function finalizeKenyaImportAnswer(text, groundingSources = [], userQuestion = "
     "The cited sources do not establish a calendar-year or anniversary-based age calculation, so no numerical age estimate is inferred."
   );
 
-  // Catch numerical age estimates regardless of word order, including
-  // "6 years old by calendar year" and anniversary-based variants.
+  // Remove unsupported numerical ages expressed as calendar-year differences,
+  // including "6 calendar years old" and "6 years old by calendar year".
   value = value.replace(
-    /[^.\\n]*(?:(?:\\b\\d+\\s*years?(?:\\s*old)?\\b)[^.\\n]*(?:calendar[- ]year|anniversary|exact registration date)|(?:calendar[- ]year|anniversary|exact registration date)[^.\\n]*\\b\\d+\\s*years?(?:\\s*old)?\\b)[^.\\n]*\\.?/gi,
+    /[^.\n]*\b\d+\s*calendar\s+years?\s+old\b[^.\n]*\.?/gi,
+    "The cited sources do not establish a calendar-year age calculation, so no numerical age estimate is inferred."
+  );
+  value = value.replace(
+    /[^.\n]*(?:(?:\b\d+\s*years?(?:\s*old)?\b)[^.\n]*(?:calendar[- ]year|anniversary|exact registration date)|(?:calendar[- ]year|anniversary|exact registration date)[^.\n]*\b\d+\s*years?(?:\s*old)?\b)[^.\n]*\.?/gi,
     "The cited sources do not establish a calendar-year or anniversary-based age calculation, so no numerical age estimate is inferred."
   );
 
