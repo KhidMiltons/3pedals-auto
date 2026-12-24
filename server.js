@@ -1052,6 +1052,13 @@ function finalizeKenyaImportAnswer(text, groundingSources = [], userQuestion = "
   }
   value = normalizedHeadingLines.join("\n");
 
+  // Do not let generated prose derive an age or eligibility conclusion from
+  // first-registration and import years when the governing sources omit the method.
+  value = value.split("\n").filter((line) =>
+    !/nominal age|satisf(?:y|ies|ied) both|regardless of the counting method|\b\d{4}\s*(?:→|->|to)\s*\d{4}[^\n]*\b\d+\s*years?\b/i.test(line)
+  ).join("\n");
+
+
   // If the model emits an incomplete tax summary and then a second,
   // complete supported-bases table, keep the complete table only. This also
   // prevents duplicated IDF rows and omitted RDL rows in the earlier summary.
