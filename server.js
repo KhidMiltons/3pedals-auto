@@ -147,9 +147,23 @@ function shouldRouteToMaps(text) {
 
 function isKenyaVehicleImportQuestion(text) {
   const value = String(text || "");
-  return /\bkenya\b/i.test(value) &&
-    /\b(import(?:ing|ed)?|customs|kebs|kra)\b/i.test(value) &&
-    /\b(vehicle|car|motor vehicle|passenger car|used car)\b/i.test(value);
+
+  // 3 Pedals Auto KE is a Kenya-focused import advisor. Users commonly submit
+  // vehicle particulars as a form (make/model, first-registration year, cc,
+  // RHD and intended import year) without repeating "Kenya" or "vehicle".
+  // Treat those structured import particulars as a Kenya import assessment
+  // unless the user explicitly names a different import destination.
+  const explicitOtherDestination =
+    /\b(?:import|ship|shipping|send)\b[\s\S]{0,100}\b(?:to|into)\s+(?:the\s+)?(?:UK|United Kingdom|United States|USA|Canada|Australia|New Zealand|South Africa|UAE|United Arab Emirates|Tanzania|Uganda|Rwanda|Ghana|Nigeria)\b/i.test(value);
+  if (explicitOtherDestination) return false;
+
+  const hasImportContext =
+    /\b(?:import(?:ing|ed)?|customs|intended import year|import year|landed cost)\b/i.test(value);
+  const hasVehicleContext =
+    /\b(?:vehicle|car|motor vehicle|passenger car|used car|first registered|registration year|right[- ]hand drive|RHD|engine|\d{3,4}\s*cc)\b/i.test(value) ||
+    /\b(?:Toyota|Honda|Nissan|Mazda|Subaru|Mitsubishi|Suzuki|Lexus|Mercedes(?:-Benz)?|BMW|Audi|Volkswagen|Volvo|Porsche|Land Rover|Jeep|Hyundai|Kia|Isuzu|Ford|Chevrolet)\b/i.test(value);
+
+  return hasImportContext && hasVehicleContext;
 }
 
 function isOfficialKenyaSourceUrl(rawUrl) {
