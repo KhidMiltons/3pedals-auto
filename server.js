@@ -262,6 +262,7 @@ function enforceKenyaVehicleAgeSection(text) {
       .replace(/^\s*(?:Vehicle age\*{0,4}|The cited sources do not establish a calendar-year or anniversary-based age calculation, so no numerical age estimate is inferred\.?)\s*$/gim, "")
       .replace(/^\s*Because the texts are not identical and give no method for calculating the exact age, the eligibility cannot be conclusively determined from the wording alone\.?\s*$/gim, "")
       .replace(/^\s*These wordings are textually different; neither source explains the detailed age-calculation method or reconciles the difference\.?\s*$/gim, "")
+      .replace(/^\s*For a vehicle first registered in 2020 and imported in 2026,[\s\S]*?No numerical age estimate or eligibility conclusion is therefore inferred\.?\s*$/gim, "")
       .replace(/^\s*For a vehicle first registered in 2020 and imported in 2026,[\s\S]*?(?=\n\s*(?:\*\*2\.|2\.|$))/gim, "")
       .replace(/\n{3,}/g, "\n\n")
       .trim();
