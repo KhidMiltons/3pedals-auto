@@ -875,8 +875,14 @@ function finalizeKenyaImportAnswer(text, groundingSources = [], userQuestion = "
   // Repair the KEBS sentence when the model runs the explanatory caveat
   // into an unfinished quotation. Keep the caveat outside the quoted notice text.
   value = value.replace(
-    /for validation\.(?=\s*The KEBS notice describes document validation)/gi,
-    "for validation.”\n\n"
+    /for validation[.”"]?(?=\s*The KEBS notice describes document validation)/gi,
+    "for validation.\n\n"
+  );
+
+  // Keep KRA inspection wording source-specific, not an exhaustive claim.
+  value = value.replace(
+    /This is the only pre[- ]export inspection requirement cited by KRA\.?/gi,
+    "The cited KRA procedure specifies this pre-export inspection."
   );
 
   // Avoid assigning legal priority to either of two undated/conflicting KRA
