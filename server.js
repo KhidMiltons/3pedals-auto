@@ -2415,6 +2415,7 @@ app.post("/api/chat", async (req, res) => {
       stages.afterRhdSection = taxRowDiagnostics(finalReply);
       finalReply = sanitizeKenyaTaxAndFaqClaims(finalReply);
       finalReply = finalizeKenyaImportAnswer(finalReply, groundingSources, lastUserMsg);
+      finalReply = enforceKenyaVehicleAgeSection(finalReply);
       stages.afterTaxSanitizer = taxRowDiagnostics(finalReply);
       console.info("Kenya import response sanitizer diagnostics:", {
         requestedMode,
