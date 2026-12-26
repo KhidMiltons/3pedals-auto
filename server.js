@@ -2409,6 +2409,7 @@ app.post("/api/chat", async (req, res) => {
       stages.before = taxRowDiagnostics(finalReply);
       finalReply = sanitizeKenyaRhdClaims(finalReply).text;
       stages.afterRhdSanitizer = taxRowDiagnostics(finalReply);
+      finalReply = enforceKenyaVehicleAgeSection(finalReply);
       finalReply = enforceKenyaRhdSection(finalReply);
       stages.afterRhdSection = taxRowDiagnostics(finalReply);
       finalReply = sanitizeKenyaTaxAndFaqClaims(finalReply);
