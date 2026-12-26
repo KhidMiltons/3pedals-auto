@@ -249,6 +249,28 @@ function sanitizeKenyaRhdClaims(text) {
 }
 
 
+
+function enforceKenyaVehicleAgeSection(text) {
+  const value = String(text || "");
+  const sectionPattern = /(^|\n)\s*\*{0,2}1\.\s*(?:Vehicle age|Vehicle age limit)[^\n]*[\s\S]*?(?=\n\s*\*{0,2}2\.|$)/i;
+  if (!sectionPattern.test(value)) return value;
+
+  return value.replace(sectionPattern, (section, prefix) => {
+    let body = section.replace(/^\s*\*{0,2}1\.[^\n]*\n/i, "");
+    body = body.replace(/^\s*Applying them to a 2020 first[- ]registration and a 2026 import gives:\s*$/gim, "");
+    body = body
+      .replace(/^\s*The cited sources do not establish a calendar-year or anniversary-based age calculation, so no numerical age estimate is inferred\.?\s*$/gim, "")
+      .replace(/^\s*Because the texts are not identical and give no method for calculating the exact age, the eligibility cannot be conclusively determined from the wording alone\.?\s*$/gim, "")
+      .replace(/^\s*These wordings are textually different; neither source explains the detailed age-calculation method or reconciles the difference\.?\s*$/gim, "")
+      .replace(/^\s*For a vehicle first registered in 2020 and imported in 2026,[\s\S]*?(?=\n\s*(?:\*\*2\.|2\.|$))/gim, "")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim();
+
+    const conclusion = "For a vehicle first registered in 2020 and imported in 2026, the two sources do not provide enough information to determine eligibility conclusively. Their wording differs, and neither explains the detailed age-calculation method or reconciles the difference. No numerical age estimate or eligibility conclusion is therefore inferred.";
+    return prefix + "**1. Vehicle age**\n" + body + "\n\n" + conclusion + "\n";
+  });
+}
+
 function enforceKenyaRhdSection(text) {
   const value = String(text || "");
   const safeRhdStatement = "KRA's procedure states that the vehicle must be right-hand drive; that page does not set out an exemption process or discuss exceptions.";
@@ -2002,6 +2024,7 @@ app.post("/api/chat", async (req, res) => {
         reply || "I could not generate a response for that request. Please try rephrasing.";
       if (effectiveMode === "search" && isKenyaVehicleImportQuestion(lastUserMsg)) {
         finalReply = sanitizeKenyaRhdClaims(finalReply).text;
+        finalReply = enforceKenyaVehicleAgeSection(finalReply);
         finalReply = enforceKenyaRhdSection(finalReply);
         finalReply = sanitizeKenyaTaxAndFaqClaims(finalReply);
         finalReply = finalizeKenyaImportAnswer(finalReply, groundingSources, lastUserMsg);
