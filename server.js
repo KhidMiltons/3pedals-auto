@@ -203,10 +203,6 @@ function sanitizeKenyaRhdClaims(text) {
   // A failed/limited search cannot establish that no other official RHD
   // instrument exists. Keep the statement limited to the inaccessible MyGov PDF.
   sourceText = sourceText.replace(
-    
-  // A failed/limited search cannot establish that no other official RHD
-  // instrument exists. Keep the statement limited to the inaccessible MyGov PDF.
-  sourceText = sourceText.replace(
     /[^.!?\n]*\bno other official source\b[^.!?\n]{0,220}\b(?:RHD|right[- ]hand drive|YoR|2019|2026)\b[^.!?\n]{0,140}\b(?:retrieved|found|located|accessed)\b[^.!?\n]*[.!?]?/gi,
     "The MyGov PDF could not be accessed, so its alleged 2026 RHD cutoff remains unverified."
   );
