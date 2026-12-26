@@ -665,19 +665,19 @@ function finalizeKenyaImportAnswer(text, groundingSources = [], userQuestion = "
 
   // When both official age wordings are present in section 1, explicitly
   // identify their textual difference and the unresolved method/reconciliation.
-  const ageSectionStart = value.search(/(?:^|\\n)\\s*\\*{0,2}1\\./i);
-  const ageSectionEndMatch = value.slice(Math.max(0, ageSectionStart)).search(/\\n\\s*\\*{0,2}2\\./i);
+  const ageSectionStart = value.search(/(?:^|\n)\s*\*{0,2}1\./i);
+  const ageSectionEndMatch = value.slice(Math.max(0, ageSectionStart)).search(/\n\s*\*{0,2}2\./i);
   if (ageSectionStart >= 0) {
     const ageSectionEnd = ageSectionEndMatch >= 0
       ? ageSectionStart + ageSectionEndMatch
       : value.length;
     const ageSection = value.slice(ageSectionStart, ageSectionEnd);
-    const hasKraAgeWording = /less than\\s*8\\s*years old\\s*from the year of first registration/i.test(ageSection);
-    const hasKebsAgeWording = /not more than\\s*8(?:\\s*\\(eight\\))?\\s*years old\\s*from the Year of First Registration/i.test(ageSection);
+    const hasKraAgeWording = /less than\s*8\s*years old\s*from the year of first registration/i.test(ageSection);
+    const hasKebsAgeWording = /not more than\s*8(?:\s*\(eight\))?\s*years old\s*from the Year of First Registration/i.test(ageSection);
     const alreadyExplainsDifference = /textually different|wording differs|differs textually|wording is not identical/i.test(ageSection);
     if (hasKraAgeWording && hasKebsAgeWording && !alreadyExplainsDifference) {
       const ageNote = "These wordings are textually different; neither source explains the detailed age-calculation method or reconciles the difference.";
-      value = value.slice(0, ageSectionEnd).trimEnd() + "\\n" + ageNote + value.slice(ageSectionEnd);
+      value = value.slice(0, ageSectionEnd).trimEnd() + "\n" + ageNote + value.slice(ageSectionEnd);
     }
   }
 
