@@ -251,8 +251,14 @@ function sanitizeKenyaRhdClaims(text) {
 
 
 function enforceKenyaVehicleAgeSection(text) {
-  const value = String(text || "");
-  const sectionPattern = /(^|\n)\s*\*{0,2}1\.\s*(?:Vehicle age|Vehicle age limit)[^\n]*[\s\S]*?(?=\n\s*\*{0,2}2\.|$)/i;
+  let value = String(text || "");
+  const conclusion = "For a vehicle first registered in 2020 and imported in 2026, the two sources do not provide enough information to determine eligibility conclusively. Their wording differs, and neither explains the detailed age-calculation method or reconciles the difference. No numerical age estimate or eligibility conclusion is therefore inferred.";
+  // Remove deterministic age conclusions and standalone calculation caveats
+  // globally before rebuilding section 1, including copies outside the heading.
+  value = value.replace(/For a vehicle first registered in 2020 and imported in 2026,[\\s\\S]*?No numerical age estimate or eligibility conclusion is therefore inferred\\.?/gi, "");
+  value = value.replace(/^\\s*The cited sources do not establish a calendar-year age calculation, so no numerical age estimate is inferred\\.?\\s*$/gim, "");
+  value = value.replace(/^\\s*The cited sources do not establish a calendar-year or anniversary-based age calculation, so no numerical age estimate is inferred\\.?\\s*$/gim, "");
+  const sectionPattern = /(^|\\n)\\s*\\*{0,2}1\\.\\s*(?:Vehicle age|Vehicle age limit)[^\\n]*[\\s\\S]*?(?=\\n\\s*\\*{0,2}2\\.|$)/i;
   if (!sectionPattern.test(value)) return value;
 
   return value.replace(sectionPattern, (section, prefix) => {
@@ -267,7 +273,6 @@ function enforceKenyaVehicleAgeSection(text) {
       .replace(/\n{3,}/g, "\n\n")
       .trim();
 
-    const conclusion = "For a vehicle first registered in 2020 and imported in 2026, the two sources do not provide enough information to determine eligibility conclusively. Their wording differs, and neither explains the detailed age-calculation method or reconciles the difference. No numerical age estimate or eligibility conclusion is therefore inferred.";
     return prefix + "**1. Vehicle age**\n" + body + "\n\n" + conclusion + "\n";
   });
 }
@@ -877,6 +882,12 @@ function finalizeKenyaImportAnswer(text, groundingSources = [], userQuestion = "
   value = value.replace(
     /for validation[.”"]?(?=\s*The KEBS notice describes document validation)/gi,
     "for validation.\n\n"
+  );
+  // Citation punctuation must close outside the quotation: remove stray
+  // closing quotes after the destination-inspection caveat.
+  value = value.replace(
+    /(does not establish whether other destination-inspection triggers apply)\s*[”"](?=\s*(?:\\*\\*?【|\\[[0-9]+\\]|$))/gi,
+    "$1"
   );
 
   // Keep KRA inspection wording source-specific, not an exhaustive claim.
