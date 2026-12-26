@@ -685,6 +685,25 @@ function finalizeKenyaImportAnswer(text, groundingSources = [], userQuestion = "
     "The cited sources do not establish a calendar-year or anniversary-based age calculation, so no numerical age estimate is inferred."
   );
 
+  // Never let the model infer that a particular vehicle is "within"
+  // the textual limits when the sources do not define the age-counting method.
+  // This includes vague conclusions that omit the registration/import years.
+  value = value.replace(
+    /[^.!?\\n]*\\bboth\\b[^.!?\\n]*\\b(?:within|inside|meet|satisfy|satisfies|fall within)\\b[^.!?\\n]*\\b(?:textual\\s+)?(?:8|eight)[ -]?year(?:s)?\\b[^.!?\\n]*[.!?]?/gi,
+    "The cited sources do not establish a calendar-year or anniversary-based age calculation, so no numerical age estimate or eligibility conclusion is inferred."
+  );
+  value = value.replace(
+    /[^.!?\\n]*\\b(?:within|inside)\\b[^.!?\\n]*\\b(?:textual\\s+)?(?:8|eight)[ -]?year(?:s)?\\s+limits?\\b[^.!?\\n]*[.!?]?/gi,
+    "The cited sources do not establish a calendar-year or anniversary-based age calculation, so no eligibility conclusion is inferred."
+  );
+
+  // Do not describe a particular search result set as proving that no other
+  // official source exists. State only whether the named FAQ was retrieved.
+  value = value.replace(
+    /[^.!?\\n]*\\bno other official source\\b[^.!?\\n]*\\b(?:search set|search results?)\\b[^.!?\\n]*\\b(?:FAQ|retrieved|accessed)\\b[^.!?\\n]*[.!?]?/gi,
+    "The KRA FAQ at https://www.kra.go.ke/component/kra_faq/faq/168 was not among the sources retrieved for this response, so its rates are not compared here."
+  );
+
   // Prevent the model from collapsing the distinct KRA and KEBS age tests
   // into a single "less than 8 years" requirement.
   value = value.replace(
