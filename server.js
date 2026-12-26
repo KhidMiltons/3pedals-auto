@@ -254,7 +254,7 @@ function enforceKenyaVehicleAgeSection(text) {
   let value = String(text || "");
   const conclusion = "For a vehicle first registered in 2020 and imported in 2026, the two sources do not provide enough information to determine eligibility conclusively. Their wording differs, and neither explains the detailed age-calculation method or reconciles the difference. No numerical age estimate or eligibility conclusion is therefore inferred.";
   // A limited search cannot establish that no further official guidance exists.
-  value = value.replace(/^\\s*No further official guidance was found to reconcile the difference\\.?\\s*$/gim, "");
+  value = value.replace(/^\s*No further official guidance was found to reconcile the difference\.?\s*$/gim, "");
 
   // Remove duplicate conclusions and standalone age-calculation caveats
   // globally before rebuilding section 1.
