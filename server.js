@@ -685,6 +685,15 @@ function finalizeKenyaImportAnswer(text, groundingSources = [], userQuestion = "
     "The cited sources do not establish a calendar-year or anniversary-based age calculation, so no numerical age estimate is inferred."
   );
 
+  // Remove generic age-based permission claims even when they do not
+  // mention the supplied registration/import years (for example, "both
+  // texts would permit a 6-year-old vehicle"). The sources do not define
+  // a calculation method that supports such an eligibility conclusion.
+  value = value.replace(
+    /[^.!?\\n]*\\bboth\\b[^.!?\\n]*\\b(?:would|could|may|might)\\b[^.!?\\n]*\\b(?:permit|allow|accept|qualify)\\b[^.!?\\n]*\\b\\d+\\s*[- ]?year[- ]old\\b[^.!?\\n]*[.!?]?/gi,
+    "The cited sources do not establish a calendar-year or anniversary-based age calculation, so no numerical age estimate or eligibility conclusion is inferred."
+  );
+
   // Never let the model infer that a particular vehicle is "within"
   // the textual limits when the sources do not define the age-counting method.
   // This includes vague conclusions that omit the registration/import years.
