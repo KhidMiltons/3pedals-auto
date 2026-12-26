@@ -259,7 +259,7 @@ function enforceKenyaVehicleAgeSection(text) {
     let body = section.replace(/^\s*\*{0,2}1\.[^\n]*\n/i, "");
     body = body.replace(/^\s*Applying them to a 2020 first[- ]registration and a 2026 import gives:\s*$/gim, "");
     body = body
-      .replace(/^\s*The cited sources do not establish a calendar-year or anniversary-based age calculation, so no numerical age estimate is inferred\.?\s*$/gim, "")
+      .replace(/^\s*(?:Vehicle age\*{0,4}|The cited sources do not establish a calendar-year or anniversary-based age calculation, so no numerical age estimate is inferred\.?)\s*$/gim, "")
       .replace(/^\s*Because the texts are not identical and give no method for calculating the exact age, the eligibility cannot be conclusively determined from the wording alone\.?\s*$/gim, "")
       .replace(/^\s*These wordings are textually different; neither source explains the detailed age-calculation method or reconciles the difference\.?\s*$/gim, "")
       .replace(/^\s*For a vehicle first registered in 2020 and imported in 2026,[\s\S]*?(?=\n\s*(?:\*\*2\.|2\.|$))/gim, "")
@@ -2028,6 +2028,7 @@ app.post("/api/chat", async (req, res) => {
         finalReply = enforceKenyaRhdSection(finalReply);
         finalReply = sanitizeKenyaTaxAndFaqClaims(finalReply);
         finalReply = finalizeKenyaImportAnswer(finalReply, groundingSources, lastUserMsg);
+        finalReply = enforceKenyaVehicleAgeSection(finalReply);
 
         // Apply the same fail-closed audit to Gemini Search as to Groq Search.
         // Previously this fallback returned before the Groq-only audit, allowing
