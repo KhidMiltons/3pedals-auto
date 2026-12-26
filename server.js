@@ -199,6 +199,13 @@ function removeUnverifiedKenyaMarkdownLinks(text, verifiedSources) {
 }
 
 function sanitizeKenyaRhdClaims(text) {
+  let sourceText = String(text || "");
+  // A failed/limited search cannot establish that no other official RHD
+  // instrument exists. Keep the statement limited to the inaccessible MyGov PDF.
+  sourceText = sourceText.replace(
+    /[^.!?\\n]*\\bno other official source\\b[^.!?\\n]{0,220}\\b(?:RHD|right[- ]hand drive|YoR|2019|2026)\\b[^.!?\\n]{0,140}\\b(?:retrieved|found|located|accessed)\\b[^.!?\\n]*[.!?]?/gi,
+    "The MyGov PDF could not be accessed, so its alleged 2026 RHD cutoff remains unverified."
+  );
   const safeAgeStatement = "KRA's live vehicle-import procedure uses the wording 'less than 8 years old from the year of first registration'; that page does not explain the calculation method or resolve the exact-eight-year boundary.";
   const safeRhdStatement = "KRA's procedure states that the vehicle must be right-hand drive; that page does not set out an exemption process or discuss exceptions. The wider position on any exceptions is not established by that page.";
   const patterns = [
