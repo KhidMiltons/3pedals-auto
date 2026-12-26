@@ -316,10 +316,10 @@ function sanitizeKenyaTaxAndFaqClaims(text) {
     "The cited KRA procedure lists the rates and bases expressly stated on that page.");
   value = value.replace(/[^.!?\n]*only official figures found[^.!?\n]*[.!?]?/gi,
     "The rates above are those listed in the cited KRA procedure.");
-  value = value.replace(/[^.!?\n]*No other official source was found[^.!?\n]*[.!?]?/gi,
-    "The cited sources describe the requirements set out above; they do not establish whether other requirements apply.");
-  value = value.replace(/[^.!?\n]*No other official (?:KRA|KEBS|government) source[^.!?\n]*(?:found|identified|located)[^.!?\n]*[.!?]?/gi,
-    "The cited sources describe the requirements set out above; they do not establish whether other requirements apply.");
+  // Remove unsupported claims that the retrieved sources are exhaustive.
+  // Do not replace them with a generic caveat that duplicates section-specific qualifications.
+  value = value.replace(/[^.!?\n]*No other official source was found[^.!?\n]*[.!?]?/gi, "");
+  value = value.replace(/[^.!?\n]*No other official (?:KRA|KEBS|government) source[^.!?\n]*(?:found|identified|located)[^.!?\n]*[.!?]?/gi, "");
 
   // Do not misclassify an undated KRA FAQ as draft guidance.
   value = value.replace(/\b(?:conflicting\s+)?draft guidance\b/gi,
@@ -366,6 +366,12 @@ function sanitizeKenyaTaxAndFaqClaims(text) {
     // the base wording in the rate column or leave a truncated duplicate.
     return "| " + tax.label + " | **" + tax.rate + "** | individual tax base not specified in the current KRA procedure |";
   }).join("\n");
+
+  // Inspection subpoints belong under section 3; use bullets so they do not
+  // look like competing top-level numbered sections.
+  value = value.replace(/(^\s*\*{0,2}3\.\s*Inspection and documents[^\n]*[\s\S]*?)(?=\n\s*\*{0,2}4\.)/im, (section) =>
+    section.replace(/^\s*\*{0,2}[123]\.\s*(?=\*{0,2}[“"‘])/gm, "- ")
+  );
 
   // Keep Markdown table rows contiguous: blank lines between pipe-delimited
   // rows can cause renderers to split one table into separate fragments.
