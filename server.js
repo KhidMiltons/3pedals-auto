@@ -256,6 +256,11 @@ function enforceKenyaVehicleAgeSection(text) {
   // A limited search cannot establish that no further official guidance exists.
   value = value.replace(/^\s*No further official guidance was found to reconcile the difference\.?\s*$/gim, "");
 
+  // Remove a truncated model-generated comparison fragment (for example,
+  // "The two wordings differ (\u201cless than 8 years\u201d vs.") before the
+  // complete, consolidated age conclusion is appended below.
+  value = value.replace(/^\s*(?:[-*]\s*)?The two wordings differ\s*\([^\n]*\b(?:vs\.?|versus)\s*$/gim, "");
+
   // Remove duplicate conclusions and standalone age-calculation caveats
   // globally before rebuilding section 1.
   value = value.replace(/For a vehicle first registered in 2020 and imported in 2026,[\s\S]*?No numerical age estimate or eligibility conclusion is therefore inferred\.?/gi, "");
