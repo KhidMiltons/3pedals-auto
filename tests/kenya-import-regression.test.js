@@ -10,7 +10,7 @@ const has = (text) => assert.ok(server.includes(text), `Missing regression safeg
 
 test("vehicle-age policy preserves both official wordings and refuses inferred cutoffs", () => {
   has("less than 8 years old from the year of first registration");
-  has("not more than 8 (eight) years old from the Year of First Registration");
+  has("not more than 8 years old from the Year of First Registration");
   has("neither source explains the detailed age-calculation method or reconciles the difference");
   has("Never calculate a cutoff by subtracting 8 from the import year");
   has("No numerical age estimate or eligibility conclusion is therefore inferred");
@@ -31,7 +31,7 @@ test("inspection guidance distinguishes pre-export inspection from destination i
   has("pre-export roadworthiness inspection by a KEBS-appointed agent in the export country");
   has("vehicles with validated import documents will be subjected to destination inspection");
   has("Do not say every vehicle without a CoR is automatically inspected");
-  has("KES 12,000 per vehicle");
+  has("KES 12,000 per-vehicle validation fee");
 });
 
 test("CoR wording assigns document submission to the importer", () => {
