@@ -125,7 +125,7 @@ test("production age guard removes truncated comparison sharing a paragraph with
     "",
     "**2. Right-hand drive**",
     "Other section."
-  ].join("\\n");
+  ].join("\n");
   const output = guard(input);
   assert.match(output, /KRA citation/);
   assert.match(output, /KEBS citation/);
@@ -273,7 +273,7 @@ test("Search source links require retrieved page text, not just an official-look
   const select = loadServerFunction(server, "selectKenyaImportDisplaySources");
   const faqUrl = "https://www.kra.go.ke/component/kra_faq/faq/168";
   const urlOnly = [{ uri: faqUrl, title: "KRA FAQ", snippet: "" }];
-  assert.deepEqual(select("**KRA FAQ conflict** IDF 2%, RDL 1.5%", urlOnly), []);
+  assert.equal(select("**KRA FAQ conflict** IDF 2%, RDL 1.5%", urlOnly).length, 0);
   const withEvidence = [{
     uri: faqUrl,
     title: "KRA FAQ",
@@ -289,5 +289,5 @@ test("Search source selector rejects a KEBS PDF URL when no document text was ex
     title: "Validation of Used Motor Vehicle Importation Documents for Vehicles Subject to Destination Inspection",
     snippet: ""
   }];
-  assert.deepEqual(select("QISJ validation and destination inspection", urlOnly), []);
+  assert.equal(select("QISJ validation and destination inspection", urlOnly).length, 0);
 });
