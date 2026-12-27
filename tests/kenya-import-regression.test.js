@@ -99,7 +99,7 @@ test("production age guard removes inferred 2020-to-2026 eligibility and duplica
   assert.match(output, /do not provide enough information to determine eligibility conclusively/i);
   assert.match(output, /No numerical age estimate or eligibility conclusion is therefore inferred/);
   assert.doesNotMatch(output, /it is eligible/i);
-  assert.doesNotMatch(output, /wordings differ \\(less than 8 years vs\\.$/m);
+  assert.doesNotMatch(output, /The two wordings differ/);
 });
 
 test("production RHD sanitizer does not turn a limited search into a claim that no exceptions exist", () => {
