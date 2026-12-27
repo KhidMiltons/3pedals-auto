@@ -253,31 +253,31 @@ function sanitizeKenyaRhdClaims(text) {
 function enforceKenyaVehicleAgeSection(text) {
   let value = String(text || "");
   const conclusion = "For the supplied first-registration and import years, the two sources do not provide enough information to determine eligibility conclusively. Their wording differs, and neither explains the detailed age-calculation method or reconciles the difference. No numerical age estimate or eligibility conclusion is therefore inferred.";
-  const sectionPattern = /(^|\\n)\\s*\\*{0,2}1\\.\\s*(?:Vehicle age|Vehicle age limit)[^\\n]*[\\s\\S]*?(?=\\n\\s*\\*{0,2}2\\.|$)/i;
+  const sectionPattern = /(^|\n)\s*\*{0,2}1\.\s*(?:Vehicle age|Vehicle age limit)[^\n]*[\s\S]*?(?=\n\s*\*{0,2}2\.|$)/i;
   if (!sectionPattern.test(value)) return value;
 
   // Rebuild section 1 from the two source statements only. This removes
   // malformed fragments and model-generated calendar-year/eligibility
   // calculations instead of trying to enumerate every possible wording.
   return value.replace(sectionPattern, (section, prefix) => {
-    const body = section.replace(/^\\s*\\*{0,2}1\\.[^\\n]*\\n/i, "");
+    const body = section.replace(/^\s*\*{0,2}1\.[^\n]*\n/i, "");
     const sourceBlocks = body
-      .split(/\\n\\s*\\n+/)
+      .split(/\n\s*\n+/)
       .map((block) => block.trim())
       .filter(Boolean)
       .filter((block) => {
         const hasKraAgeWording =
-          /\\bKRA\\b/i.test(block) &&
-          /less than\\s*8\\s*years old\\s*from the year of first registration/i.test(block);
+          /\bKRA\b/i.test(block) &&
+          /less than\s*8\s*years old\s*from the year of first registration/i.test(block);
         const hasKebsAgeWording =
-          /\\bKEBS\\b/i.test(block) &&
-          /not more than\\s*8(?:\\s*\\(eight\\))?\\s*years old\\s*from the Year of First Registration/i.test(block);
+          /\bKEBS\b/i.test(block) &&
+          /not more than\s*8(?:\s*\(eight\))?\s*years old\s*from the Year of First Registration/i.test(block);
         return hasKraAgeWording || hasKebsAgeWording;
       });
-    const preservedSources = sourceBlocks.join("\\n\\n");
-    return prefix + "**1. Vehicle age**\\n" +
-      (preservedSources ? preservedSources + "\\n\\n" : "") +
-      conclusion + "\\n";
+    const preservedSources = sourceBlocks.join("\n\n");
+    return prefix + "**1. Vehicle age**\n" +
+      (preservedSources ? preservedSources + "\n\n" : "") +
+      conclusion + "\n";
   });
 }
 function enforceKenyaRhdSection(text) {
