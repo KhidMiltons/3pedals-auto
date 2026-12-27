@@ -100,6 +100,38 @@ test("API starts and serves its health endpoint", { timeout: 15000 }, async () =
     assert.ok(response, `API did not become ready: ${lastError?.message || "unknown startup error"}`);
     assert.equal(response.status, 200);
     assert.deepEqual(await response.json(), { ok: true, service: "3 Pedals Auto API" });
+
+    // Exercise the real /api/chat route without invoking a paid model call.
+    // Kenya import questions in Auto mode must be routed to the Search-mode
+    // safety notice instead of generating unsupported legal or tax claims.
+    const safeChatResponse = await fetch(`http://127.0.0.1:${port}/api/chat`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        messages: [{
+          role: "user",
+          text: "Can I import a used car into Kenya in 2026, and what is the vehicle age limit?"
+        }],
+        mode: "auto",
+        role: "buyer_advisor",
+        lang: "en"
+      })
+    });
+    assert.equal(safeChatResponse.status, 200);
+    const safeChat = await safeChatResponse.json();
+    assert.equal(safeChat.model, "3 Pedals Auto source-safety check");
+    assert.equal(safeChat.groundingMode, "auto");
+    assert.deepEqual(safeChat.groundingSources, []);
+    assert.match(safeChat.reply, /Please use Search mode/i);
+    assert.match(safeChat.reply, /I won't generate legal or tax figures here/i);
+
+    const emptyChatResponse = await fetch(`http://127.0.0.1:${port}/api/chat`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ messages: [], mode: "auto" })
+    });
+    assert.equal(emptyChatResponse.status, 400);
+    assert.match((await emptyChatResponse.json()).error, /Please enter a message/i);
   } finally {
     child.kill("SIGTERM");
   }
