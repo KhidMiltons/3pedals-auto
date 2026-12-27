@@ -103,13 +103,13 @@ test("production age guard rebuilds the section and removes malformed fragments 
     "",
     "**2. Right-hand drive**",
     "Other section."
-  ].join("\\n");
+  ].join("\n");
   const output = guard(input);
   assert.match(output, /KRA states the vehicle must be less than 8 years old/);
   assert.match(output, /KEBS states not more than 8 years old/);
   assert.match(output, /KRA citation/);
   assert.match(output, /KEBS citation/);
-  assert.doesNotMatch(output, /not more than”\\)|2027|2028|Consequently|no further guidance was found/i);
+  assert.doesNotMatch(output, /not more than”\)|2027|2028|Consequently|no further guidance was found/i);
   assert.equal((output.match(/do not provide enough information to determine eligibility conclusively/gi) || []).length, 1);
   assert.match(output, /No numerical age estimate or eligibility conclusion is therefore inferred/);
 });
