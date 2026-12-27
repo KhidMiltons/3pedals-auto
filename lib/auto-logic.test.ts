@@ -1,9 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createRequire } from "node:module";
+import "./auto-logic.js";
 
-const require = createRequire(import.meta.url);
-const logic = require("./auto-logic.js");
+const logic = globalThis.ThreePedalsLogic;
 
 const {
   MAX_RECENT_VEHICLES,
