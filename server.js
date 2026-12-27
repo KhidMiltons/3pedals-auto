@@ -348,6 +348,22 @@ function sanitizeKenyaTaxAndFaqClaims(text) {
   value = value.replace(/Importers? (?:not|who are not) accompanied by (?:a )?(?:Certificate of Roadworthiness|CoR)[^.!?\n]*[.!?]?/gi,
     "Vehicles not accompanied by a Certificate of Roadworthiness (CoR) must have the specified import documents submitted to QISJ for validation.");
 
+  // Repair a recurring malformed CoR sentence where source text and the
+  // canonical correction are accidentally concatenated ("Importers of used
+  // motor For a vehicle..."). Replace the whole malformed sentence and strip
+  // quotation marks so the corrected wording is clearly a paraphrase.
+  value = value.replace(
+    /[“"']?Importers? of used motor[^.!?\n]*QISJ for validation[”"']?/gi,
+    "For a vehicle not accompanied by a Certificate of Roadworthiness (CoR), the importer must submit copies of the logbook, de-registration certificate or export certificate to QISJ for validation"
+  );
+
+  // Avoid describing the two age-limit wordings as alternative calculation
+  // methods. Keep the conclusion tied to the supplied registration/import years.
+  value = value.replace(
+    /[^.!?\n]*(?:can be interpreted either way|eligibility remains uncertain)[^.!?\n]*[.!?]?/gi,
+    "The cited documents do not provide enough detail to determine eligibility conclusively for the supplied first-registration and import years."
+  );
+
   // Make the responsible party explicit: the importer submits the documents.
   value = value.replace(/Vehicles? not accompanied by (?:a )?Certificate of Roadworthiness\s*\(CoR\)[^.!?\n]*(?:must|are required to)[^.!?\n]*(?:submit|provide)[^.!?\n]*[.!?]?/gi,
     "For a vehicle not accompanied by a Certificate of Roadworthiness (CoR), the importer must submit copies of the logbook, de-registration certificate or export certificate to QISJ for validation.");
