@@ -264,6 +264,8 @@ function enforceKenyaVehicleAgeSection(text) {
     // Filter at line level, not paragraph level: Markdown may join several
     // sentences into one paragraph, allowing a truncated model comparison to
     // survive beside an otherwise valid KRA/KEBS quotation.
+    let keptKraStatement = false;
+    let keptKebsStatement = false;
     const sourceLines = body
       .split(/\r?\n/)
       .map((line) => line.trim())
@@ -275,7 +277,15 @@ function enforceKenyaVehicleAgeSection(text) {
         const hasKebsAgeWording =
           /\bKEBS\b/i.test(line) &&
           /not more than\s*8(?:\s*\(eight\))?\s*years old\s*from the Year of First Registration/i.test(line);
-        return hasKraAgeWording || hasKebsAgeWording;
+        if (hasKraAgeWording && !keptKraStatement) {
+          keptKraStatement = true;
+          return true;
+        }
+        if (hasKebsAgeWording && !keptKebsStatement) {
+          keptKebsStatement = true;
+          return true;
+        }
+        return false;
       });
     const preservedSources = sourceLines.join("\n");
     return prefix + "**1. Vehicle age**\n" +
