@@ -72,13 +72,13 @@ function loadServerFunction(source, functionName) {
   const marker = `function ${functionName}(`;
   const start = source.indexOf(marker);
   assert.notEqual(start, -1, `Missing production function: ${functionName}`);
-  const nextFunction = source.indexOf("\\nfunction ", start + marker.length);
-  const nextTopLevelConst = source.indexOf("\\nconst ", start + marker.length);
+  const nextFunction = source.indexOf("\nfunction ", start + marker.length);
+  const nextTopLevelConst = source.indexOf("\nconst ", start + marker.length);
   const candidates = [nextFunction, nextTopLevelConst].filter((index) => index !== -1);
   const end = candidates.length ? Math.min(...candidates) : source.length;
   const functionSource = source.slice(start, end).trim();
   const sandbox = { console: { info() {}, warn() {}, error() {} } };
-  vm.runInNewContext(`${functionSource}\\nglobalThis.__testedFunction = ${functionName};`, sandbox);
+  vm.runInNewContext(`${functionSource}\nglobalThis.__testedFunction = ${functionName};`, sandbox);
   return sandbox.__testedFunction;
 }
 
