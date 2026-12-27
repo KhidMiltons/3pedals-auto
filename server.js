@@ -424,6 +424,13 @@ function sanitizeKenyaTaxAndFaqClaims(text) {
   value = replaceNonTableLines(value, /(?:VAT|value[-‑– ]added tax|IDF|import declaration fee|RDL|railway development levy)[^.!?\n]{0,180}\b(?:based on|calculated on|charged on|levied on)\b[^.!?\n]*/gi,
     (claim) => claim.replace(/\b(?:based on|calculated on|charged on|levied on)\b[^.!?\n]*/i, "base not specified in the current KRA procedure"));
 
+  // The broad replacement above can leave a grammatically incomplete lead-in
+  // (for example, "VAT is normally base not specified..."). Replace the whole
+  // non-table sentence with a clear, tax-specific statement instead.
+  value = replaceNonTableLines(value,
+    /\\b(VAT|IDF|RDL)\\b[^.!?\\n]{0,140}\\bbase not specified in the current KRA procedure/gi,
+    (claim, tax) => `The cited KRA procedure does not specify an individual ${tax.toUpperCase()} tax base`);
+
   logTaxCleanupStage("after-broad-tax-base-replacements");
 
   // Remove unsupported VAT-base assumptions in prose as well as tables.
