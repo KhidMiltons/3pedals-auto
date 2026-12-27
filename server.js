@@ -260,6 +260,10 @@ function enforceKenyaVehicleAgeSection(text) {
   // "The two wordings differ (\u201cless than 8 years\u201d vs.") before the
   // complete, consolidated age conclusion is appended below.
   value = value.replace(/^\s*(?:[-*]\s*)?The two wordings differ\s*\([^\n]*\b(?:vs\.?|versus)\s*$/gim, "");
+  // The source bullets already contain both quotations. Remove a complete
+  // model-generated comparison bullet so the consolidated conclusion below
+  // is the only explanation of their difference.
+  value = value.replace(/^\s*(?:[-*]\s*)?The two wordings differ\s*\([^\n]*(?:\n|$)/gim, "");
 
   // Remove duplicate conclusions and standalone age-calculation caveats
   // globally before rebuilding section 1.
@@ -341,6 +345,10 @@ function sanitizeKenyaTaxAndFaqClaims(text) {
   // Correct the subject: the vehicle, not the importer, is unaccompanied by CoR.
   value = value.replace(/Importers? (?:not|who are not) accompanied by (?:a )?(?:Certificate of Roadworthiness|CoR)[^.!?\n]*[.!?]?/gi,
     "Vehicles not accompanied by a Certificate of Roadworthiness (CoR) must have the specified import documents submitted to QISJ for validation.");
+
+  // Make the responsible party explicit: the importer submits the documents.
+  value = value.replace(/Vehicles? not accompanied by (?:a )?Certificate of Roadworthiness\s*\(CoR\)[^.!?\n]*(?:must|are required to)[^.!?\n]*(?:submit|provide)[^.!?\n]*[.!?]?/gi,
+    "For a vehicle not accompanied by a Certificate of Roadworthiness (CoR), the importer must submit copies of the logbook, de-registration certificate or export certificate to QISJ for validation.");
 
   // The age section already states the KRA wording and its limitation.
   // Remove the later deterministic duplicate rather than repeating it.
