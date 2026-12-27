@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { spawn } from "node:child_process";
+import net from "node:net";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const server = await readFile(path.join(root, "server.js"), "utf8");
@@ -62,4 +64,43 @@ test("incomplete or unsafe Kenya import answers fail closed", () => {
 test("Kenya import source links are restricted to official Kenyan sources", () => {
   has("Kenya import answers expose only sources on official Kenyan government/legal domains");
   has("isOfficialKenyaSourceUrl(groundingSources[i].uri)");
+});
+
+test("API starts and serves its health endpoint", { timeout: 15000 }, async () => {
+  const portProbe = net.createServer();
+  await new Promise((resolve, reject) => {
+    portProbe.once("error", reject);
+    portProbe.listen(0, "127.0.0.1", resolve);
+  });
+  const address = portProbe.address();
+  const port = address.port;
+  await new Promise((resolve) => portProbe.close(resolve));
+
+  const child = spawn(process.execPath, [path.join(root, "server.js")], {
+    cwd: root,
+    env: { ...process.env, PORT: String(port) },
+    stdio: "ignore"
+  });
+
+  try {
+    let response;
+    let lastError;
+    for (let attempt = 0; attempt < 40; attempt += 1) {
+      if (child.exitCode !== null) {
+        throw new Error(`API process exited before health check (code ${child.exitCode})`);
+      }
+      try {
+        response = await fetch(`http://127.0.0.1:${port}/api/health`);
+        break;
+      } catch (error) {
+        lastError = error;
+        await new Promise((resolve) => setTimeout(resolve, 100));
+      }
+    }
+    assert.ok(response, `API did not become ready: ${lastError?.message || "unknown startup error"}`);
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), { ok: true, service: "3 Pedals Auto API" });
+  } finally {
+    child.kill("SIGTERM");
+  }
 });
