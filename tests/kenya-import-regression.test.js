@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { spawn } from "node:child_process";
 import net from "node:net";
+import vm from "node:vm";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const server = await readFile(path.join(root, "server.js"), "utf8");
@@ -64,6 +65,86 @@ test("incomplete or unsafe Kenya import answers fail closed", () => {
 test("Kenya import source links are restricted to official Kenyan sources", () => {
   has("Kenya import answers expose only sources on official Kenyan government/legal domains");
   has("isOfficialKenyaSourceUrl(groundingSources[i].uri)");
+});
+
+
+function loadServerFunction(source, functionName) {
+  const marker = `function ${functionName}(`;
+  const start = source.indexOf(marker);
+  assert.notEqual(start, -1, `Missing production function: ${functionName}`);
+  const nextFunction = source.indexOf("\\nfunction ", start + marker.length);
+  const nextTopLevelConst = source.indexOf("\\nconst ", start + marker.length);
+  const candidates = [nextFunction, nextTopLevelConst].filter((index) => index !== -1);
+  const end = candidates.length ? Math.min(...candidates) : source.length;
+  const functionSource = source.slice(start, end).trim();
+  const sandbox = { console: { info() {}, warn() {}, error() {} } };
+  vm.runInNewContext(`${functionSource}\\nglobalThis.__testedFunction = ${functionName};`, sandbox);
+  return sandbox.__testedFunction;
+}
+
+test("production age guard removes inferred 2020-to-2026 eligibility and duplicate conclusions", () => {
+  const guard = loadServerFunction(server, "enforceKenyaVehicleAgeSection");
+  const input = [
+    "**1. Vehicle age**",
+    "- KRA says less than 8 years old from first registration.",
+    "- KEBS says not more than 8 years from Year of First Registration.",
+    "The two wordings differ (less than 8 years vs.",
+    "For a vehicle first registered in 2020 and imported in 2026, it is eligible.",
+    "",
+    "**2. Right-hand drive**",
+    "Other section."
+  ].join("\\n");
+  const output = guard(input);
+  assert.equal((output.match(/For a vehicle first registered in 2020 and imported in 2026,/g) || []).length, 1);
+  assert.match(output, /do not provide enough information to determine eligibility conclusively/i);
+  assert.match(output, /No numerical age estimate or eligibility conclusion is therefore inferred/);
+  assert.doesNotMatch(output, /it is eligible/i);
+  assert.doesNotMatch(output, /wordings differ \\(less than 8 years vs\\.$/m);
+});
+
+test("production RHD sanitizer does not turn a limited search into a claim that no exceptions exist", () => {
+  const sanitize = loadServerFunction(server, "sanitizeKenyaRhdClaims");
+  const result = sanitize("There are no RHD exceptions or exemptions. KRA says the vehicle must be right-hand drive.");
+  assert.equal(result.changed, true);
+  assert.doesNotMatch(result.text, /there are no RHD exceptions/i);
+  assert.match(result.text, /KRA's procedure states that the vehicle must be right-hand drive/i);
+  assert.match(result.text, /wider position on any exceptions is not established/i);
+});
+
+test("production tax sanitizer rebuilds unsupported VAT, IDF and RDL bases", () => {
+  const sanitize = loadServerFunction(server, "sanitizeKenyaTaxAndFaqClaims");
+  const input = [
+    "| Tax | Rate | Basis |",
+    "| VAT | 16% | CIF plus import duty and excise |",
+    "| IDF | 3.5% | CIF |",
+    "| RDL | 2% | Customs value |",
+    "VAT is normally calculated on customs value plus duties.",
+    "IDF is charged on CIF and RDL is calculated on customs value."
+  ].join("\\n");
+  const output = sanitize(input);
+  for (const tax of ["Value-Added Tax (VAT)", "Import Declaration Fee (IDF)", "Railway Development Levy (RDL)"]) {
+    const row = output.split("\\n").find((line) => line.includes(tax));
+    assert.ok(row, `Missing rebuilt row for ${tax}`);
+    assert.match(row, /individual tax base not specified in the current KRA procedure/i);
+    assert.doesNotMatch(row, /CIF|customs value|plus import duty/i);
+  }
+  assert.doesNotMatch(output, /VAT is normally calculated on customs value plus duties/i);
+  assert.match(output, /does not specify an individual VAT tax base/i);
+});
+
+test("production CoR sanitizer assigns QISJ document validation to the importer", () => {
+  const sanitize = loadServerFunction(server, "sanitizeKenyaTaxAndFaqClaims");
+  const output = sanitize("Vehicles not accompanied by a Certificate of Roadworthiness (CoR) must submit their logbook to QISJ.");
+  assert.match(output, /the importer must submit copies of the logbook, de-registration certificate or export certificate to QISJ for validation/i);
+  assert.doesNotMatch(output, /Vehicles not accompanied by a Certificate of Roadworthiness[^.]*must submit/i);
+});
+
+test("production tax sanitizer keeps KRA FAQ status neutral rather than inventing chronology", () => {
+  const sanitize = loadServerFunction(server, "sanitizeKenyaTaxAndFaqClaims");
+  const output = sanitize("The draft KRA FAQ was superseded by the current procedure.");
+  assert.match(output, /undated KRA FAQ/i);
+  assert.match(output, /current legal status is unresolved/i);
+  assert.doesNotMatch(output, /superseded by the current procedure/i);
 });
 
 test("API starts and serves its health endpoint", { timeout: 15000 }, async () => {
