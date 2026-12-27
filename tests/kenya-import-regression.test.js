@@ -19,10 +19,11 @@ test("vehicle-age policy preserves both official wordings and refuses inferred c
   has("No numerical age estimate or eligibility conclusion is therefore inferred");
 });
 
-test("age post-processor removes duplicate and truncated comparison bullets", () => {
+test("age post-processor rebuilds section 1 from the official KRA and KEBS statements", () => {
   has("function enforceKenyaVehicleAgeSection(text)");
-  has("The two wordings differ");
-  has("Remove a complete");
+  has("Rebuild section 1 from the two source statements only");
+  has("less than\\s*8\\s*years old\\s*from the year of first registration");
+  has("not more than\\s*8");
 });
 
 test("RHD guidance stays limited to what the KRA procedure says", () => {
