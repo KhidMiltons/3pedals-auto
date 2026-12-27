@@ -114,6 +114,25 @@ test("production age guard rebuilds the section and removes malformed fragments 
   assert.match(output, /No numerical age estimate or eligibility conclusion is therefore inferred/);
 });
 
+test("production age guard removes truncated comparison sharing a paragraph with official quotations", () => {
+  const guard = loadServerFunction(server, "enforceKenyaVehicleAgeSection");
+  const input = [
+    "**1. Vehicle age**",
+    "- KRA states the vehicle must be less than 8 years old from the year of first registration. [KRA citation]",
+    "- KEBS states not more than 8 years old from the Year of First Registration. [KEBS citation]",
+    "The two phrasings differ (less than 8 years vs.",
+    "The cited sources do not establish a calendar-year or anniversary-based age calculation.",
+    "",
+    "**2. Right-hand drive**",
+    "Other section."
+  ].join("\\n");
+  const output = guard(input);
+  assert.match(output, /KRA citation/);
+  assert.match(output, /KEBS citation/);
+  assert.doesNotMatch(output, /The two phrasings differ|calendar-year or anniversary-based/i);
+  assert.match(output, /Their wording differs, and neither explains the detailed age-calculation method or reconciles the difference/);
+});
+
 test("production age guard removes inferred 2020-to-2026 eligibility and duplicate conclusions", () => {
   const guard = loadServerFunction(server, "enforceKenyaVehicleAgeSection");
   const input = [
