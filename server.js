@@ -581,7 +581,7 @@ function sanitizeKenyaTaxAndFaqClaims(text) {
       "| Value-Added Tax (VAT) | **16%** | Individual tax base not specified in the cited KRA procedure | [KRA – Procedures for Motor Vehicle](https://www.kra.go.ke/individual/importing/learn-about-importation/procedures-for-motor-vehicle) |",
       "| Import Declaration Fee (IDF) | **3.5%** | Individual tax base not specified in the cited KRA procedure | [KRA – Procedures for Motor Vehicle](https://www.kra.go.ke/individual/importing/learn-about-importation/procedures-for-motor-vehicle) |",
       "| Railway Development Levy (RDL) | **2%** | Individual tax base not specified in the cited KRA procedure | [KRA – Procedures for Motor Vehicle](https://www.kra.go.ke/individual/importing/learn-about-importation/procedures-for-motor-vehicle) |"
-    ].join("\n");
+    ].join("\n") + "\n";
   });
 
   // Groq may splice the table-cell fallback into ordinary prose, producing
