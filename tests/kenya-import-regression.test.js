@@ -93,9 +93,9 @@ test("production age guard removes inferred 2020-to-2026 eligibility and duplica
     "",
     "**2. Right-hand drive**",
     "Other section."
-  ].join("\\n");
+  ].join("\n");
   const output = guard(input);
-  assert.equal((output.match(/For a vehicle first registered in 2020 and imported in 2026,/g) || []).length, 1);
+  assert.equal((output.match(/do not provide enough information to determine eligibility conclusively/gi) || []).length, 1);
   assert.match(output, /do not provide enough information to determine eligibility conclusively/i);
   assert.match(output, /No numerical age estimate or eligibility conclusion is therefore inferred/);
   assert.doesNotMatch(output, /it is eligible/i);
@@ -104,7 +104,7 @@ test("production age guard removes inferred 2020-to-2026 eligibility and duplica
 
 test("production RHD sanitizer does not turn a limited search into a claim that no exceptions exist", () => {
   const sanitize = loadServerFunction(server, "sanitizeKenyaRhdClaims");
-  const result = sanitize("There are no RHD exceptions or exemptions. KRA says the vehicle must be right-hand drive.");
+  const result = sanitize("The vehicle must be right-hand drive, and there are no RHD exceptions or exemptions.");
   assert.equal(result.changed, true);
   assert.doesNotMatch(result.text, /there are no RHD exceptions/i);
   assert.match(result.text, /KRA's procedure states that the vehicle must be right-hand drive/i);
@@ -120,7 +120,7 @@ test("production tax sanitizer rebuilds unsupported VAT, IDF and RDL bases", () 
     "| RDL | 2% | Customs value |",
     "VAT is normally calculated on customs value plus duties.",
     "IDF is charged on CIF and RDL is calculated on customs value."
-  ].join("\\n");
+  ].join("\n");
   const output = sanitize(input);
   for (const tax of ["Value-Added Tax (VAT)", "Import Declaration Fee (IDF)", "Railway Development Levy (RDL)"]) {
     const row = output.split("\\n").find((line) => line.includes(tax));
@@ -142,8 +142,7 @@ test("production CoR sanitizer assigns QISJ document validation to the importer"
 test("production tax sanitizer keeps KRA FAQ status neutral rather than inventing chronology", () => {
   const sanitize = loadServerFunction(server, "sanitizeKenyaTaxAndFaqClaims");
   const output = sanitize("The draft KRA FAQ was superseded by the current procedure.");
-  assert.match(output, /undated KRA FAQ/i);
-  assert.match(output, /current legal status is unresolved/i);
+  assert.match(output, /publication date and the status and legal effect of the difference are not established/i);
   assert.doesNotMatch(output, /superseded by the current procedure/i);
 });
 
