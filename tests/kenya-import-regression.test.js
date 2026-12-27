@@ -77,8 +77,14 @@ function loadServerFunction(source, functionName) {
   const candidates = [nextFunction, nextTopLevelConst].filter((index) => index !== -1);
   const end = candidates.length ? Math.min(...candidates) : source.length;
   const functionSource = source.slice(start, end).trim();
+  const helperMarker = "function hasRetrievedTextEvidence(";
+  const helperStart = source.indexOf(helperMarker);
+  const helperEnd = helperStart >= 0 ? source.indexOf("\\nfunction ", helperStart + helperMarker.length) : -1;
+  const helperSource = helperStart >= 0
+    ? source.slice(helperStart, helperEnd >= 0 ? helperEnd : source.length).trim()
+    : "";
   const sandbox = { console: { info() {}, warn() {}, error() {} } };
-  vm.runInNewContext(`${functionSource}\nglobalThis.__testedFunction = ${functionName};`, sandbox);
+  vm.runInNewContext(`${helperSource}\n${functionSource}\nglobalThis.__testedFunction = ${functionName};`, sandbox);
   return sandbox.__testedFunction;
 }
 
