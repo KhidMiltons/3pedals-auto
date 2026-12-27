@@ -276,6 +276,8 @@ function enforceKenyaVehicleAgeSection(text) {
   return value.replace(sectionPattern, (section, prefix) => {
     let body = section.replace(/^\s*\*{0,2}1\.[^\n]*\n/i, "");
     body = body.replace(/^\s*Applying them to a 2020 first[- ]registration and a 2026 import gives:\s*$/gim, "");
+    // A model-generated yes/no eligibility conclusion for this example is unsupported by the two source wordings; remove it before appending the canonical uncertainty statement.
+    body = body.replace(/^\s*For a vehicle first registered in 2020 and imported in 2026,[^\n]*$/gim, "");
     body = body
       .replace(/^\s*(?:Vehicle age\*{0,4}|The cited sources do not establish a calendar-year(?: or anniversary-based)? age calculation, so no numerical age estimate is inferred\.?)\s*$/gim, "")
       .replace(/^\s*Because the texts are not identical and give no method for calculating the exact age, the eligibility cannot be conclusively determined from the wording alone\.?\s*$/gim, "")
