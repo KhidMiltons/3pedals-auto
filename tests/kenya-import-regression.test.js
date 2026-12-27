@@ -133,6 +133,22 @@ test("production age guard removes truncated comparison sharing a paragraph with
   assert.match(output, /Their wording differs, and neither explains the detailed age-calculation method or reconciles the difference/);
 });
 
+test("production age guard keeps only one KRA and one KEBS age source statement", () => {
+  const guard = loadServerFunction(server, "enforceKenyaVehicleAgeSection");
+  const input = [
+    "**1. Vehicle age**",
+    "- KRA states the vehicle must be less than 8 years old from the year of first registration. [KRA citation]",
+    "- KEBS states not more than 8 years old from the Year of First Registration. [KEBS citation]",
+    "Separate KEBS wording: The July 2025 notice repeats that vehicles are not more than 8 years old from the Year of First Registration. [KEBS duplicate]",
+    "",
+    "**2. Right-hand drive**",
+    "Other section."
+  ].join("\\n");
+  const output = guard(input);
+  assert.equal((output.match(/KEBS citation/g) || []).length, 1);
+  assert.doesNotMatch(output, /KEBS duplicate|Separate KEBS wording/);
+});
+
 test("production age guard removes inferred 2020-to-2026 eligibility and duplicate conclusions", () => {
   const guard = loadServerFunction(server, "enforceKenyaVehicleAgeSection");
   const input = [
