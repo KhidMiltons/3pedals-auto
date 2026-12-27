@@ -126,7 +126,7 @@ test("production tax sanitizer rebuilds unsupported VAT, IDF and RDL bases", () 
     const row = output.split("\n").find((line) => line.includes(tax));
     assert.ok(row, `Missing rebuilt row for ${tax}`);
     assert.match(row, /individual tax base not specified in the (?:current|cited) KRA procedure/i);
-    assert.doesNotMatch(row, /CIF|customs value|plus import duty/i);
+    assert.doesNotMatch(row, /\bCIF\b|customs value|plus import duty/i);
   }
   assert.doesNotMatch(output, /VAT is normally calculated on customs value plus duties/i);
   assert.match(output, /does not specify an individual VAT tax base/i);
