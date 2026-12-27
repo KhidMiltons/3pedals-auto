@@ -597,6 +597,11 @@ function sanitizeKenyaTaxAndFaqClaims(text) {
   return value.replace(/\n{3,}/g, "\n\n").replace(/[ \t]+\n/g, "\n");
 }
 
+function hasRetrievedTextEvidence(source, pattern) {
+  const snippet = String(source?.snippet || "").replace(/\\s+/g, " ").trim();
+  return Boolean(snippet && pattern.test(snippet));
+}
+
 function selectKenyaImportDisplaySources(answer, sources) {
   const text = String(answer || "");
   const returned = Array.isArray(sources) ? sources : [];
@@ -627,16 +632,16 @@ function selectKenyaImportDisplaySources(answer, sources) {
         normalizedPath.toLowerCase() === "/individual/importing/learn-about-importation/procedures-for-motor-vehicle";
     } catch {}
     if (isCanonicalKraProcedure) {
-      category = hasKraProcedureClaims ? "kra-procedure" : "";
+      category = hasKraProcedureClaims && hasRetrievedTextEvidence(source, /(?:less than\\s*8\\s*years|right[- ]hand drive|roadworthiness inspection|customs value|import duty|excise duty|VAT|IDF|RDL)/i) ? "kra-procedure" : "";
     } else if (/kra\.go\.ke\/component\/kra_faq\/faq\/168/i.test(uri) ||
                /How much duty can I expect to pay on importation of a second hand motor vehicle/i.test(title)) {
-      category = hasKraFaqConflict ? "kra-faq" : "";
+      category = hasKraFaqConflict && hasRetrievedTextEvidence(source, /IDF.{0,80}2%[\\s\\S]{0,160}RDL.{0,80}1\\.5%|RDL.{0,80}1\\.5%[\\s\\S]{0,160}IDF.{0,80}2%/i) ? "kra-faq" : "";
     } else if (/kebs\.org\/wp-content\/uploads\/2025\/07\/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES\.pdf/i.test(uri) ||
                /mygov\.go\.ke\/sites\/default\/files\/2025-07\/Notice%20on%20Validation%20of%20Used%20Motor%20Vehicle/i.test(uri) ||
                /Validation of Used Motor Vehicle Importation Documents for Vehicles Subject to Destination Inspection/i.test(title)) {
-      category = hasKebsJuly2025Claims ? "kebs-july-2025" : "";
+      category = hasKebsJuly2025Claims && hasRetrievedTextEvidence(source, /(?:Certificate of Roadworthiness|\\bCoR\\b|QISJ|not more than\\s*8\\s*years|destination inspection)/i) ? "kebs-july-2025" : "";
     } else if (/mygov\.go\.ke\/sites\/default\/files\/2026-01\/MyGov%20Novemba%2018%2C%202025\.pdf/i.test(uri)) {
-      category = hasVerifiedMyGovCutoff ? "mygov-2026-cutoff" : "";
+      category = hasVerifiedMyGovCutoff && hasRetrievedTextEvidence(source, /Year of First Registration.{0,100}1 January 2019|effective.{0,80}1 January 2026/i) ? "mygov-2026-cutoff" : "";
     }
     if (!category) continue;
     try {
@@ -703,8 +708,9 @@ function finalizeKenyaImportAnswer(text, groundingSources = [], userQuestion = "
   const kebsAgeReturnedSources = Array.isArray(groundingSources) ? groundingSources : [];
   const hasReturnedKebsValidationNotice = kebsAgeReturnedSources.some((source) => {
     const uri = String(source?.uri || "").toLowerCase();
-    return uri.includes("/wp-content/uploads/2025/07/public-notice-validation-of-used-motor-vehicles.pdf") ||
-      uri.includes("/sites/default/files/2025-07/notice%20on%20validation%20of%20used%20motor%20vehicle");
+    return (uri.includes("/wp-content/uploads/2025/07/public-notice-validation-of-used-motor-vehicles.pdf") ||
+      uri.includes("/sites/default/files/2025-07/notice%20on%20validation%20of%20used%20motor%20vehicle")) &&
+      hasRetrievedTextEvidence(source, /(?:Certificate of Roadworthiness|\\bCoR\\b|QISJ|not more than\\s*8\\s*years|destination inspection)/i);
   });
   if (value.includes(kebsValidationUrl) || hasReturnedKebsValidationNotice) {
     value = value.replace(/\s*\(?see\s*§?\s*2\)?/gi, "");
@@ -1051,7 +1057,8 @@ function finalizeKenyaImportAnswer(text, groundingSources = [], userQuestion = "
     // Rebuild the complete tax section from the known KRA procedure-page
     // figures. Do not depend on model-generated table formatting or partial rows.
     const kraFaqSource = returnedSources.find((source) =>
-      /kra\.go\.ke\/component\/kra_faq\/faq\/168/i.test(String(source.uri || ""))
+      /kra\.go\.ke\/component\/kra_faq\/faq\/168/i.test(String(source.uri || "")) &&
+      hasRetrievedTextEvidence(source, /IDF.{0,80}2%[\\s\\S]{0,160}RDL.{0,80}1\\.5%|RDL.{0,80}1\\.5%[\\s\\S]{0,160}IDF.{0,80}2%/i)
     );
     const faqConflict = kraFaqSource
       ? "\n\n**KRA FAQ conflict:** The undated KRA FAQ *How much duty can I expect to pay on importation of a second hand motor vehicle* lists IDF **2% of CIF** and RDL **1.5% of CIF**. The KRA procedure page lists IDF **3.5%** and RDL **2%**. These KRA pages conflict on both rates; the retrieved sources do not resolve which rates currently apply. The FAQ's tax-base formulas are not treated here as confirmed current 2026 rules. *Source:* <https://www.kra.go.ke/component/kra_faq/faq/168>"
@@ -1304,7 +1311,8 @@ function validateKenyaImportTaxSection(text, groundingSources = []) {
   ];
   const missingRows = requiredRows.some((pattern) => !pattern.test(section));
   const faqWasRetrieved = (groundingSources || []).some((source) =>
-    /kra\.go\.ke\/component\/kra_faq\/faq\/168/i.test(String(source?.uri || ""))
+    /kra\.go\.ke\/component\/kra_faq\/faq\/168/i.test(String(source?.uri || "")) &&
+    hasRetrievedTextEvidence(source, /IDF.{0,80}2%[\\s\\S]{0,160}RDL.{0,80}1\\.5%|RDL.{0,80}1\\.5%[\\s\\S]{0,160}IDF.{0,80}2%/i)
   );
   const missingFaqConflict = faqWasRetrieved &&
     !(/KRA FAQ conflict/i.test(section) &&
