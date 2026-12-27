@@ -79,7 +79,7 @@ function loadServerFunction(source, functionName) {
   const functionSource = source.slice(start, end).trim();
   const helperMarker = "function hasRetrievedTextEvidence(";
   const helperStart = source.indexOf(helperMarker);
-  const helperEnd = helperStart >= 0 ? source.indexOf("\\nfunction ", helperStart + helperMarker.length) : -1;
+  const helperEnd = helperStart >= 0 ? source.indexOf("\nfunction ", helperStart + helperMarker.length) : -1;
   const helperSource = helperStart >= 0
     ? source.slice(helperStart, helperEnd >= 0 ? helperEnd : source.length).trim()
     : "";
@@ -87,6 +87,31 @@ function loadServerFunction(source, functionName) {
   vm.runInNewContext(`${helperSource}\n${functionSource}\nglobalThis.__testedFunction = ${functionName};`, sandbox);
   return sandbox.__testedFunction;
 }
+
+test("production age guard rebuilds the section and removes malformed fragments and 2027/2028 calculations", () => {
+  const guard = loadServerFunction(server, "enforceKenyaVehicleAgeSection");
+  const input = [
+    "**1. Vehicle age**",
+    "- KRA states the vehicle must be less than 8 years old from the year of first registration. [KRA citation]",
+    "- KEBS states not more than 8 years old from the Year of First Registration. [KEBS citation]",
+    "",
+    "“not more than”) and neither document explains whether the calculation is based on exact anniversary dates.",
+    "",
+    "Consequently, the KRA wording would suggest 2027 or later whereas the KEBS wording would allow up to the end of 2028.",
+    "The uncertainty remains unresolved because no further guidance was found.",
+    "",
+    "**2. Right-hand drive**",
+    "Other section."
+  ].join("\\n");
+  const output = guard(input);
+  assert.match(output, /KRA states the vehicle must be less than 8 years old/);
+  assert.match(output, /KEBS states not more than 8 years old/);
+  assert.match(output, /KRA citation/);
+  assert.match(output, /KEBS citation/);
+  assert.doesNotMatch(output, /not more than”\\)|2027|2028|Consequently|no further guidance was found/i);
+  assert.equal((output.match(/do not provide enough information to determine eligibility conclusively/gi) || []).length, 1);
+  assert.match(output, /No numerical age estimate or eligibility conclusion is therefore inferred/);
+});
 
 test("production age guard removes inferred 2020-to-2026 eligibility and duplicate conclusions", () => {
   const guard = loadServerFunction(server, "enforceKenyaVehicleAgeSection");
