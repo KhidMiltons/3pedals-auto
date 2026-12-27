@@ -216,3 +216,27 @@ test("API starts and serves its health endpoint", { timeout: 15000 }, async () =
     child.kill("SIGTERM");
   }
 });
+
+ 
+test("Search source links require retrieved page text, not just an official-looking URL", () => {
+  const select = loadServerFunction(server, "selectKenyaImportDisplaySources");
+  const faqUrl = "https://www.kra.go.ke/component/kra_faq/faq/168";
+  const urlOnly = [{ uri: faqUrl, title: "KRA FAQ", snippet: "" }];
+  assert.deepEqual(select("**KRA FAQ conflict** IDF 2%, RDL 1.5%", urlOnly), []);
+  const withEvidence = [{
+    uri: faqUrl,
+    title: "KRA FAQ",
+    snippet: "The Import Declaration Fee (IDF) is 2% of CIF and the Railway Development Levy (RDL) is 1.5% of CIF."
+  }];
+  assert.equal(select("**KRA FAQ conflict** IDF 2%, RDL 1.5%", withEvidence).length, 1);
+});
+
+test("Search source selector rejects a KEBS PDF URL when no document text was extracted", () => {
+  const select = loadServerFunction(server, "selectKenyaImportDisplaySources");
+  const urlOnly = [{
+    uri: "https://www.kebs.org/wp-content/uploads/2025/07/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES.pdf",
+    title: "Validation of Used Motor Vehicle Importation Documents for Vehicles Subject to Destination Inspection",
+    snippet: ""
+  }];
+  assert.deepEqual(select("QISJ validation and destination inspection", urlOnly), []);
+});
