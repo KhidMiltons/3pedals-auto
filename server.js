@@ -116,6 +116,17 @@ const SEARCH_MODE_INSTRUCTIONS = [
   "Answer every part in concise sections. Include source title, date and clickable link when available. Never write 'same URL as above' or 'same page as above'; repeat the complete clickable KRA procedure URL in sections 1, 2, 3 and 4 wherever it supports the section. For the July 2025 KEBS destination-inspection notice, use the direct PDF URL https://www.kebs.org/wp-content/uploads/2025/07/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES.pdf rather than a generic download URL. Identify conflicts and drafts separately. Never trade accuracy for brevity."
 ].join(" ");
 
+const VEHICLE_FUEL_ECONOMY_SEARCH_INSTRUCTIONS = [
+  "For vehicle fuel-economy questions, identify each exact vehicle variant before comparing figures: model/generation and model year, engine code or exact engine designation, displacement, fuel, transmission, drivetrain and market specification. Do not describe used imports as '2026 models' merely because the answer is being written in 2026. State a model year only when the source identifies it.",
+  "Prefer manufacturer brochures, technical specifications or official homologation documents for each exact variant. Search each vehicle separately when necessary. If an exact manufacturer source cannot be retrieved, say so and clearly label any secondary-source figure as a reviewer/listing estimate; do not call it official, manufacturer-published or verified.",
+  "Never combine figures from different test cycles or markets into one like-for-like ranking. Identify the exact cycle (for example WLTC, JC08, NEDC or EPA) beside every figure. If one vehicle has WLTC data and the other only JC08 data, show them separately and explicitly say they are not directly comparable; do not declare an overall winner from those figures.",
+  "Use the source's exact consumption categories. Do not relabel WLTC urban/suburban/highway as generic city/highway, and do not invent missing city, suburban, highway or combined values. Do not mix a combined figure from one cycle with city/highway estimates from a different source or cycle in one table.",
+  "Separate laboratory/test-cycle figures from real-world Kenyan fuel consumption. Do not call a published test figure a Kenyan real-world result. Do not invent a Kenya adjustment factor, owner average, city/highway estimate or expected km/L range. Explain briefly that traffic, route, load, condition and driving style affect actual consumption.",
+  "Do not claim a variant is 'most commonly imported into Kenya' or give import-popularity claims unless a reliable source directly establishes that. Do not add customs-duty or engine-band claims to a fuel-economy comparison unless the user asks about tax and a current official tax source is retrieved.",
+  "Convert L/100 km to km/L only using the arithmetic conversion 100 divided by the L/100 km value; label it as a conversion, preserve the source's original unit and avoid false precision. Do not present a rounded conversion as a separate measured result.",
+  "When evidence is incomplete or variants/cycles do not match, prefer a short qualified comparison or ask for the model year/chassis/engine code. Do not fill a comparison table with unsupported numbers. Cite the exact source supporting each vehicle's figures and include a direct clickable source link."
+].join(" ");
+
 const KENYA_IMPORT_SEARCH_INSTRUCTIONS = [
   "Answer the actual vehicle-import question using the supplied make/model, first-registration year, import year, fuel, exact cc, steering side, export country and purchase price/currency. Do not substitute generic engine examples. Complete all four numbered sections in roughly 500–600 words maximum. Use compact bullets, not large tables. Keep tax rates together in section 4 and do not let source lists or repeated caveats crowd out requested findings. Finish every section and sentence; never stop mid-table or mid-sentence.",
   "Use this exact four-section structure and do not repeat a finding in another section: 1. Vehicle age — compare only the KRA and KEBS age wording and apply the uncertainty to the supplied first-registration/import years; do not discuss RHD or inspection here. 2. RHD requirement — state the KRA RHD wording and its page-specific limitation only; do not repeat the age comparison or discuss inspection here. 3. Inspection and documents — distinguish KRA pre-export roadworthiness inspection from the KEBS CoR/QISJ validation and destination-inspection procedure; keep any verified 2026 MyGov cutoff separate. 4. Taxes and cost — give the exact applicable fuel/cc rate band and the five listed tax lines. Make the source list contain only one entry per canonical URL (ignore a trailing slash when deduplicating).",
@@ -2023,7 +2034,19 @@ app.post("/api/chat", async (req, res) => {
       ? " Respond primarily in natural Kenyan Swahili (keeping automotive model names and KES currency clear) unless the user writes purely in English."
       : "";
   const isKenyaImportSearch = requestedMode === "search" && isKenyaVehicleImportQuestion(lastUserMsg);
-  const modeInstruction = requestedMode === "fast" ? FAST_MODE_INSTRUCTIONS : requestedMode === "search" ? (isKenyaImportSearch ? KENYA_IMPORT_SEARCH_INSTRUCTIONS : SEARCH_MODE_INSTRUCTIONS) : "";
+  const isVehicleFuelEconomySearch =
+    requestedMode === "search" &&
+    /\\b(?:fuel economy|fuel consumption|fuel efficiency|km\\s*\\/?\\s*l|l\\s*\\/\\s*100\\s*km|mileage)\\b/i.test(lastUserMsg) &&
+    /\\b(?:car|vehicle|motor|axela|fielder|toyota|mazda|nissan|honda|subaru|mitsubishi|suzuki|volkswagen|bmw|mercedes|compare|versus|\\bvs\\b)\\b/i.test(lastUserMsg);
+  const modeInstruction = requestedMode === "fast"
+    ? FAST_MODE_INSTRUCTIONS
+    : requestedMode === "search"
+      ? (isKenyaImportSearch
+          ? KENYA_IMPORT_SEARCH_INSTRUCTIONS
+          : isVehicleFuelEconomySearch
+            ? SEARCH_MODE_INSTRUCTIONS + " " + VEHICLE_FUEL_ECONOMY_SEARCH_INSTRUCTIONS
+            : SEARCH_MODE_INSTRUCTIONS)
+      : "";
   const currentDate = new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Nairobi" });
   const systemInstruction = isKenyaImportSearch
     ? `You are a careful Kenyan vehicle-import research assistant. Current date in Kenya: ${currentDate}. ${langInstruction} ${KENYA_IMPORT_SEARCH_INSTRUCTIONS}`
