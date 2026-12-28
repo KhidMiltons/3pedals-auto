@@ -126,6 +126,35 @@ test("fuel-economy attribution sanitizer downgrades unsupported origin and real-
   assert.ok(result.flags.includes("real_world_method_unverified"));
 });
 
+test("fuel-economy sanitizer catches the wording that escaped the prior attribution filter", () => {
+  const sanitize = loadServerFunction(server, "sanitizeFuelEconomyAttribution");
+  const result = sanitize([
+    "| Vehicle | Official/Manufacturer figure* |",
+    "The Mazda value is a manufacturer-published laboratory value, unverified as WLTC.",
+    "The numbers above are therefore manufacturer specifications.",
+    "The four variants that are most commonly imported into Kenya are listed below.",
+    "Buyers should apply a realistic reduction (often 10-20% lower) to estimate Kenyan consumption.",
+    "Actual km/L on Kenyan roads will be lower than the quoted laboratory numbers."
+  ].join("\n"));
+  assert.match(result.text, /Source-reported figure/i);
+  assert.match(result.text, /secondary-source figure \(manufacturer origin and test method not verified\)/i);
+  assert.match(result.text, /manufacturer origin is established only where a primary manufacturer source directly supports the exact variant/i);
+  assert.match(result.text, /selected variants \(import-popularity ranking not verified\)/i);
+  assert.match(result.text, /No percentage adjustment is applied/i);
+  assert.match(result.text, /Actual consumption may differ from test figures/i);
+  assert.ok(result.flags.includes("manufacturer_origin_unverified"));
+  assert.ok(result.flags.includes("unsupported_local_adjustment_removed"));
+  assert.ok(result.flags.includes("import_popularity_unverified"));
+});
+
+test("fuel-economy instructions prohibit unsupported popularity claims and Kenyan percentage adjustments", () => {
+  has("Do not describe a secondary-site figure as manufacturer-published");
+  has("Do not use a generic table heading such as 'Official/Manufacturer figure'");
+  has("without import-volume or registration evidence");
+  has("Do not apply a blanket percentage reduction (including 10–20%)");
+  has("Do not state that actual Kenyan consumption will necessarily be lower");
+});
+
 test("fuel-economy completion audit rejects truncated sentences, token-limit stops and incomplete tables", () => {
   const audit = loadServerFunction(server, "auditFuelEconomyAnswer");
   assert.equal(audit("The Toyota Corolla", "stop").valid, false);
