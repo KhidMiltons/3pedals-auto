@@ -167,6 +167,7 @@ function auditFuelEconomyAnswer(text, finishReason) {
     if (tableLines.some((line) => (line.match(/\|/g) || []).length !== expectedPipes)) return { valid: false, reason: "incomplete_markdown_table" };
   }
   const lastLine = lines[lines.length - 1];
+  if (tableLines.length && lastLine.startsWith("|")) return { valid: false, reason: "missing_conclusion_after_table" };
   if (/^#{1,6}\s/.test(lastLine)) return { valid: false, reason: "unfinished_trailing_heading" };
   const lastText = lastLine.replace(/^\s*(?:[-*+]\s+|\d+[.)]\s+)/, "").trim();
   const endingCharacters = ".!?…)'’”]}`";
