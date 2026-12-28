@@ -126,6 +126,7 @@ const VEHICLE_FUEL_ECONOMY_SEARCH_INSTRUCTIONS = [
   "Convert L/100 km to km/L only using the arithmetic conversion 100 divided by the L/100 km value; label it as a conversion, preserve the source's original unit and avoid false precision. Do not present a rounded conversion as a separate measured result.",
   "When evidence is incomplete or variants/cycles do not match, prefer a short qualified comparison or ask for the model year/chassis/engine code. Do not fill a comparison table with unsupported numbers. Cite the exact source supporting each vehicle's figures and include a direct clickable source link.",
   "A secondary Kenyan review, dealer guide, aggregator or specifications website is not an official source. Never place secondary websites under a heading called 'Official sources' or describe their figures as manufacturer specifications. Label them as secondary sources and identify the publisher.",
+  "Never say a review's figures are manufacturer-provided, manufacturer-tested, laboratory figures or official specifications unless a primary manufacturer/homologation source is retrieved and directly supports that exact variant and test cycle. A review page merely quoting a number does not establish its origin. If no primary source is retrieved, say the review reports the figure and that its origin/test method is unverified.",
   "Never label a figure 'real-world', 'mixed-use', 'owner-reported' or 'Kenyan market average' unless the cited source explains the measurement method, sample or owner-report basis and the exact variant to which it applies. A bare km/L number on a specifications page is not proof of real-world consumption. If methodology is absent, call it an unverified secondary-source estimate or omit the figure.",
   "Do not use broad ranges such as 13–17 km/L or 20–28 km/L unless the source explicitly publishes that range for the exact identified variant and explains what the range represents. Do not copy one range across different engine sizes, generations or hybrid/petrol variants. Do not infer typicality or popularity from a guide page.",
   "For every numeric figure in a comparison table, the source must identify the same vehicle variant attributes shown in that row. If a page aggregates several generations or transmissions, do not assign its general range to a specific engine or generation. State that the figure cannot be attributed to the exact variant.",
@@ -2626,8 +2627,11 @@ app.post("/api/chat", async (req, res) => {
         } catch {}
       }
     }
+    const sourceListHeading = isVehicleFuelEconomySearch
+      ? "Sources consulted (not necessarily manufacturer or official sources)"
+      : "Official sources";
     const sourceList = uniqueGroundingSources.length
-      ? "\n\n**Official sources**\n" + uniqueGroundingSources
+      ? "\n\n**" + sourceListHeading + "**\n" + uniqueGroundingSources
           .map((source) => "- [" + getKenyaImportDisplaySourceTitle(source) + "](" + source.uri + ")")
           .join("\n")
       : "";
