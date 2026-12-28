@@ -250,6 +250,17 @@ function shouldRouteToMaps(text) {
 function isKenyaVehicleImportQuestion(text) {
   const value = String(text || "");
 
+  // A fuel-economy comparison may mention "imported" only to describe a
+  // vehicle's popularity. That wording must not activate Kenya's legal/tax
+  // answer validators. Require a distinct import-compliance or landed-cost
+  // intent before treating a mixed fuel/import sentence as an import query.
+  const hasFuelEconomyIntent =
+    /\b(?:fuel economy|fuel consumption|fuel efficiency|km\s*\/?\s*l|l\s*\/\s*100\s*km|mileage)\b/i.test(value) &&
+    /\b(?:car|vehicle|motor|axela|fielder|toyota|mazda|nissan|honda|subaru|mitsubishi|suzuki|volkswagen|bmw|mercedes|compare|versus|vs)\b/i.test(value);
+  const hasExplicitImportComplianceIntent =
+    /\b(?:import duty|import duties|import tax(?:es)?|import fee(?:s)?|tax(?:es)? on import|cost to import|import cost|landed cost|customs|import eligibility|eligible to import|import requirements|import procedure|import clearance|vehicle age limit|first registration|intended import year|import year|KRA|KEBS|NTSA)\b/i.test(value);
+  if (hasFuelEconomyIntent && !hasExplicitImportComplianceIntent) return false;
+
   // 3 Pedals Auto KE is a Kenya-focused import advisor. Users commonly submit
   // vehicle particulars as a form (make/model, first-registration year, cc,
   // RHD and intended import year) without repeating "Kenya" or "vehicle".
