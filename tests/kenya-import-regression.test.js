@@ -118,10 +118,10 @@ test("fuel-economy attribution sanitizer downgrades unsupported origin and real-
     "The Mazda figure is a manufacturer-quoted factory figure.",
     "The Toyota value is a real-world fuel-consumption result.",
     "**Official sources**"
-  ].join("\\n"));
-  assert.match(result.text, /secondary-source figure \\(manufacturer origin and test method not verified\\)/i);
-  assert.match(result.text, /reviewer-reported figure \\(real-world method and sample not verified\\)/i);
-  assert.match(result.text, /Sources consulted \\(not necessarily manufacturer or official sources\\)/i);
+  ].join("\n"));
+  assert.match(result.text, /secondary-source figure \(manufacturer origin and test method not verified\)/i);
+  assert.match(result.text, /reviewer-reported figure \(real-world method and sample not verified\)/i);
+  assert.match(result.text, /Sources consulted \(not necessarily manufacturer or official sources\)/i);
   assert.ok(result.flags.includes("manufacturer_origin_unverified"));
   assert.ok(result.flags.includes("real_world_method_unverified"));
 });
@@ -130,7 +130,7 @@ test("fuel-economy completion audit rejects truncated sentences, token-limit sto
   const audit = loadServerFunction(server, "auditFuelEconomyAnswer");
   assert.equal(audit("The Toyota Corolla", "stop").valid, false);
   assert.equal(audit("A complete comparison.", "length").valid, false);
-  assert.equal(audit("| Vehicle | km/L |\\n|---|---|\\n| Mazda Axela | 18.2 |", "stop").valid, false);
+  assert.equal(audit(["| Vehicle | km/L |", "|---|---|", "| Mazda Axela | 18.2 |"].join("\n"), "stop").valid, false);
   assert.equal(audit("The figures are not directly comparable. No overall winner is established.", "stop").valid, true);
 });
 
