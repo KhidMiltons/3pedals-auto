@@ -642,7 +642,7 @@ function sanitizeKenyaTaxAndFaqClaims(text) {
 }
 
 function hasRetrievedTextEvidence(source, pattern) {
-  const snippet = String(source?.snippet || "").replace(/\\s+/g, " ").trim();
+  const snippet = String(source?.snippet || "").replace(/\s+/g, " ").trim();
   return Boolean(snippet && pattern.test(snippet));
 }
 
@@ -676,14 +676,14 @@ function selectKenyaImportDisplaySources(answer, sources) {
         normalizedPath.toLowerCase() === "/individual/importing/learn-about-importation/procedures-for-motor-vehicle";
     } catch {}
     if (isCanonicalKraProcedure) {
-      category = hasKraProcedureClaims && hasRetrievedTextEvidence(source, /(?:less than\\s*8\\s*years|right[- ]hand drive|roadworthiness inspection|customs value|import duty|excise duty|VAT|IDF|RDL)/i) ? "kra-procedure" : "";
+      category = hasKraProcedureClaims && hasRetrievedTextEvidence(source, /(?:less than\s*8\s*years|right[- ]hand drive|roadworthiness inspection|customs value|import duty|excise duty|VAT|IDF|RDL)/i) ? "kra-procedure" : "";
     } else if (/kra\.go\.ke\/component\/kra_faq\/faq\/168/i.test(uri) ||
                /How much duty can I expect to pay on importation of a second hand motor vehicle/i.test(title)) {
-      category = hasKraFaqConflict && hasRetrievedTextEvidence(source, /IDF.{0,80}2%[\\s\\S]{0,160}RDL.{0,80}1\\.5%|RDL.{0,80}1\\.5%[\\s\\S]{0,160}IDF.{0,80}2%/i) ? "kra-faq" : "";
+      category = hasKraFaqConflict && hasRetrievedTextEvidence(source, /IDF.{0,80}2%[\s\S]{0,160}RDL.{0,80}1\.5%|RDL.{0,80}1\.5%[\s\S]{0,160}IDF.{0,80}2%/i) ? "kra-faq" : "";
     } else if (/kebs\.org\/wp-content\/uploads\/2025\/07\/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES\.pdf/i.test(uri) ||
                /mygov\.go\.ke\/sites\/default\/files\/2025-07\/Notice%20on%20Validation%20of%20Used%20Motor%20Vehicle/i.test(uri) ||
                /Validation of Used Motor Vehicle Importation Documents for Vehicles Subject to Destination Inspection/i.test(title)) {
-      category = hasKebsJuly2025Claims && hasRetrievedTextEvidence(source, /(?:Certificate of Roadworthiness|\\bCoR\\b|QISJ|not more than\\s*8\\s*years|destination inspection)/i) ? "kebs-july-2025" : "";
+      category = hasKebsJuly2025Claims && hasRetrievedTextEvidence(source, /(?:Certificate of Roadworthiness|\bCoR\b|QISJ|not more than\s*8\s*years|destination inspection)/i) ? "kebs-july-2025" : "";
     } else if (/mygov\.go\.ke\/sites\/default\/files\/2026-01\/MyGov%20Novemba%2018%2C%202025\.pdf/i.test(uri)) {
       category = hasVerifiedMyGovCutoff && hasRetrievedTextEvidence(source, /Year of First Registration.{0,100}1 January 2019|effective.{0,80}1 January 2026/i) ? "mygov-2026-cutoff" : "";
     }
