@@ -135,6 +135,44 @@ const VEHICLE_FUEL_ECONOMY_SEARCH_INSTRUCTIONS = [
 ].join(" ");
 
 // Fuel-economy Search safeguards above are covered by the backend regression suite.
+function sanitizeFuelEconomyAttribution(text) {
+  let output = String(text || "");
+  const original = output;
+  const flags = [];
+  const manufacturerClaimPattern = /\b(?:(?:manufacturer[- ]?(?:quoted|provided|tested)\s+)?factory\s+figures?|manufacturer[- ]?(?:quoted|provided|tested)\s+(?:figures?|specifications?)|official\s+(?:manufacturer\s+)?specifications?|laboratory\s+figures?)\b/gi;
+  if (manufacturerClaimPattern.test(output)) {
+    flags.push("manufacturer_origin_unverified");
+    output = output.replace(manufacturerClaimPattern, "secondary-source figure (manufacturer origin and test method not verified)");
+  }
+  const realWorldClaimPattern = /\b(?:real[- ]world|mixed[- ]use|owner[- ]reported|Kenyan market average)(?:\s+(?:fuel[- ]?consumption|fuel[- ]?economy|figure|average|result|data|efficiency))?\b/gi;
+  if (realWorldClaimPattern.test(output)) {
+    flags.push("real_world_method_unverified");
+    output = output.replace(realWorldClaimPattern, "reviewer-reported figure (real-world method and sample not verified)");
+  }
+  output = output.replace(/^\s*\*\*Official sources\*\*\s*$/gim, "**Sources consulted (not necessarily manufacturer or official sources)**");
+  return { text: output, changed: output !== original, flags: [...new Set(flags)] };
+}
+
+function auditFuelEconomyAnswer(text, finishReason) {
+  const value = String(text || "").trim();
+  const finish = String(finishReason || "").toLowerCase().replace(/[ -]/g, "_");
+  if (!value) return { valid: false, reason: "empty_response" };
+  if (["length", "max_tokens", "max_completion_tokens", "continuation"].includes(finish)) return { valid: false, reason: "generation_token_limit" };
+  if ((value.split("```").length - 1) % 2 !== 0) return { valid: false, reason: "unclosed_code_fence" };
+  const lines = value.split("\n").map((line) => line.trim()).filter(Boolean);
+  if (!lines.length) return { valid: false, reason: "empty_response" };
+  const tableLines = lines.filter((line) => line.startsWith("|"));
+  if (tableLines.length > 1) {
+    const expectedPipes = (tableLines[0].match(/\|/g) || []).length;
+    if (tableLines.some((line) => (line.match(/\|/g) || []).length !== expectedPipes)) return { valid: false, reason: "incomplete_markdown_table" };
+  }
+  const lastLine = lines[lines.length - 1];
+  if (/^#{1,6}\s/.test(lastLine)) return { valid: false, reason: "unfinished_trailing_heading" };
+  const lastText = lastLine.replace(/^\s*(?:[-*+]\s+|\d+[.)]\s+)/, "").trim();
+  const endingCharacters = ".!?…)'’”]}`";
+  if (!endingCharacters.includes(lastText.slice(-1)) && !/^\|.*\|$/.test(lastLine)) return { valid: false, reason: "unfinished_final_sentence" };
+  return { valid: true, reason: "complete" };
+}
 const KENYA_IMPORT_SEARCH_INSTRUCTIONS = [
   "Answer the actual vehicle-import question using the supplied make/model, first-registration year, import year, fuel, exact cc, steering side, export country and purchase price/currency. Do not substitute generic engine examples. Complete all four numbered sections in roughly 500–600 words maximum. Use compact bullets, not large tables. Keep tax rates together in section 4 and do not let source lists or repeated caveats crowd out requested findings. Finish every section and sentence; never stop mid-table or mid-sentence.",
   "Use this exact four-section structure and do not repeat a finding in another section: 1. Vehicle age — compare only the KRA and KEBS age wording and apply the uncertainty to the supplied first-registration/import years; do not discuss RHD or inspection here. 2. RHD requirement — state the KRA RHD wording and its page-specific limitation only; do not repeat the age comparison or discuss inspection here. 3. Inspection and documents — distinguish KRA pre-export roadworthiness inspection from the KEBS CoR/QISJ validation and destination-inspection procedure; keep any verified 2026 MyGov cutoff separate. 4. Taxes and cost — give the exact applicable fuel/cc rate band and the five listed tax lines. Make the source list contain only one entry per canonical URL (ignore a trailing slash when deduplicating).",
@@ -2153,6 +2191,7 @@ app.post("/api/chat", async (req, res) => {
       const config = {
         systemInstruction,
         ...(effectiveMode === "search" ? { tools: [{ googleSearch: {} }] } : {}),
+        ...(isVehicleFuelEconomySearch ? { maxOutputTokens: 1800 } : {}),
       };
       const geminiResponse = await geminiClient.models.generateContent({
         model: GEMINI_SEARCH_MODEL,
@@ -2163,6 +2202,22 @@ app.post("/api/chat", async (req, res) => {
       const groundingSources = extractGeminiSearchSources(geminiResponse);
       let finalReply =
         reply || "I could not generate a response for that request. Please try rephrasing.";
+      if (isVehicleFuelEconomySearch) {
+        const attributionAudit = sanitizeFuelEconomyAttribution(finalReply);
+        finalReply = attributionAudit.text;
+        const completionAudit = auditFuelEconomyAnswer(
+          finalReply,
+          geminiResponse?.candidates?.[0]?.finishReason || geminiResponse?.candidates?.[0]?.finish_reason
+        );
+        if (!completionAudit.valid) {
+          console.warn("Gemini fuel-economy answer withheld by completion guard:", {
+            reason: completionAudit.reason,
+            attributionFlags: attributionAudit.flags,
+            finishReason: geminiResponse?.candidates?.[0]?.finishReason || geminiResponse?.candidates?.[0]?.finish_reason || "not provided",
+          });
+          finalReply = "I could not safely return the fuel-economy comparison because the Search response appears to have been cut off before it was complete. The retrieved source links are retained below. Please retry Search; I will not fill in the missing comparison or conclusion by inference.";
+        }
+      }
       if (effectiveMode === "search" && isKenyaVehicleImportQuestion(lastUserMsg)) {
         finalReply = sanitizeKenyaRhdClaims(finalReply).text;
         finalReply = enforceKenyaVehicleAgeSection(finalReply);
@@ -2230,8 +2285,11 @@ app.post("/api/chat", async (req, res) => {
           }
         } catch {}
       }
+      const sourceListHeading = isVehicleFuelEconomySearch
+        ? "Sources consulted (not necessarily manufacturer or official sources)"
+        : "Official sources";
       const sourceList = uniqueDisplayedSources.length
-        ? "\n\n**Official sources**\n" +
+        ? "\n\n**" + sourceListHeading + "**\n" +
           uniqueDisplayedSources
             .slice(0, 5)
             .map((source) => "- [" + getKenyaImportDisplaySourceTitle(source) + "](" + source.uri + ")")
@@ -2276,7 +2334,7 @@ app.post("/api/chat", async (req, res) => {
     reasoning_effort: "low",
     reasoning_format: "hidden",
     max_completion_tokens: effectiveMode === "search"
-      ? (isKenyaVehicleImportQuestion(lastUserMsg) ? 4200 : 650)
+      ? (isKenyaVehicleImportQuestion(lastUserMsg) ? 4200 : (isVehicleFuelEconomySearch ? 1800 : 650))
       : 1400,
   };
 
@@ -2530,6 +2588,20 @@ app.post("/api/chat", async (req, res) => {
         ? "Browser search returned source links, but Groq did not produce an answer. To conserve the free-tier allowance, no second AI request was made and I have not inferred legal conclusions from links alone. The retrieved source links are included below."
         : "I could not generate a response for that request. Please try again."
     );
+    if (isVehicleFuelEconomySearch) {
+      const attributionAudit = sanitizeFuelEconomyAttribution(finalReply);
+      finalReply = attributionAudit.text;
+      const completionAudit = auditFuelEconomyAnswer(finalReply, choice?.finish_reason);
+      if (!completionAudit.valid) {
+        console.warn("Groq fuel-economy answer withheld by completion guard:", {
+          reason: completionAudit.reason,
+          attributionFlags: attributionAudit.flags,
+          finishReason: choice?.finish_reason || "not provided",
+          completionTokens: usage.completion_tokens ?? null,
+        });
+        finalReply = "I could not safely return the fuel-economy comparison because the Search response appears to have been cut off before it was complete. The retrieved source links are retained below. Please retry Search; I will not fill in the missing comparison or conclusion by inference.";
+      }
+    }
     if (isKenyaImportSearch) {
       const preSanitizerReply = finalReply;
       const taxRowDiagnostics = (text) => {
