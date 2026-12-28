@@ -2036,8 +2036,8 @@ app.post("/api/chat", async (req, res) => {
   const isKenyaImportSearch = requestedMode === "search" && isKenyaVehicleImportQuestion(lastUserMsg);
   const isVehicleFuelEconomySearch =
     requestedMode === "search" &&
-    /\\b(?:fuel economy|fuel consumption|fuel efficiency|km\\s*\\/?\\s*l|l\\s*\\/\\s*100\\s*km|mileage)\\b/i.test(lastUserMsg) &&
-    /\\b(?:car|vehicle|motor|axela|fielder|toyota|mazda|nissan|honda|subaru|mitsubishi|suzuki|volkswagen|bmw|mercedes|compare|versus|\\bvs\\b)\\b/i.test(lastUserMsg);
+    /\b(?:fuel economy|fuel consumption|fuel efficiency|km\s*\/?\s*l|l\s*\/\s*100\s*km|mileage)\b/i.test(lastUserMsg) &&
+    /\b(?:car|vehicle|motor|axela|fielder|toyota|mazda|nissan|honda|subaru|mitsubishi|suzuki|volkswagen|bmw|mercedes|compare|versus|vs)\b/i.test(lastUserMsg);
   const modeInstruction = requestedMode === "fast"
     ? FAST_MODE_INSTRUCTIONS
     : requestedMode === "search"
