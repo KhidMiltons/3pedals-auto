@@ -100,6 +100,15 @@ test("Kenya import source links are restricted to official Kenyan sources", () =
 });
 
 
+test("fuel-economy Search mode rejects unsupported real-world labels, broad variant ranges and false official-source headings", () => {
+  has("A secondary Kenyan review, dealer guide, aggregator or specifications website is not an official source");
+  has("Never label a figure 'real-world', 'mixed-use', 'owner-reported' or 'Kenyan market average'");
+  has("Do not use broad ranges such as 13–17 km/L or 20–28 km/L");
+  has("For every numeric figure in a comparison table, the source must identify the same vehicle variant attributes");
+  has("no reliable like-for-like winner can be established");
+  has("never end with an unfinished heading, sentence or table");
+});
+
 function loadServerFunction(source, functionName) {
   const marker = `function ${functionName}(`;
   const start = source.indexOf(marker);
