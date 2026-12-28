@@ -162,10 +162,12 @@ test("production age guard keeps only one KRA and one KEBS age source statement"
     "",
     "**2. Right-hand drive**",
     "Other section."
-  ].join("\\n");
+  ].join("\n");
   const output = guard(input);
   assert.equal((output.match(/KEBS citation/g) || []).length, 1);
   assert.doesNotMatch(output, /KEBS duplicate|Separate KEBS wording/);
+  assert.doesNotMatch(output, /Both refer to the calendar year|calendar-year cut-off|calendar year counting/i);
+  assert.equal((output.match(/Their wording differs/g) || []).length, 1);
 });
 
 test("production age guard removes inferred 2020-to-2026 eligibility and duplicate conclusions", () => {
