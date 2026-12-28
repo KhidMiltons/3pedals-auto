@@ -212,7 +212,8 @@ function auditFuelEconomyAnswer(text, finishReason) {
     .replace(/[*_~]+\s*$/g, "")
     .trim();
   const endingCharacters = ".!?…)'’”]}:`";
-  if (!endingCharacters.includes(lastText.slice(-1)) && !/^\|.*\|$/.test(lastLine)) return { valid: false, reason: "unfinished_final_sentence" };
+  const endsWithMarkdownLink = /\[[^\]]+\]\(https?:\/\/[^)]+\)\s*$/.test(lastLine);
+  if (!endsWithMarkdownLink && !endingCharacters.includes(lastText.slice(-1)) && !/^\|.*\|$/.test(lastLine)) return { valid: false, reason: "unfinished_final_sentence" };
   return { valid: true, reason: "complete" };
 }
 const KENYA_IMPORT_SEARCH_INSTRUCTIONS = [
