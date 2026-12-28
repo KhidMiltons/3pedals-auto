@@ -103,7 +103,7 @@ function loadServerFunction(source, functionName) {
   const helperSource = helperStart >= 0
     ? source.slice(helperStart, helperEnd >= 0 ? helperEnd : source.length).trim()
     : "";
-  const sandbox = { console: { info() {}, warn() {}, error() {} } };
+  const sandbox = { console: { info() {}, warn() {}, error() {} }, URL };
   vm.runInNewContext(`${helperSource}\n${functionSource}\nglobalThis.__testedFunction = ${functionName};`, sandbox);
   return sandbox.__testedFunction;
 }
