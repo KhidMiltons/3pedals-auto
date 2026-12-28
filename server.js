@@ -307,6 +307,30 @@ function enforceKenyaRhdSection(text) {
   });
 }
 
+function enforceKenyaInspectionSection(text, options = {}) {
+  let value = String(text || "");
+  const sectionPattern = /(^|\n)\s*\*{0,2}3\.[^\n]*[\s\S]*?(?=\n\s*\*{0,2}4\.|$)/i;
+  if (!sectionPattern.test(value)) return value;
+  const kraUrl = "https://www.kra.go.ke/individual/importing/learn-about-importation/procedures-for-motor-vehicle";
+  const kebsUrl = "https://www.kebs.org/wp-content/uploads/2025/07/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES.pdf";
+  const lines = [
+    "**3. Inspection & document validation**",
+    "- **Pre-export roadworthiness inspection — KRA:** The KRA procedure states that the vehicle will be subject to roadworthiness inspection by a KEBS-appointed inspection agent in the country of export. *Source:* **Procedures for Motor Vehicle – KRA** (undated live page) – <" + kraUrl + ">."
+  ];
+  if (options.hasKebsNotice === true) {
+    lines.push(
+      "- **Certificate of Roadworthiness (CoR) and QISJ validation — KEBS:** The July 2025 notice says that, for a vehicle not accompanied by a CoR, the importer must submit copies of the logbook, deregistration certificate or export certificate to Quality Inspection Services Inc. Japan (QISJ) for validation. The validation fee is KES 12,000 per vehicle.",
+      "- **Destination inspection — KEBS:** The notice states that vehicles with validated import documents will be subjected to destination inspection, effective 14 July 2025. It does not establish whether other destination-inspection triggers apply. *Source:* **Validation of Used Motor Vehicle Importation Documents for Vehicles Subject to Destination Inspection** (KEBS, July 2025; effective date 14 July 2025) – <" + kebsUrl + ">."
+    );
+  } else {
+    lines.push("- The exact CoR/QISJ validation procedure, fee and destination-inspection sequence are not confirmed by the official documents retrieved for this response.");
+  }
+  if (options.includeMyGovUnverified === true) {
+    lines.push("- **Alleged 2026 RHD cutoff:** The PDF titled “MyGov Novemba 18, 2025” could not be opened and inspected; the alleged cutoff therefore remains unverified. <https://www.mygov.go.ke/sites/default/files/2026-01/MyGov%20Novemba%2018%2C%202025.pdf>");
+  }
+  return value.replace(sectionPattern, (section, prefix) => prefix + lines.join("\n") + "\n");
+}
+
 function sanitizeKenyaTaxAndFaqClaims(text) {
   let value = String(text || "");
   // Remove accidental trailing emphasis markers from numbered section headings.
@@ -1297,6 +1321,10 @@ function finalizeKenyaImportAnswer(text, groundingSources = [], userQuestion = "
   const boldDelimiterCount = (value.match(/\*\*/g) || []).length;
   if (boldDelimiterCount % 2 === 1) value = value.replace(/\*\*\s*$/, "");
 
+  value = enforceKenyaInspectionSection(value, {
+    hasKebsNotice: hasReturnedKebsValidationNotice,
+    includeMyGovUnverified: /MyGov\s+Novemba\s+18,?\s+2025|mygov\.go\.ke\/sites\/default\/files\/2026-01\/MyGov/i.test(value)
+  });
   return value.replace(/\n{3,}/g, "\n\n").trim();
 }
 
