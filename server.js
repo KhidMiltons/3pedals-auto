@@ -128,6 +128,10 @@ const VEHICLE_FUEL_ECONOMY_SEARCH_INSTRUCTIONS = [
   "A secondary Kenyan review, dealer guide, aggregator or specifications website is not an official source. Never place secondary websites under a heading called 'Official sources' or describe their figures as manufacturer specifications. Label them as secondary sources and identify the publisher.",
   "Never say a review's figures are manufacturer-provided, manufacturer-tested, laboratory figures or official specifications unless a primary manufacturer/homologation source is retrieved and directly supports that exact variant and test cycle. A review page merely quoting a number does not establish its origin. If no primary source is retrieved, say the review reports the figure and that its origin/test method is unverified.",
   "Never label a figure 'real-world', 'mixed-use', 'owner-reported' or 'Kenyan market average' unless the cited source explains the measurement method, sample or owner-report basis and the exact variant to which it applies. A bare km/L number on a specifications page is not proof of real-world consumption. If methodology is absent, call it an unverified secondary-source estimate or omit the figure.",
+  "Do not describe a secondary-site figure as manufacturer-published, manufacturer-tested, factory, laboratory or official merely because the site says it is based on manufacturer data. If a Mazda Axela number is taken only from GariSpec or another secondary site and no Mazda primary source supports that exact figure, label it only as a secondary-source-reported figure with origin and test method unverified. A Toyota figure may be called an official manufacturer figure only when the cited Toyota primary catalogue directly supports the exact model year, engine, drivetrain, transmission and test cycle.",
+  "Do not use a generic table heading such as 'Official/Manufacturer figure' when the table mixes primary and secondary sources. Use 'Source-reported figure' and identify the source class separately in each row. Never conclude that all figures in a mixed-source table are manufacturer specifications.",
+  "Do not claim a vehicle or variant is among the most commonly imported into Kenya without import-volume or registration evidence. If the user asks for common imports but no such evidence is retrieved, state that popularity is not verified and describe the vehicles as selected comparison variants.",
+  "Do not apply a blanket percentage reduction (including 10–20%) to laboratory or secondary-source fuel-economy figures to estimate Kenyan road consumption unless a reliable source provides that adjustment for the exact variant and a stated method. Do not state that actual Kenyan consumption will necessarily be lower. Say only that actual consumption may differ with traffic, route, load, vehicle condition and driving style.";
   "Do not use broad ranges such as 13–17 km/L or 20–28 km/L unless the source explicitly publishes that range for the exact identified variant and explains what the range represents. Do not copy one range across different engine sizes, generations or hybrid/petrol variants. Do not infer typicality or popularity from a guide page.",
   "For every numeric figure in a comparison table, the source must identify the same vehicle variant attributes shown in that row. If a page aggregates several generations or transmissions, do not assign its general range to a specific engine or generation. State that the figure cannot be attributed to the exact variant.",
   "Do not add a winner, ranking or conclusion that one engine is more economical when the figures come from different methods, markets, test cycles or unverified secondary estimates. Keep official test-cycle figures, secondary estimates and verified real-world data in separate categories. If there is no comparable evidence, say no reliable like-for-like winner can be established.",
@@ -139,20 +143,50 @@ function sanitizeFuelEconomyAttribution(text) {
   let output = String(text || "");
   const original = output;
   const flags = [];
-  const manufacturerClaimPattern = /\b(?:(?:manufacturer[- ]?(?:quoted|provided|tested)\s+)?factory\s+figures?|manufacturer[- ]?(?:quoted|provided|tested)\s+(?:figures?|specifications?)|official\s+(?:manufacturer\s+)?specifications?|laboratory\s+figures?)\b/gi;
-  if (manufacturerClaimPattern.test(output)) {
-    flags.push("manufacturer_origin_unverified");
-    output = output.replace(manufacturerClaimPattern, "secondary-source figure (manufacturer origin and test method not verified)");
+
+  // Downgrade unsupported origin claims without stripping a Toyota figure that
+  // is explicitly tied to a retrieved primary Toyota catalogue.
+  const unsupportedManufacturerPatterns = [
+    /\bmanufacturer[- ]published\s+(?:(?:laboratory|test[- ]cycle)\s+)?(?:fuel[- ]economy\s+)?(?:figures?|values?|estimates?|specifications?)\b/gi,
+    /\bmanufacturer[- ]quoted\s+(?:(?:laboratory|test[- ]cycle)\s+)?(?:figures?|values?|estimates?)\b/gi,
+    /\bmanufacturer\s+specifications?\b/gi,
+    /\bfactory\s+(?:fuel[- ]economy\s+)?figures?\b/gi,
+    /\blaboratory\s+(?:fuel[- ]economy\s+)?(?:figures?|values?)\b/gi,
+  ];
+  for (const pattern of unsupportedManufacturerPatterns) {
+    if (pattern.test(output)) {
+      flags.push("manufacturer_origin_unverified");
+      output = output.replace(pattern, "secondary-source figure (manufacturer origin and test method not verified)");
+    }
   }
+
+  output = output.replace(/\*{0,2}Official\s*\/\s*Manufacturer\s+figure\*{0,2}\*?/gi, "Source-reported figure");
+  output = output.replace(/\b(?:the\s+)?numbers above are therefore manufacturer specifications\b/gi,
+    "the figures above are source-reported; manufacturer origin is established only where a primary manufacturer source directly supports the exact variant");
+
   const realWorldClaimPattern = /\b(?:real[- ]world|mixed[- ]use|owner[- ]reported|Kenyan market average)(?:\s+(?:fuel[- ]?consumption|fuel[- ]?economy|figure|average|result|data|efficiency))?\b/gi;
   if (realWorldClaimPattern.test(output)) {
     flags.push("real_world_method_unverified");
     output = output.replace(realWorldClaimPattern, "reviewer-reported figure (real-world method and sample not verified)");
   }
+
+  const adjustmentPattern = /[^.!?\n]*(?:\b\d{1,2}\s*[-–]\s*\d{1,2}\s*%|\b\d{1,2}\s+to\s+\d{1,2}\s+percent)[^.!?\n]*(?:lower|reduction|adjustment|deduct)[^.!?\n]*(?:[.!?]|$)/gi;
+  if (adjustmentPattern.test(output)) {
+    flags.push("unsupported_local_adjustment_removed");
+    output = output.replace(adjustmentPattern, "No percentage adjustment is applied because the cited sources do not establish a Kenya-specific adjustment.");
+  }
+
+  const popularityPattern = /\b(?:the\s+)?(?:four\s+)?(?:variants|models)\s+(?:that\s+are\s+)?most\s+commonly\s+imported\s+(?:into|to)\s+Kenya\b/gi;
+  if (popularityPattern.test(output)) {
+    flags.push("import_popularity_unverified");
+    output = output.replace(popularityPattern, "selected variants (import-popularity ranking not verified)");
+  }
+
+  output = output.replace(/\bactual\s+(?:km\s*\/?\s*l|fuel consumption)[^.!?\n]*(?:will|must|is expected to)\s+be lower[^.!?\n]*(?:[.!?]|$)/gi,
+    "Actual consumption may differ from test figures; no universal direction or percentage adjustment is assumed.");
   output = output.replace(/^\s*\*\*Official sources\*\*\s*$/gim, "**Sources consulted (not necessarily manufacturer or official sources)**");
   return { text: output, changed: output !== original, flags: [...new Set(flags)] };
 }
-
 function auditFuelEconomyAnswer(text, finishReason) {
   const value = String(text || "").trim();
   const finish = String(finishReason || "").toLowerCase().replace(/[ -]/g, "_");
