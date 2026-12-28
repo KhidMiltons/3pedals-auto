@@ -153,6 +153,8 @@ function sanitizeFuelEconomyAttribution(text) {
     /\bfactory\s+(?:fuel[- ]economy\s+)?figures?\b/gi,
     /\blaboratory\s+(?:fuel[- ]economy\s+)?(?:figures?|values?)\b/gi,
   ];
+  output = output.replace(/\b(?:the\s+)?numbers above are therefore manufacturer specifications\b/gi,
+    "the figures above are source-reported; manufacturer origin is established only where a primary manufacturer source directly supports the exact variant");
   for (const pattern of unsupportedManufacturerPatterns) {
     if (pattern.test(output)) {
       flags.push("manufacturer_origin_unverified");
@@ -161,8 +163,6 @@ function sanitizeFuelEconomyAttribution(text) {
   }
 
   output = output.replace(/\*{0,2}Official\s*\/\s*Manufacturer\s+figure\*{0,2}\*?/gi, "Source-reported figure");
-  output = output.replace(/\b(?:the\s+)?numbers above are therefore manufacturer specifications\b/gi,
-    "the figures above are source-reported; manufacturer origin is established only where a primary manufacturer source directly supports the exact variant");
 
   const realWorldClaimPattern = /\b(?:real[- ]world|mixed[- ]use|owner[- ]reported|Kenyan market average)(?:\s+(?:fuel[- ]?consumption|fuel[- ]?economy|figure|average|result|data|efficiency))?\b/gi;
   if (realWorldClaimPattern.test(output)) {
