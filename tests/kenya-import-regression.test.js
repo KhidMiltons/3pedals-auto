@@ -161,11 +161,13 @@ test("fuel-economy completion audit rejects truncated sentences, token-limit sto
   assert.equal(audit("A complete comparison.", "length").valid, false);
   assert.equal(audit(["| Vehicle | km/L |", "|---|---|", "| Mazda Axela | 18.2 |"].join("\n"), "stop").valid, false);
   assert.equal(audit("The figures are not directly comparable. No overall winner is established.", "stop").valid, true);
+  assert.equal(audit("The Toyota figure is WLTC combined. 【turn1search2】", "stop").valid, true);
+  assert.equal(audit("See the Toyota catalogue: [official source](https://toyota.jp/catalog.pdf)", "stop").valid, true);
 });
 
 test("both Search providers apply fuel-economy safeguards and an expanded output budget", () => {
-  has("...(isVehicleFuelEconomySearch ? { maxOutputTokens: 1800 } : {})");
-  has("isVehicleFuelEconomySearch ? 1800 : 650");
+  has("...(isVehicleFuelEconomySearch ? { maxOutputTokens: 3000 } : {})");
+  has("isVehicleFuelEconomySearch ? 3000 : 650");
   has("sanitizeFuelEconomyAttribution(finalReply)");
   has("auditFuelEconomyAnswer(");
   has("Gemini fuel-economy answer withheld by completion guard");
