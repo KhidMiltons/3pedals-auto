@@ -11,6 +11,18 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const server = await readFile(path.join(root, "server.js"), "utf8");
 const has = (text) => assert.ok(server.includes(text), `Missing regression safeguard: ${text}`);
 
+test("fuel-economy Search mode requires exact variants, matching test cycles and source-backed figures", () => {
+  has("const VEHICLE_FUEL_ECONOMY_SEARCH_INSTRUCTIONS = [");
+  has("identify each exact vehicle variant before comparing figures");
+  has("Never combine figures from different test cycles or markets into one like-for-like ranking");
+  has("Do not relabel WLTC urban/suburban/highway as generic city/highway");
+  has("Separate laboratory/test-cycle figures from real-world Kenyan fuel consumption");
+  has("Do not claim a variant is 'most commonly imported into Kenya'");
+  has("100 divided by the L/100 km value");
+  has("isVehicleFuelEconomySearch");
+  has("SEARCH_MODE_INSTRUCTIONS + \" \" + VEHICLE_FUEL_ECONOMY_SEARCH_INSTRUCTIONS");
+});
+
 test("vehicle-age policy preserves both official wordings and refuses inferred cutoffs", () => {
   has("less than 8 years old from the year of first registration");
   has("not more than 8 years old from the Year of First Registration");
