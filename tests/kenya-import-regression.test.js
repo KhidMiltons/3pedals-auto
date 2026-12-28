@@ -107,6 +107,9 @@ test("fuel-economy Search mode rejects unsupported real-world labels, broad vari
   has("For every numeric figure in a comparison table, the source must identify the same vehicle variant attributes");
   has("no reliable like-for-like winner can be established");
   has("never end with an unfinished heading, sentence or table");
+  has("Never say a review's figures are manufacturer-provided, manufacturer-tested, laboratory figures or official specifications unless a primary manufacturer/homologation source is retrieved");
+  has("const sourceListHeading = isVehicleFuelEconomySearch");
+  has("Sources consulted (not necessarily manufacturer or official sources)");
 });
 
 function loadServerFunction(source, functionName) {
