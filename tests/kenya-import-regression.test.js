@@ -38,6 +38,25 @@ test("inspection guidance distinguishes pre-export inspection from destination i
   has("KES 12,000 per-vehicle validation fee");
 });
 
+test("inspection post-processor rebuilds the CoR and QISJ section without malformed fragments or duplicate destination claims", () => {
+  const rebuild = loadServerFunction(server, "enforceKenyaInspectionSection");
+  const input = [
+    "**3. Inspection & document validation**",
+    "| CoR | KEBS | The July 2025 validation notice requires that “Importers of used motor For a vehicle not accompanied by a Certificate of Roadworthiness (CoR), the importer must submit copies of the logbook, de-registration certificate or export certificate to QISJ for validation.",
+    "The KEBS notice describes document validation for vehicles not accompanied by a CoR and states that vehicles with validated import documents will be subjected to destination inspection; it does not establish whether other destination-inspection triggers apply.",
+    "",
+    "**4. Taxes and supported bases**"
+  ].join("\n");
+  const output = rebuild(input, { hasKebsNotice: true, includeMyGovUnverified: true });
+  assert.match(output, /the importer must submit copies of the logbook, deregistration certificate or export certificate to Quality Inspection Services Inc\. Japan \(QISJ\) for validation/i);
+  assert.match(output, /KES 12,000 per vehicle/);
+  assert.match(output, /vehicles with validated import documents will be subjected to destination inspection/i);
+  assert.match(output, /MyGov Novemba 18, 2025/);
+  assert.doesNotMatch(output, /Importers of used motor For a vehicle/);
+  assert.equal((output.match(/subjected to destination inspection/gi) || []).length, 1);
+  assert.match(output, /\*\*4\. Taxes and supported bases\*\*/);
+});
+
 test("CoR wording assigns document submission to the importer", () => {
   has("the importer must submit copies of the logbook, de-registration certificate or export certificate to QISJ for validation");
   assert.ok(!server.toLowerCase().includes("importers not accompanied by"));
