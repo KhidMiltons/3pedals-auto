@@ -11,6 +11,22 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const server = await readFile(path.join(root, "server.js"), "utf8");
 const has = (text) => assert.ok(server.includes(text), `Missing regression safeguard: ${text}`);
 
+test("fuel-economy comparisons mentioning imported variants do not activate Kenya import-law validators", () => {
+  const detect = loadServerFunction(server, "isKenyaVehicleImportQuestion");
+  const fuelEconomyPrompt = [
+    "Compare fuel consumption in km/L for Mazda Axela 1.5L petrol, Mazda Axela 2.2L diesel,",
+    "Toyota Corolla Fielder 1.5L petrol and Toyota Corolla Fielder 1.5L hybrid.",
+    "Give exact engine variants, model years, transmission, test cycles and source links.",
+    "Separate official manufacturer figures from secondary-source estimates.",
+    "Do not claim these are the most commonly imported variants without import data.",
+    "Do not invent Kenyan real-world averages or percentage adjustments.",
+    "If figures are not comparable, explain why. Complete the comparison and conclusion."
+  ].join(" ");
+  assert.equal(detect(fuelEconomyPrompt), false);
+  assert.equal(detect("Can I import a used car into Kenya in 2026, and what is the vehicle age limit?"), true);
+  assert.equal(detect("Calculate import duty and taxes for a 1,500cc Mazda Axela petrol."), true);
+});
+
 test("fuel-economy Search mode requires exact variants, matching test cycles and source-backed figures", () => {
   has("const VEHICLE_FUEL_ECONOMY_SEARCH_INSTRUCTIONS = [");
   has("identify each exact vehicle variant before comparing figures");
