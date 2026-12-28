@@ -203,8 +203,15 @@ function auditFuelEconomyAnswer(text, finishReason) {
   const lastLine = lines[lines.length - 1];
   if (tableLines.length && lastLine.startsWith("|")) return { valid: false, reason: "missing_conclusion_after_table" };
   if (/^#{1,6}\s/.test(lastLine)) return { valid: false, reason: "unfinished_trailing_heading" };
-  const lastText = lastLine.replace(/^\s*(?:[-*+]\s+|\d+[.)]\s+)/, "").trim();
-  const endingCharacters = ".!?…)'’”]}`";
+  // Strip trailing source-citation markers and Markdown link wrappers before
+  // checking punctuation. A complete answer may legitimately end in a citation.
+  const lastText = lastLine
+    .replace(/^\s*(?:[-*+]\s+|\d+[.)]\s+)/, "")
+    .replace(/(?:\s*【[^】]*】)+\s*$/g, "")
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)\s*$/g, "$1")
+    .replace(/[*_~]+\s*$/g, "")
+    .trim();
+  const endingCharacters = ".!?…)'’”]}:`";
   if (!endingCharacters.includes(lastText.slice(-1)) && !/^\|.*\|$/.test(lastLine)) return { valid: false, reason: "unfinished_final_sentence" };
   return { valid: true, reason: "complete" };
 }
@@ -2226,7 +2233,7 @@ app.post("/api/chat", async (req, res) => {
       const config = {
         systemInstruction,
         ...(effectiveMode === "search" ? { tools: [{ googleSearch: {} }] } : {}),
-        ...(isVehicleFuelEconomySearch ? { maxOutputTokens: 1800 } : {}),
+        ...(isVehicleFuelEconomySearch ? { maxOutputTokens: 3000 } : {}),
       };
       const geminiResponse = await geminiClient.models.generateContent({
         model: GEMINI_SEARCH_MODEL,
@@ -2369,7 +2376,7 @@ app.post("/api/chat", async (req, res) => {
     reasoning_effort: "low",
     reasoning_format: "hidden",
     max_completion_tokens: effectiveMode === "search"
-      ? (isKenyaVehicleImportQuestion(lastUserMsg) ? 4200 : (isVehicleFuelEconomySearch ? 1800 : 650))
+      ? (isKenyaVehicleImportQuestion(lastUserMsg) ? 4200 : (isVehicleFuelEconomySearch ? 3000 : 650))
       : 1400,
   };
 
