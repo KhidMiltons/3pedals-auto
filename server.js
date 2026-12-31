@@ -1509,9 +1509,9 @@ function findKenyaImportAnswerIssues(text) {
       // all other VAT/IDF/RDL base claims normally.
       const isAttributedFaqComparison =
         code === "inferred_individual_tax_bases" &&
-        /\\b(?:KRA\\s+)?(?:Customs\\s+)?FAQ\\b/i.test(sentence) &&
-        /\\b(?:IDF|import declaration fee|RDL|railway development levy)\\b/i.test(sentence) &&
-        /(?:\\b(?:lists|states|shows|gives|reports|quotes)\\b|\\bFAQ\\s+(?:figure|rate|entry)\\b|\\bcomparison[- ]only\\b|\\bnot (?:a )?(?:confirmed|settled|current) (?:rate|base)\\b)/i.test(sentence);
+        /\b(?:KRA\s+)?(?:Customs\s+)?FAQ\b/i.test(sentence) &&
+        /\b(?:IDF|import declaration fee|RDL|railway development levy)\b/i.test(sentence) &&
+        /(?:\b(?:lists|states|shows|gives|reports|quotes)\b|\bFAQ\s+(?:figure|rate|entry)\b|\bcomparison[- ]only\b|\bnot (?:a )?(?:confirmed|settled|current) (?:rate|base)\b)/i.test(sentence);
       // A row explicitly saying that the individual base is not specified is
       // not an affirmative base claim. Keep this exception narrow: if the same
       // row also names CIF/customs value, it remains subject to the detector.
