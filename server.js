@@ -1480,7 +1480,7 @@ function validateKenyaImportTaxSection(text, groundingSources = []) {
       /RDL\s*\*{0,2}1\.5%/i.test(section) &&
       /IDF\s*\*{0,2}3\.5%/i.test(section) &&
       /RDL\s*\*{0,2}2%/i.test(section));
-  const vehicleSpecificPetrolBandRate = /(?:greater than|above)\s*1[,.]?500\s*cc?[^\n]{0,100}(?:not exceeding|no more than|up to)\s*3[,.]?000\s*cc?[^\n]{0,100}25\s*%/i.test(value) || /spark[- ]ignition petrol passenger vehicles?[^\n]{0,140}(?:greater than|above)\s*1[,.]?500\s*cc?[^\n]{0,100}3[,.]?000\s*cc?[^\n]{0,100}25\s*%/i.test(value);
+  const vehicleSpecificPetrolBandRate = /(?:greater than|above|>)\s*1[,.]?500\s*cc?[^\n]{0,100}(?:not exceeding|no more than|up to|less than or equal to|<=|≤)\s*3[,.]?000\s*cc?[^\n]{0,120}25\s*%/i.test(value) || /spark[- ]ignition petrol passenger vehicles?[^\n]{0,180}(?:greater than|above|>)\s*1[,.]?500\s*cc?[^\n]{0,120}(?:not exceeding|no more than|up to|less than or equal to|<=|≤)?\s*3[,.]?000\s*cc?[^\n]{0,120}25\s*%/i.test(value);
   const exciseRow = (section.match(/^\s*\|\s*Excise Duty\s*\|[^\n]*/im) || [""])[0];
   const contradictoryExciseRate = vehicleSpecificPetrolBandRate && /\b(?:not verified|unverified|unable to verify)\b/i.test(exciseRow);
   return {
