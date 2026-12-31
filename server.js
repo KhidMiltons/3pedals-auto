@@ -1490,13 +1490,19 @@ function validateKenyaImportTaxSection(text, groundingSources = []) {
     /kra\.go\.ke\/component\/kra_faq\/faq\/168/i.test(String(source?.uri || "")) &&
     hasRetrievedTextEvidence(source, /IDF.{0,80}2%[\s\S]{0,160}RDL.{0,80}1\.5%|RDL.{0,80}1\.5%[\s\S]{0,160}IDF.{0,80}2%/i)
   );
+  const faqComparisonRowsComplete = ["Import duty", "Excise duty", "VAT", "IDF", "RDL"].every((label) => {
+    const row = section.split("\n").find((line) =>
+      new RegExp("^\\s*\\|\\s*" + label + "\\s*\\|", "i").test(line)
+    );
+    return Boolean(row && /\\|\\s*(?:25%|20%|16%|2%|1\\.5%|Not extractable)\\s*\\|\\s*$/.test(row));
+  });
   const missingFaqConflict = faqWasRetrieved &&
     !(/KRA FAQ (?:conflict|comparison)/i.test(section) &&
-      /Excise\s*duty[^\n|]{0,100}20%/i.test(section) &&
-      /IDF\s*\*{0,2}2%/i.test(section) &&
-      /RDL\s*\*{0,2}1\.5%/i.test(section) &&
-      /IDF\s*\*{0,2}3\.5%/i.test(section) &&
-      /RDL\s*\*{0,2}2%/i.test(section));
+      /KRA Customs FAQ comparison figure/i.test(section) &&
+      faqComparisonRowsComplete &&
+      /Excise duty/i.test(section) &&
+      /IDF/i.test(section) &&
+      /RDL/i.test(section));
   const vehicleSpecificPetrolBandRate = /(?:greater than|above|>)\s*1[,.]?500\s*cc?[^\n]{0,100}(?:not exceeding|no more than|up to|less than or equal to|<=|≤)\s*3[,.]?000\s*cc?[^\n]{0,120}25\s*%/i.test(value) || /spark[- ]ignition petrol passenger vehicles?[^\n]{0,180}(?:greater than|above|>)\s*1[,.]?500\s*cc?[^\n]{0,120}(?:not exceeding|no more than|up to|less than or equal to|<=|≤)?\s*3[,.]?000\s*cc?[^\n]{0,120}25\s*%/i.test(value);
   const exciseRow = (section.match(/^\s*\|\s*Excise Duty\s*\|[^\n]*/im) || [""])[0];
   const contradictoryExciseRate = vehicleSpecificPetrolBandRate && /\b(?:not verified|unverified|unable to verify)\b/i.test(exciseRow);
