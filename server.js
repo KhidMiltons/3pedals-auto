@@ -430,8 +430,11 @@ function enforceKenyaInspectionSection(text, options = {}) {
     "- **Pre-export roadworthiness inspection — KRA:** The KRA procedure states that the vehicle will be subject to roadworthiness inspection by a KEBS-appointed inspection agent in the country of export. *Source:* **Procedures for Motor Vehicle – KRA** (undated live page) – <" + kraUrl + ">."
   ];
   if (options.hasKebsNotice === true) {
+    const timeline = options.qisjTimeline === true
+      ? " The notice specifies validation within 4 working days."
+      : "";
     lines.push(
-      "- **Certificate of Roadworthiness (CoR) and QISJ validation — KEBS:** The July 2025 notice says that, for a vehicle not accompanied by a CoR, the importer must submit copies of the logbook, deregistration certificate or export certificate to Quality Inspection Services Inc. Japan (QISJ) for validation. The validation fee is KES 12,000 per vehicle.",
+      "- **Certificate of Roadworthiness (CoR) and QISJ validation — KEBS:** The July 2025 notice says that, for a vehicle not accompanied by a CoR, the importer must submit copies of the logbook, deregistration certificate or export certificate to Quality Inspection Services Inc. Japan (QISJ) for validation. The validation fee is KES 12,000 per vehicle." + timeline,
       "- **Destination inspection — KEBS:** The notice states that vehicles with validated import documents will be subjected to destination inspection, effective 14 July 2025. It does not establish whether other destination-inspection triggers apply. *Source:* **Validation of Used Motor Vehicle Importation Documents for Vehicles Subject to Destination Inspection** (KEBS, July 2025; effective date 14 July 2025) – <" + kebsUrl + ">."
     );
   } else {
@@ -1441,8 +1444,13 @@ function finalizeKenyaImportAnswer(text, groundingSources = [], userQuestion = "
   const boldDelimiterCount = (value.match(/\*\*/g) || []).length;
   if (boldDelimiterCount % 2 === 1) value = value.replace(/\*\*\s*$/, "");
 
+  const hasQisjTimelineEvidence = kebsAgeReturnedSources.some((source) =>
+    /kebs\.org\/wp-content\/uploads\/2025\/07\/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES\.pdf/i.test(String(source?.uri || "")) &&
+    hasRetrievedTextEvidence(source, /KES\s*12,?000[\s\S]{0,180}4\s*working\s*days|4\s*working\s*days[\s\S]{0,180}KES\s*12,?000/i)
+  );
   value = enforceKenyaInspectionSection(value, {
     hasKebsNotice: hasReturnedKebsValidationNotice,
+    qisjTimeline: hasQisjTimelineEvidence,
     includeMyGovUnverified: /MyGov\s+Novemba\s+18,?\s+2025|mygov\.go\.ke\/sites\/default\/files\/2026-01\/MyGov/i.test(value)
   });
   return value.replace(/\n{3,}/g, "\n\n").trim();
@@ -1483,7 +1491,8 @@ function validateKenyaImportTaxSection(text, groundingSources = []) {
     hasRetrievedTextEvidence(source, /IDF.{0,80}2%[\s\S]{0,160}RDL.{0,80}1\.5%|RDL.{0,80}1\.5%[\s\S]{0,160}IDF.{0,80}2%/i)
   );
   const missingFaqConflict = faqWasRetrieved &&
-    !(/KRA FAQ conflict/i.test(section) &&
+    !(/KRA FAQ (?:conflict|comparison)/i.test(section) &&
+      /Excise\s*duty[^\n|]{0,100}20%/i.test(section) &&
       /IDF\s*\*{0,2}2%/i.test(section) &&
       /RDL\s*\*{0,2}1\.5%/i.test(section) &&
       /IDF\s*\*{0,2}3\.5%/i.test(section) &&
