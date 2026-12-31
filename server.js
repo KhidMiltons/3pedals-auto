@@ -2502,7 +2502,7 @@ app.post("/api/chat", async (req, res) => {
       hasContent: Boolean(reply),
     });
 
-      if (taxSectionAudit.contradictoryExciseRate) detectedIssues.push("contradictory_excise_rate");
+
     if (choice?.finish_reason === "length") {
       console.warn("Groq completion stopped at the configured token limit.", {
         mode: effectiveMode,
