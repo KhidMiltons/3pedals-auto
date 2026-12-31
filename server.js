@@ -1494,7 +1494,7 @@ function validateKenyaImportTaxSection(text, groundingSources = []) {
     const row = section.split("\n").find((line) =>
       new RegExp("^\\s*\\|\\s*" + label + "\\s*\\|", "i").test(line)
     );
-    return Boolean(row && /\\|\\s*(?:25%|20%|16%|2%|1\\.5%|Not extractable)\\s*\\|\\s*$/.test(row));
+    return Boolean(row && /\|\s*(?:25%|20%|16%|2%|1\.5%|Not extractable)\s*\|\s*$/.test(row));
   });
   const missingFaqConflict = faqWasRetrieved &&
     !(/KRA FAQ (?:conflict|comparison)/i.test(section) &&
