@@ -1484,7 +1484,7 @@ function validateKenyaImportTaxSection(text, groundingSources = []) {
   const exciseRow = (section.match(/^\s*\|\s*Excise Duty\s*\|[^\n]*/im) || [""])[0];
   const contradictoryExciseRate = vehicleSpecificPetrolBandRate && /\b(?:not verified|unverified|unable to verify)\b/i.test(exciseRow);
   return {
-    valid: Boolean(section) && !missingRows && !missingFaqConflict,
+    valid: Boolean(section) && !missingRows && !missingFaqConflict && !contradictoryExciseRate,
     contradictoryExciseRate,
     missingRows,
     missingFaqConflict,
@@ -2721,6 +2721,7 @@ app.post("/api/chat", async (req, res) => {
         detectedIssues.push("incomplete_tax_table");
         console.warn("Kenya import tax section withheld by completeness guard:", taxSectionAudit);
       }
+      if (taxSectionAudit.contradictoryExciseRate) detectedIssues.push("contradictory_excise_rate");
       if (choice?.finish_reason === "length") detectedIssues.push("incomplete_four_part_answer");
       if (detectedIssues.length) {
         console.warn("Kenya import answer guard triggered; unsafe answer withheld:", {
