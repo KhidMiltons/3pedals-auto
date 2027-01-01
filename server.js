@@ -362,8 +362,17 @@ function sanitizeKenyaRhdClaims(text) {
 
 
 
-function enforceKenyaVehicleAgeSection(text) {
+function enforceKenyaVehicleAgeSection(text, groundingSources = []) {
   let value = String(text || "");
+  const sources = Array.isArray(groundingSources) ? groundingSources : [];
+  const kraAgeSource = sources.find((source) =>
+    /kra\.go\.ke\/individual\/importing\/learn-about-importation\/procedures-for-motor-vehicle/i.test(String(source?.uri || "")) &&
+    hasRetrievedTextEvidence(source, /less than\s*8\s*years old|first registration/i)
+  );
+  const kebsAgeSource = sources.find((source) =>
+    /kebs\.org\/wp-content\/uploads\/2025\/07\/public-notice-validation-of-used-motor-vehicles\.pdf/i.test(String(source?.uri || "")) &&
+    hasRetrievedTextEvidence(source, /not more than\s*8|Year of First Registration/i)
+  );
   const conclusion = "For the supplied first-registration and import years, the two sources do not provide enough information to determine eligibility conclusively. Their wording differs, and neither explains the detailed age-calculation method or reconciles the difference. No numerical age estimate or eligibility conclusion is therefore inferred.";
   const sectionPattern = /(^|\n)\s*\*{0,2}1\.\s*(?:Vehicle age|Vehicle age limit)[^\n]*[\s\S]*?(?=\n\s*\*{0,2}2\.|$)/i;
   if (!sectionPattern.test(value)) return value;
@@ -403,6 +412,14 @@ function enforceKenyaVehicleAgeSection(text) {
         }
         return false;
       });
+    const kraUrl = "https://www.kra.go.ke/individual/importing/learn-about-importation/procedures-for-motor-vehicle";
+    const kebsUrl = "https://www.kebs.org/wp-content/uploads/2025/07/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES.pdf";
+    if (kraAgeSource && !keptKraStatement) {
+      sourceLines.unshift("KRA's procedure states that a vehicle must be “less than 8 years old from the year of first registration”. *Source:* **Procedures for Motor Vehicle – KRA** (undated live page) – <" + kraUrl + ">.");
+    }
+    if (kebsAgeSource && !keptKebsStatement) {
+      sourceLines.push("KEBS' July 2025 notice states that vehicles must be “not more than 8 (eight) years old from the Year of First Registration (YoR)”. *Source:* **Validation of Used Motor Vehicle Importation Documents for Vehicles Subject to Destination Inspection** (KEBS, July 2025; effective 14 July 2025) – <" + kebsUrl + ">.");
+    }
     const preservedSources = sourceLines.join("\n");
     return prefix + "**1. Vehicle age**\n" +
       (preservedSources ? preservedSources + "\n\n" : "") +
@@ -1222,9 +1239,9 @@ function finalizeKenyaImportAnswer(text, groundingSources = [], userQuestion = "
     // figures. Do not depend on model-generated table formatting or partial rows.
     const kraFaqSource = returnedSources.find((source) =>
       /kra\.go\.ke\/component\/kra_faq\/faq\/168/i.test(String(source.uri || "")) &&
-      hasRetrievedTextEvidence(source, /(?:Import\s*Duty.{0,40}25\s*%[\s\S]{0,260}Excise\s*Duty.{0,40}20\s*%[\s\S]{0,260}VAT.{0,30}16\s*%[\s\S]{0,260}IDF.{0,30}2\s*%[\s\S]{0,260}RDL.{0,30}1\.5\s*%|IDF.{0,80}2\s*%[\s\S]{0,160}RDL.{0,80}1\.5\s*%|RDL.{0,80}1\.5\s*%[\s\S]{0,160}IDF.{0,80}2\s*%)/i)
+      /(?:Import\s*Duty|Excise\s*Duty|\bVAT\b|\bIDF\b|\bRDL\b)/i.test(String(source.snippet || ""))
     );
-    const faqSnippet = String(kraFaqSource?.snippet || "");
+    const faqSnippet = String(kraFaqSource?.snippet || "").replace(/\s+/g, " ");
     const faqRates = {
       importDuty: /Import\s*Duty.{0,40}25\s*%/i.test(faqSnippet) ? "25%" : "Not extractable",
       excise: /Excise\s*Duty.{0,40}20\s*%/i.test(faqSnippet) ? "20%" : "Not extractable",
@@ -2721,7 +2738,7 @@ app.post("/api/chat", async (req, res) => {
       stages.afterRhdSection = taxRowDiagnostics(finalReply);
       finalReply = sanitizeKenyaTaxAndFaqClaims(finalReply);
       finalReply = finalizeKenyaImportAnswer(finalReply, groundingSources, lastUserMsg);
-      finalReply = enforceKenyaVehicleAgeSection(finalReply);
+      finalReply = enforceKenyaVehicleAgeSection(finalReply, groundingSources);
       stages.afterTaxSanitizer = taxRowDiagnostics(finalReply);
       console.info("Kenya import response sanitizer diagnostics:", {
         requestedMode,
