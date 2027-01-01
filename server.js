@@ -383,6 +383,9 @@ function enforceKenyaVehicleAgeSection(text) {
       .map((line) => line.trim())
       .filter(Boolean)
       .map((line) => line.replace(/^Vehicle age\s*[-–—:]\s*/i, ""))
+      // Keep the notice publication month distinct from its effective date.
+      .map((line) => line.replace(/\((?:KEBS\s+)?(?:validation\s+)?notice,?\s*(?:dated\s*)?14 July 2025\)/gi, "(July 2025 notice; effective 14 July 2025)"))
+      .map((line) => line.replace(/\bKEBS\s+(?:validation\s+)?notice,?\s*(?:dated\s*)?14 July 2025\b/gi, "KEBS July 2025 notice; effective 14 July 2025"))
       .filter((line) => {
         const hasKraAgeWording =
           /\bKRA\b/i.test(line) &&
@@ -408,7 +411,8 @@ function enforceKenyaVehicleAgeSection(text) {
 }
 function enforceKenyaRhdSection(text) {
   const value = String(text || "");
-  const safeRhdStatement = "KRA's procedure states that the vehicle must be right-hand drive; that page does not set out an exemption process or discuss exceptions.";
+  const kraUrl = "https://www.kra.go.ke/individual/importing/learn-about-importation/procedures-for-motor-vehicle";
+  const safeRhdStatement = "KRA's procedure states that the vehicle must be right-hand drive; that page does not set out an exemption process or discuss exceptions. *Source:* **Procedures for Motor Vehicle – KRA** (undated live page) – <" + kraUrl + ">.";
   // Accept plain, bold, or partially bold Markdown section headings. Earlier
   // versions matched only **2. and allowed duplicate RHD/age content through
   // when the model emitted a plain "2." heading.
