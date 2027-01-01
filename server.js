@@ -382,6 +382,7 @@ function enforceKenyaVehicleAgeSection(text) {
       .split(/\r?\n/)
       .map((line) => line.trim())
       .filter(Boolean)
+      .map((line) => line.replace(/^Vehicle age\s*[-–—:]\s*/i, ""))
       .filter((line) => {
         const hasKraAgeWording =
           /\bKRA\b/i.test(line) &&
@@ -1228,7 +1229,7 @@ function finalizeKenyaImportAnswer(text, groundingSources = [], userQuestion = "
       rdl: /\bRDL\b.{0,30}1\.5\s*%/i.test(faqSnippet) ? "1.5%" : "Not extractable",
     };
     const faqConflict = kraFaqSource
-      ? "\n\n**KRA FAQ comparison (undated FAQ; legal status not established):** The retrieved FAQ text reports Import Duty " + faqRates.importDuty + ", Excise Duty " + faqRates.excise + ", VAT " + faqRates.vat + ", IDF " + faqRates.idf + " and RDL " + faqRates.rdl + ". Compared with the KRA procedure page, the FAQ figures conflict on excise duty, IDF and RDL where extractable; the import-duty and VAT figures agree where extractable. The retrieved pages do not resolve which rates currently apply. No FAQ tax base is treated as a confirmed current rule. *Source:* <https://www.kra.go.ke/component/kra_faq/faq/168>"
+      ? "\n\n**KRA FAQ comparison (undated FAQ; legal status not established):** The retrieved FAQ text reports Import Duty " + faqRates.importDuty + ", Excise Duty " + faqRates.excise + ", VAT " + faqRates.vat + ", IDF " + faqRates.idf + " and RDL " + faqRates.rdl + ". The FAQ figures differ from the KRA procedure page for excise duty, IDF and RDL; the import-duty and VAT figures agree. The retrieved pages do not resolve which rates currently apply. No FAQ tax base is treated as a confirmed current rule. *Source:* <https://www.kra.go.ke/component/kra_faq/faq/168>"
       : "";
     const taxSection =
       "**4. Tax rates and supported bases**\n" +
