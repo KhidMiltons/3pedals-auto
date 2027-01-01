@@ -393,7 +393,9 @@ function enforceKenyaVehicleAgeSection(text, groundingSources = []) {
       .filter(Boolean)
       .map((line) => line
         .replace(/^Vehicle age\*{0,2}\s*[-–—:]\s*/i, "")
-        .replace(/\*{2}\s*$/, ""))
+        .replace(/\*{2}\s*$/, "")
+        // The KRA procedure is a live page; do not invent a publication year.
+        .replace(/(\bProcedures for Motor Vehicle\s*)\((?:19|20)\d{2}\)/gi, "$1(undated live page)"))
       // Keep the notice publication month distinct from its effective date.
       .map((line) => line.replace(/\((?:KEBS\s+)?(?:validation\s+)?notice,?\s*(?:dated\s*)?14 July 2025\)/gi, "(July 2025 notice; effective 14 July 2025)"))
       .map((line) => line.replace(/\bKEBS\s+(?:validation\s+)?notice,?\s*(?:dated\s*)?14 July 2025\b/gi, "KEBS July 2025 notice; effective 14 July 2025"))
