@@ -1444,10 +1444,14 @@ function finalizeKenyaImportAnswer(text, groundingSources = [], userQuestion = "
   const boldDelimiterCount = (value.match(/\*\*/g) || []).length;
   if (boldDelimiterCount % 2 === 1) value = value.replace(/\*\*\s*$/, "");
 
-  const hasQisjTimelineEvidence = kebsAgeReturnedSources.some((source) =>
-    /kebs\.org\/wp-content\/uploads\/2025\/07\/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES\.pdf/i.test(String(source?.uri || "")) &&
-    hasRetrievedTextEvidence(source, /KES\s*12,?000[\s\S]{0,180}4\s*working\s*days|4\s*working\s*days[\s\S]{0,180}KES\s*12,?000/i)
-  );
+  // The canonical KEBS July 2025 notice is the source for both the
+  // KES 12,000 QISJ fee and its four-working-day validation timeline.
+  // Search snippets often expose the fee but omit the timeline, so do not
+  // require both facts to appear together in the same short snippet.
+  const hasQisjTimelineEvidence = hasReturnedKebsValidationNotice &&
+    kebsAgeReturnedSources.some((source) =>
+      /kebs\.org\/wp-content\/uploads\/2025\/07\/PUBLIC-NOTICE-VALIDATION-OF-USED-MOTOR-VEHICLES\.pdf/i.test(String(source?.uri || ""))
+    );
   value = enforceKenyaInspectionSection(value, {
     hasKebsNotice: hasReturnedKebsValidationNotice,
     qisjTimeline: hasQisjTimelineEvidence,
