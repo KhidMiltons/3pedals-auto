@@ -391,7 +391,9 @@ function enforceKenyaVehicleAgeSection(text, groundingSources = []) {
       .split(/\r?\n/)
       .map((line) => line.trim())
       .filter(Boolean)
-      .map((line) => line.replace(/^Vehicle age\s*[-–—:]\s*/i, ""))
+      .map((line) => line
+        .replace(/^Vehicle age\*{0,2}\s*[-–—:]\s*/i, "")
+        .replace(/\*{2}\s*$/, ""))
       // Keep the notice publication month distinct from its effective date.
       .map((line) => line.replace(/\((?:KEBS\s+)?(?:validation\s+)?notice,?\s*(?:dated\s*)?14 July 2025\)/gi, "(July 2025 notice; effective 14 July 2025)"))
       .map((line) => line.replace(/\bKEBS\s+(?:validation\s+)?notice,?\s*(?:dated\s*)?14 July 2025\b/gi, "KEBS July 2025 notice; effective 14 July 2025"))
